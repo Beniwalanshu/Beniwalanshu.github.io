@@ -247,81 +247,13 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Visual Data Analytics Card -->
-                    <div class="lg:col-span-5">
-                        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 w-36 h-36 bg-cyan-500/15 rounded-full blur-2xl -mr-10 -mt-10"></div>
-                            
-                            <!-- Window Header -->
-                            <div class="flex items-center justify-between pb-5 border-b border-slate-200/70 dark:border-slate-700/60">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                                </div>
-                            </div>
-
-                            <!-- Simulated Analytics Metrics -->
-                            <div class="mt-6 space-y-5">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <p class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Core Focus</p>
-                                        <p class="text-base font-display font-bold text-slate-900 dark:text-white mt-0.5">BI Dashboards & Python Automation</p>
-                                    </div>
-                                    <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg">
-                                        <i class="fa-solid fa-chart-line"></i>
-                                    </div>
-                                </div>
-
-                                <!-- Mini Bar Chart Visual -->
-                                <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-navy-900/80 border border-slate-200/60 dark:border-slate-800">
-                                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
-                                        <span>Project Stack Distribution</span>
-                                        <span class="text-cyan-600 dark:text-cyan-400 font-semibold">13 Core + 1 AI</span>
-                                    </div>
-                                    <div class="space-y-2.5">
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="font-medium">Power BI</span>
-                                                <span class="text-slate-500 dark:text-slate-400">4 Projects</span>
-                                            </div>
-                                            <div class="h-2 rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
-                                                <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-amber-400 to-orange-500"></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="font-medium">Python (Pandas, NumPy, Tkinter)</span>
-                                                <span class="text-slate-500 dark:text-slate-400">5 Projects</span>
-                                            </div>
-                                            <div class="h-2 rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
-                                                <div class="h-full w-[95%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-500"></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="font-medium">MySQL & MS Excel</span>
-                                                <span class="text-slate-500 dark:text-slate-400">4 Projects</span>
-                                            </div>
-                                            <div class="h-2 rounded-full bg-slate-200 dark:bg-navy-800 overflow-hidden">
-                                                <div class="h-full w-[80%] rounded-full bg-gradient-to-r from-emerald-400 to-teal-500"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Location & Status Footer -->
-                                <div class="flex items-center justify-between pt-2 text-xs text-slate-500 dark:text-slate-400">
-                                    <span class="inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-location-dot text-cyan-500"></i>
-                                        Rewari, Haryana
-                                    </span>
-                                    <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                        Available to Join
-                                    </span>
-                                </div>
-                            </div>
+                    <!-- Right Column: Rotating 3D Skill Sphere Graphic -->
+                    <!-- Right Column: Rotating 3D Skill Sphere Graphic (No Box/Border) -->
+<div class="lg:col-span-5">
+    <div class="relative w-full aspect-square max-w-[460px] mx-auto flex items-center justify-center">
+        <canvas id="skill-sphere-canvas" width="420" height="420" class="w-full h-full block"></canvas>
+    </div>
+</div>
                         </div>
                     </div>
                 </div>
@@ -1184,6 +1116,206 @@
         }
 
         // =====================================================================
+        // 4B. ROTATING 3D SKILL SPHERE (WITH YOUR SKILLS)
+        // =====================================================================
+        function initSkillSphere() {
+            const canvas = document.getElementById("skill-sphere-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            const mySkillLabels = [
+                { text: "Python", lat: -0.78, lon: 0.2, primary: true },
+                { text: "Power BI", lat: 0.05, lon: 0.65, primary: true },
+                { text: "MySQL", lat: -0.52, lon: 1.45, primary: true },
+                { text: "MS Excel", lat: 0.45, lon: 2.15, primary: true },
+                { text: "Pandas", lat: -0.15, lon: 2.95, primary: false },
+                { text: "NumPy", lat: 0.58, lon: 3.75, primary: false },
+                { text: "DAX & Power Query", lat: -0.45, lon: 4.45, primary: false },
+                { text: "Data Cleaning & EDA", lat: 0.12, lon: 5.25, primary: true },
+                { text: "Tkinter", lat: 0.72, lon: 5.85, primary: false }
+            ];
+
+            const numNodes = 175;
+            const nodes = [];
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+            for (let i = 0; i < numNodes; i++) {
+                const y = 1 - (i / (numNodes - 1)) * 2;
+                const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+                const theta = goldenAngle * i;
+                nodes.push({
+                    x: Math.cos(theta) * radiusAtY,
+                    y: y,
+                    z: Math.sin(theta) * radiusAtY,
+                    isViolet: i % 7 === 0
+                });
+            }
+
+            const skillNodes = mySkillLabels.map(s => {
+                const cosLat = Math.cos(s.lat);
+                return {
+                    x: Math.cos(s.lon) * cosLat,
+                    y: Math.sin(s.lat),
+                    z: Math.sin(s.lon) * cosLat,
+                    text: s.text,
+                    primary: s.primary
+                };
+            });
+
+            const edges = [];
+            for (let i = 0; i < numNodes; i++) {
+                for (let j = i + 1; j < numNodes; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dz = nodes[i].z - nodes[j].z;
+                    if (Math.hypot(dx, dy, dz) < 0.34) {
+                        edges.push([i, j]);
+                    }
+                }
+            }
+
+            let angleY = 0;
+            const tiltX = 0.24;
+
+            function drawRoundRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            function renderFrame() {
+                const size = 420;
+                if (canvas.width !== size || canvas.height !== size) {
+                    canvas.width = size;
+                    canvas.height = size;
+                }
+
+                angleY += 0.006;
+                ctx.clearRect(0, 0, size, size);
+
+                const cx = size / 2;
+                const cy = size / 2;
+                const sphereR = size * 0.36;
+                const cosY = Math.cos(angleY);
+                const sinY = Math.sin(angleY);
+                const cosX = Math.cos(tiltX);
+                const sinX = Math.sin(tiltX);
+
+                // Orbital ring
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.14);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, sphereR * 1.15, sphereR * 0.24, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+
+                const projectPoint = (pt) => {
+                    const x1 = pt.x * cosY - pt.z * sinY;
+                    const z1 = pt.z * cosY + pt.x * sinY;
+                    const y2 = pt.y * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + pt.y * sinX;
+                    const perspective = 2.6 / (2.6 - z2);
+                    return {
+                        sx: cx + x1 * sphereR * perspective,
+                        sy: cy + y2 * sphereR * perspective,
+                        z: z2
+                    };
+                };
+
+                const projected = nodes.map(n => {
+                    const p = projectPoint(n);
+                    p.isViolet = n.isViolet;
+                    return p;
+                });
+
+                // Connecting lines
+                for (let k = 0; k < edges.length; k++) {
+                    const [a, b] = edges[k];
+                    const pa = projected[a];
+                    const pb = projected[b];
+                    const avgZ = (pa.z + pb.z) * 0.5;
+                    const alpha = Math.max(0.05, Math.min(0.32, (avgZ + 1.1) * 0.14));
+                    ctx.beginPath();
+                    ctx.moveTo(pa.sx, pa.sy);
+                    ctx.lineTo(pb.sx, pb.sy);
+                    ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.stroke();
+                }
+
+                // Dots sorted back-to-front
+                const sortedNodes = [...projected].sort((a, b) => a.z - b.z);
+                for (let i = 0; i < sortedNodes.length; i++) {
+                    const p = sortedNodes[i];
+                    const depthFactor = (p.z + 1) * 0.5;
+                    const dotR = 1.6 + depthFactor * 2.4;
+                    const alpha = 0.25 + depthFactor * 0.75;
+
+                    ctx.beginPath();
+                    ctx.arc(p.sx, p.sy, dotR, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isViolet
+                        ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
+                        : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+
+                // Rotating Skill Pills attached to sphere coordinates
+                const projectedSkills = skillNodes.map(s => {
+                    const p = projectPoint(s);
+                    p.text = s.text;
+                    p.primary = s.primary;
+                    return p;
+                }).sort((a, b) => a.z - b.z);
+
+                const isDark = document.documentElement.classList.contains("dark");
+
+                for (let i = 0; i < projectedSkills.length; i++) {
+                    const sp = projectedSkills[i];
+                    const depthFactor = (sp.z + 1) * 0.5; // 0 (back) to 1 (front)
+                    const alpha = 0.28 + depthFactor * 0.72;
+                    const fontSize = Math.round((sp.primary ? 11 : 10) + depthFactor * 2.5);
+
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.font = `600 ${fontSize}px Inter, sans-serif`;
+                    const textWidth = ctx.measureText(sp.text).width;
+                    const padX = 10;
+                    const boxW = textWidth + padX * 2;
+                    const boxH = fontSize + 10;
+                    const bx = sp.sx - boxW / 2;
+                    const by = sp.sy - boxH / 2;
+
+                    drawRoundRect(bx, by, boxW, boxH, boxH / 2);
+                    ctx.fillStyle = isDark ? "rgba(5, 11, 20, 0.85)" : "rgba(255, 255, 255, 0.92)";
+                    ctx.fill();
+
+                    ctx.lineWidth = sp.z > 0.2 ? 1.2 : 0.8;
+                    ctx.strokeStyle = sp.z > 0.2
+                        ? "rgba(34, 211, 238, 0.55)"
+                        : "rgba(148, 163, 184, 0.35)";
+                    ctx.stroke();
+
+                    ctx.fillStyle = isDark ? "#f1f5f9" : "#0f172a";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(sp.text, sp.sx, sp.sy + 0.5);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(renderFrame);
+            }
+
+            requestAnimationFrame(renderFrame);
+        }
+
+        // =====================================================================
         // 5. RENDER FILTER TABS & PROJECTS GRID
         // =====================================================================
         const filterTabsContainer = document.getElementById("filter-tabs");
@@ -1495,12 +1627,13 @@
         // =====================================================================
         // 9. INITIALIZE ON LOAD
         // =====================================================================
-        window.onload = function () {
+        document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("current-year").textContent = new Date().getFullYear();
             renderFilterTabs();
             renderProjects();
             typeLoop();
-        };
+            initSkillSphere();
+        });
     </script>
 </body>
 </html>
