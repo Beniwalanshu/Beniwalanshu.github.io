@@ -396,7 +396,7 @@
                             </div>
                             <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
                                 <i class="fa-solid fa-plug text-sky-500 w-5 text-center"></i>
-                                <span class="text-sm font-semibold">SQLite & REST APIs</span>
+                                <span class="text-sm font-semibold">SQLite &amp; REST APIs</span>
                             </div>
                         </div>
                     </div>
@@ -842,7 +842,7 @@
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // =====================================================================
-        // 1. ALL 13 PORTFOLIO PROJECTS DATA (UNTOUCHED)
+        // 1. ALL 13 PORTFOLIO PROJECTS DATA (WITH GITHUB REPO LINKS)
         // =====================================================================
         const projectsData = [
             {
@@ -882,7 +882,8 @@
                     "Built drill-through customer cohort views and geographic sales heatmaps.",
                     "Delivered actionable insights on high-margin categories and discount impact."
                 ],
-                stack: ["Power BI", "DAX", "Power Query", "Data Modeling", "E-Commerce KPIs"]
+                stack: ["Power BI", "DAX", "Power Query", "Data Modeling", "E-Commerce KPIs"],
+                github: "https://github.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard"
             },
             {
                 id: 4,
@@ -895,7 +896,8 @@
                     "Implemented dynamic time-intelligence DAX calculations (MTD, QTD, YTD).",
                     "Visualized branch-wise financial performance with interactive risk filters."
                 ],
-                stack: ["Power BI", "DAX Time Intelligence", "Financial Analytics", "Power Query", "KPI Cards"]
+                stack: ["Power BI", "DAX Time Intelligence", "Financial Analytics", "Power Query", "KPI Cards"],
+                github: "https://github.com/Beniwalanshu/Banking-Financial-Performance-Dashboard"
             },
             {
                 id: 5,
@@ -908,7 +910,8 @@
                     "Analyzed patient demographics, insurance coverage, and billing revenue.",
                     "Enabled quick filtering by doctor specialization, admission type, and date range."
                 ],
-                stack: ["Power BI", "Healthcare KPIs", "DAX", "Power Query", "Operational Reporting"]
+                stack: ["Power BI", "Healthcare KPIs", "DAX", "Power Query", "Operational Reporting"],
+                github: "https://github.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard"
             },
             {
                 id: 6,
@@ -921,7 +924,8 @@
                     "Evaluated supplier lead-time variance and shipping cost breakdowns by carrier.",
                     "Identified slow-moving and overstocked SKUs to optimize working capital."
                 ],
-                stack: ["Power BI", "Supply Chain Analytics", "DAX", "Inventory KPIs", "Data Modeling"]
+                stack: ["Power BI", "Supply Chain Analytics", "DAX", "Inventory KPIs", "Data Modeling"],
+                github: "https://github.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard"
             },
             {
                 id: 7,
@@ -934,7 +938,8 @@
                     "Used JOINs, CTEs, and Window Functions (RANK, DENSE_RANK) to identify top customers.",
                     "Calculated monthly revenue growth, cart abandonment metrics, and category sales share."
                 ],
-                stack: ["MySQL", "SQL Queries", "CTEs & Window Functions", "Database Design", "Joins"]
+                stack: ["MySQL", "SQL Queries", "CTEs & Window Functions", "Database Design", "Joins"],
+                github: "https://github.com/Beniwalanshu/E-Commerce-Database-Sales-Analysis"
             },
             {
                 id: 8,
@@ -974,7 +979,8 @@
                     "Evaluated payment method preferences and seasonal purchasing spikes.",
                     "Engineered features for average basket size and repeat purchase frequency."
                 ],
-                stack: ["Python", "Pandas", "Customer Segmentation", "EDA", "Data Wrangling"]
+                stack: ["Python", "Pandas", "Customer Segmentation", "EDA", "Data Wrangling"],
+                github: "https://github.com/Beniwalanshu/Retail-Customer-Shopping-Analysis"
             },
             {
                 id: 11,
@@ -987,7 +993,8 @@
                     "Identified top performers, pass/fail ratios, and subject-wise difficulty benchmarks.",
                     "Normalized scores and automated grade classification without slow Python loops."
                 ],
-                stack: ["Python", "NumPy", "Statistical Analysis", "Vectorization", "Array Computing"]
+                stack: ["Python", "NumPy", "Statistical Analysis", "Vectorization", "Array Computing"],
+                github: "https://github.com/Beniwalanshu/Student-Academic-Performance-Result-Analysis"
             },
             {
                 id: 12,
@@ -1000,7 +1007,8 @@
                     "Integrated MySQL database connectivity with parameterized queries for data integrity.",
                     "Included built-in HR summary metrics for department headcount and payroll totals."
                 ],
-                stack: ["Python", "Tkinter GUI", "MySQL", "CRUD Operations", "Desktop App"]
+                stack: ["Python", "Tkinter GUI", "MySQL", "CRUD Operations", "Desktop App"],
+                github: "https://github.com/Beniwalanshu/Employee-Management-HR-Analytics-System"
             },
             {
                 id: 13,
@@ -1013,7 +1021,8 @@
                     "Synchronized real-time stock deductions in MySQL upon every completed sale.",
                     "Added low-stock alerts and quick product search by ID or name."
                 ],
-                stack: ["Python", "Tkinter GUI", "MySQL", "Billing Automation", "Inventory Control"]
+                stack: ["Python", "Tkinter GUI", "MySQL", "Billing Automation", "Inventory Control"],
+                github: "https://github.com/Beniwalanshu/Inventory-Billing-Management-System"
             }
         ];
 
@@ -1407,7 +1416,7 @@
         }
 
         // =====================================================================
-        // 5. RENDER FILTER TABS & PROJECTS GRID (UNTOUCHED)
+        // 5. RENDER FILTER TABS & PROJECTS GRID
         // =====================================================================
         const filterTabsContainer = document.getElementById("filter-tabs");
         const projectsGrid = document.getElementById("projects-grid");
@@ -1516,7 +1525,7 @@
         });
 
         // =====================================================================
-        // 6. PROJECT DETAILS MODAL (UNTOUCHED)
+        // 6. PROJECT DETAILS MODAL
         // =====================================================================
         const modal = document.getElementById("project-modal");
         const modalBackdrop = document.getElementById("modal-backdrop");
