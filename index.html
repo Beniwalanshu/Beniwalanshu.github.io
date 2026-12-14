@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashwarya Kumar | Aspiring Data Analyst & Python Developer</title>
-    
+    <title>Ashwarya Kumar | Aspiring Data Analyst &amp; Python Developer</title>
+    <meta name="description" content="Portfolio of Ashwarya Kumar — B.Com (F) student at IGNOU and aspiring Data Analyst experienced in Python, Pandas, NumPy, SQL, Power BI, and Excel.">
+    <meta property="og:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
+    <meta property="og:description" content="Explore data analytics dashboards, SQL and Python projects, education timeline, and contact details for Ashwarya Kumar.">
+    <meta property="og:type" content="website">
+
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome 6 for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
@@ -36,7 +40,7 @@
                     },
                     animation: {
                         'blob': 'blob 8s infinite',
-                        'cursor': 'cursor .8s infinite',
+                        'cursor': 'cursor .85s infinite',
                     },
                     keyframes: {
                         blob: {
@@ -57,6 +61,9 @@
 
     <!-- Custom CSS for Glassmorphism, Scrollbar & Reveal Animations -->
     <style>
+        html {
+            scroll-padding-top: 5rem;
+        }
         body {
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
@@ -67,14 +74,14 @@
 
         /* Glassmorphism Cards */
         .glass-card {
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(148, 163, 184, 0.25);
         }
         .dark .glass-card {
-            background: rgba(17, 28, 48, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.14);
+            background: rgba(17, 28, 48, 0.68);
+            border: 1px solid rgba(56, 189, 248, 0.16);
         }
 
         /* Subtle Grid Background */
@@ -91,8 +98,8 @@
         /* Scroll Reveal Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -116,7 +123,7 @@
 
         /* Active Nav Link */
         .nav-link.active {
-            color: #06b6d4;
+            color: #0891b2;
             font-weight: 600;
         }
         .dark .nav-link.active {
@@ -130,87 +137,114 @@
         .modal-content {
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
+
+        /* Respect Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .animate-blob,
+            .animate-cursor {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-400">
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-300">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-600 focus:text-white focus:text-sm focus:font-semibold">
+        Skip to main content
+    </a>
 
     <!-- Ambient Background Glows -->
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
         <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl animate-blob"></div>
         <div class="absolute top-1/3 -right-32 w-96 h-96 bg-blue-600/15 dark:bg-blue-600/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2.5s;"></div>
         <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 5s;"></div>
     </div>
 
     <!-- ==================== STICKY NAVIGATION BAR ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/80 dark:bg-navy-950/80 backdrop-blur-lg border-b border-slate-200/70 dark:border-slate-800/70">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/85 dark:bg-navy-950/85 backdrop-blur-lg border-b border-slate-200/70 dark:border-slate-800/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo / Brand -->
-                <a href="#home" class="flex items-center gap-2.5 group">
+                <a href="#home" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-xl">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
                         AK
                     </div>
                     <div class="leading-tight">
                         <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight block">Ashwarya Kumar</span>
-                        <span class="text-[11px] font-medium text-cyan-600 dark:text-cyan-400 block">Data & Python Portfolio</span>
+                        <span class="text-[11px] font-medium text-cyan-700 dark:text-cyan-400 block">Data &amp; Python Portfolio</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-                    <a href="#home" class="nav-link hover:text-cyan-500 transition-colors py-1">Home</a>
-                    <a href="#about" class="nav-link hover:text-cyan-500 transition-colors py-1">About</a>
-                    <a href="#skills" class="nav-link hover:text-cyan-500 transition-colors py-1">Skills</a>
-                    <a href="#featured" class="nav-link hover:text-cyan-500 transition-colors py-1">Featured</a>
-                    <a href="#projects" class="nav-link hover:text-cyan-500 transition-colors py-1">Projects</a>
-                    <a href="#education" class="nav-link hover:text-cyan-500 transition-colors py-1">Education</a>
-                    <a href="#contact" class="nav-link hover:text-cyan-500 transition-colors py-1">Contact</a>
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#home" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Home</a>
+                    <a href="#about" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">About</a>
+                    <a href="#skills" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Skills</a>
+                    <a href="#featured" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Featured</a>
+                    <a href="#projects" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Projects</a>
+                    <a href="#education" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Education</a>
+                    <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Contact</a>
                 </nav>
 
                 <!-- Right Actions: Theme Toggle & Mobile Hamburger -->
-                <div class="flex items-center gap-3">
-                    <button id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-cyan-400 hover:border-cyan-500 transition-all">
-                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-cyan-400 hover:border-cyan-500 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base" aria-hidden="true"></i>
                     </button>
-                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-slate-200">
-                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-navy-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-xl">
-            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Home</a>
-            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">About & Strengths</a>
-            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Technical Skills</a>
-            <a href="#featured" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Featured Project</a>
-            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Projects (13)</a>
-            <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Education</a>
-            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Contact</a>
-        </div>
+        <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden bg-white/95 dark:bg-navy-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">About &amp; Strengths</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Technical Skills</a>
+            <a href="#featured" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Featured Project</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Projects (13)</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Education</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Contact</a>
+        </nav>
     </header>
 
-    <main class="pt-16">
+    <main id="main-content" class="pt-16">
         <!-- ==================== 1. HERO SECTION ==================== -->
-        <section id="home" class="relative min-h-[90vh] flex items-center py-16 sm:py-24">
+        <section id="home" class="relative min-h-[90vh] flex items-center py-14 sm:py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     <!-- Left Column: Intro & CTA -->
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 text-xs font-semibold tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
-                            Open to Entry-Level Data Analyst & Python Opportunities
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-400 text-xs font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-cyan-500" aria-hidden="true"></span>
+                            Open to Entry-Level Data Analyst &amp; Python Opportunities
                         </div>
 
-                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                            Hi, I'm <span class="bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">Ashwarya Kumar</span>
-                        </h1>
+                        <div class="space-y-2">
+                            <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">
+                                Hello, I'm
+                            </p>
+                            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.04] break-words">
+                                <span class="bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-400 bg-clip-text text-transparent drop-shadow-sm">
+                                    Ashwarya Kumar
+                                </span>
+                            </h1>
+                        </div>
 
                         <!-- Animated Typing Subtitle -->
-                        <div class="text-xl sm:text-2xl font-display font-semibold text-slate-700 dark:text-slate-200 h-9 flex items-center">
-                            <span id="typing-text" class="text-cyan-600 dark:text-cyan-400"></span>
-                            <span class="inline-block w-0.5 h-6 bg-cyan-500 ml-1 animate-cursor"></span>
+                        <div class="text-xl sm:text-2xl lg:text-[1.7rem] font-display font-semibold text-slate-700 dark:text-slate-200 min-h-[2.25rem] flex items-center">
+                            <span id="typing-text" class="text-cyan-700 dark:text-cyan-400">Aspiring Data Analyst</span>
+                            <span class="inline-block w-0.5 h-6 bg-cyan-500 ml-1.5 animate-cursor" aria-hidden="true"></span>
                         </div>
 
                         <!-- Career Objective -->
@@ -220,12 +254,12 @@
 
                         <!-- CTA Buttons -->
                         <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all">
-                                <i class="fa-solid fa-layer-group"></i>
+                            <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
                                 Explore Projects
                             </a>
-                            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl glass-card text-slate-800 dark:text-white font-semibold text-sm hover:border-cyan-500/60 hover:-translate-y-0.5 transition-all">
-                                <i class="fa-solid fa-paper-plane text-cyan-500"></i>
+                            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl glass-card text-slate-800 dark:text-white font-semibold text-sm hover:border-cyan-500/60 hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                                <i class="fa-solid fa-paper-plane text-cyan-600 dark:text-cyan-400" aria-hidden="true"></i>
                                 Contact Me
                             </a>
                         </div>
@@ -234,26 +268,23 @@
                         <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 max-w-xl">
                             <div class="glass-card rounded-2xl p-4 text-center sm:text-left hover:border-cyan-500/40 transition-colors">
                                 <div class="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">14</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Projects Completed</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">Projects Completed</div>
                             </div>
                             <div class="glass-card rounded-2xl p-4 text-center sm:text-left hover:border-cyan-500/40 transition-colors">
-                                <div class="text-2xl sm:text-3xl font-display font-extrabold text-cyan-600 dark:text-cyan-400">15+</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">Tools & Technologies</div>
+                                <div class="text-2xl sm:text-3xl font-display font-extrabold text-cyan-700 dark:text-cyan-400">15+</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 font-medium mt-0.5">Tools &amp; Technologies</div>
                             </div>
                             <div class="glass-card rounded-2xl p-4 text-center sm:text-left hover:border-cyan-500/40 transition-colors">
                                 <div class="text-lg sm:text-xl font-display font-extrabold text-slate-900 dark:text-white leading-tight pt-1">B.Com (F)</div>
-                                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">IGNOU (Pursuing)</div>
+                                <div class="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">IGNOU (Pursuing)</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Column: Rotating 3D Skill Sphere Graphic -->
-                    <!-- Right Column: Rotating 3D Skill Sphere Graphic (No Box/Border) -->
-<div class="lg:col-span-5">
-    <div class="relative w-full aspect-square max-w-[460px] mx-auto flex items-center justify-center">
-        <canvas id="skill-sphere-canvas" width="420" height="420" class="w-full h-full block"></canvas>
-    </div>
-</div>
+                    <div class="lg:col-span-5">
+                        <div class="relative w-full aspect-square max-w-[440px] mx-auto flex items-center justify-center">
+                            <canvas id="skill-sphere-canvas" width="420" height="420" aria-label="Interactive 3D sphere displaying core skills including Python, Power BI, MySQL, MS Excel, Pandas, and NumPy" role="img" class="w-full h-full block"></canvas>
                         </div>
                     </div>
                 </div>
@@ -264,64 +295,64 @@
         <section id="about" class="py-20 reveal">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Profile Overview</span>
-                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">About Me & Core Strengths</h2>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">Profile Overview</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">About Me &amp; Core Strengths</h2>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- Location & Summary Card -->
                     <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl mb-5">
-                                <i class="fa-solid fa-user-tie"></i>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-5">
+                                <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
                             </div>
-                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white mb-2">Who I Am</h3>
+                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white mb-2.5">Who I Am</h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Pursuing B.Com (F) from IGNOU with a strong passion for turning raw business data into actionable insights using Excel, SQL, Power BI, and Python.
+                                Pursuing B.Com (F) from IGNOU with a strong interest in organizing, cleaning, and analyzing data using Excel, SQL, Power BI, and Python to support clear business reporting.
                             </p>
                         </div>
                         <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
-                            <i class="fa-solid fa-location-dot text-cyan-500"></i>
+                            <i class="fa-solid fa-location-dot text-cyan-600 dark:text-cyan-400" aria-hidden="true"></i>
                             <span>Rewari, Haryana, India</span>
                         </div>
                     </div>
 
                     <!-- Core Strengths Pills -->
                     <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-cyan-500/40 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center text-xl mb-5">
-                            <i class="fa-solid fa-bolt"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white mb-4">Core Strengths</h3>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-sm font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-rocket text-xs"></i> Quick Learning
-                            </span>
-                            <span class="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-sm font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-puzzle-piece text-xs"></i> Problem Solving
-                            </span>
-                            <span class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-sm font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-arrows-rotate text-xs"></i> Adaptability
-                            </span>
-                            <span class="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-sm font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-graduation-cap text-xs"></i> Willingness to Learn
-                            </span>
-                        </div>
+                        <ul class="flex flex-wrap gap-2.5">
+                            <li class="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-800 dark:text-cyan-300 text-sm font-medium inline-flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-xs" aria-hidden="true"></i> Quick Learning
+                            </li>
+                            <li class="px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/25 text-blue-800 dark:text-blue-300 text-sm font-medium inline-flex items-center gap-2">
+                                <i class="fa-solid fa-puzzle-piece text-xs" aria-hidden="true"></i> Problem Solving
+                            </li>
+                            <li class="px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-800 dark:text-indigo-300 text-sm font-medium inline-flex items-center gap-2">
+                                <i class="fa-solid fa-arrows-rotate text-xs" aria-hidden="true"></i> Adaptability
+                            </li>
+                            <li class="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-sm font-medium inline-flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap text-xs" aria-hidden="true"></i> Willingness to Learn
+                            </li>
+                        </ul>
                     </div>
 
                     <!-- Languages Card -->
                     <div class="glass-card rounded-3xl p-6 sm:p-7 hover:border-cyan-500/40 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xl mb-5">
-                            <i class="fa-solid fa-language"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-language" aria-hidden="true"></i>
                         </div>
                         <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white mb-4">Languages</h3>
                         <div class="space-y-4">
-                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between gap-2">
                                 <span class="font-semibold text-sm text-slate-800 dark:text-white">Hindi</span>
-                                <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-semibold">Native / Fluent</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 font-semibold">Native / Fluent</span>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between gap-2">
                                 <span class="font-semibold text-sm text-slate-800 dark:text-white">English</span>
-                                <span class="text-xs px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold">Professional Working</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 font-semibold">Professional Working</span>
                             </div>
                         </div>
                     </div>
@@ -329,137 +360,141 @@
             </div>
         </section>
 
-        <!-- ==================== 3. TECHNICAL SKILLS SECTION (UPDATED) ==================== -->
+        <!-- ==================== 3. TECHNICAL SKILLS SECTION ==================== -->
         <section id="skills" class="py-20 reveal">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Toolkit & Stack</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">Toolkit &amp; Stack</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">Technical Skills</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                   <!-- Category 1: Programming -->
+                    <!-- Category 1: Programming -->
                     <div class="glass-card rounded-3xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
                         <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-brands fa-python"></i>
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-brands fa-python" aria-hidden="true"></i>
                             </div>
                             <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">Programming</h3>
                         </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-brands fa-python text-blue-500 w-5 text-center"></i>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-brands fa-python text-blue-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Python</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-table text-purple-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-table text-purple-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Pandas</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-cubes text-cyan-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-cubes text-cyan-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">NumPy</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-window-maximize text-indigo-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-window-maximize text-indigo-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Tkinter</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-plug text-sky-500 w-5 text-center"></i>
-                                <span class="text-sm font-semibold">SQLite & REST APIs</span>
-                            </div>
-                        </div>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-bolt text-teal-500 w-5 text-center" aria-hidden="true"></i>
+                                <span class="text-sm font-semibold">FastAPI &amp; Flask</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-plug text-sky-500 w-5 text-center" aria-hidden="true"></i>
+                                <span class="text-sm font-semibold">SQLite &amp; REST APIs</span>
+                            </li>
+                        </ul>
                     </div>
 
                     <!-- Category 2: Data Analytics -->
                     <div class="glass-card rounded-3xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
                         <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-chart-pie"></i>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
                             </div>
                             <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">Data Analytics</h3>
                         </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-file-excel text-emerald-500 w-5 text-center"></i>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-file-excel text-emerald-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">MS Excel</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-database text-sky-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-database text-sky-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">SQL (MySQL)</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-chart-column text-amber-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-chart-column text-amber-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Power BI</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-square-root-variable text-orange-500 w-5 text-center"></i>
-                                <span class="text-sm font-semibold">DAX & Power Query</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-filter text-cyan-500 w-5 text-center"></i>
-                                <span class="text-sm font-semibold">Data Cleaning & EDA</span>
-                            </div>
-                        </div>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-square-root-variable text-orange-500 w-5 text-center" aria-hidden="true"></i>
+                                <span class="text-sm font-semibold">DAX &amp; Power Query</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-filter text-cyan-500 w-5 text-center" aria-hidden="true"></i>
+                                <span class="text-sm font-semibold">Data Cleaning &amp; EDA</span>
+                            </li>
+                        </ul>
                     </div>
 
                     <!-- Category 3: Development Tools -->
                     <div class="glass-card rounded-3xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
                         <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-500 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
                             </div>
                             <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">Development Tools</h3>
                         </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-code text-sky-500 w-5 text-center"></i>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-code text-sky-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">VS Code</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-book-open text-orange-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-book-open text-orange-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Jupyter Notebook</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-circle-nodes text-emerald-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-circle-nodes text-emerald-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Anaconda</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-brands fa-git-alt text-rose-500 w-5 text-center"></i>
-                                <span class="text-sm font-semibold">Git & GitHub</span>
-                            </div>
-                        </div>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-brands fa-git-alt text-rose-500 w-5 text-center" aria-hidden="true"></i>
+                                <span class="text-sm font-semibold">Git &amp; GitHub</span>
+                            </li>
+                        </ul>
                     </div>
 
                     <!-- Category 4: APIs & Automation -->
                     <div class="glass-card rounded-3xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
                         <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-laptop-code"></i>
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
                             </div>
-                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">APIs & Automation</h3>
+                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">APIs &amp; Automation</h3>
                         </div>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-film text-purple-500 w-5 text-center"></i>
+                        <ul class="space-y-3">
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-film text-purple-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">FFmpeg</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-brands fa-youtube text-rose-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-brands fa-youtube text-rose-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">YouTube Data API</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-spider text-amber-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-spider text-amber-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Web Scraping</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-gears text-cyan-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-gears text-cyan-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">Data Processing</span>
-                            </div>
-                            <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
-                                <i class="fa-solid fa-folder-open text-indigo-500 w-5 text-center"></i>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/50 dark:border-slate-800">
+                                <i class="fa-solid fa-folder-open text-indigo-500 w-5 text-center" aria-hidden="true"></i>
                                 <span class="text-sm font-semibold">File Handling</span>
-                            </div>
-                        </div>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -470,12 +505,12 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="relative rounded-3xl p-[1px] bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 shadow-2xl shadow-cyan-500/10">
                     <div class="bg-white dark:bg-navy-900 rounded-[23px] p-7 sm:p-10 lg:p-12 overflow-hidden relative">
-                        <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                        
+                        <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                             <div class="lg:col-span-8 space-y-5">
-                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-blue-500/15 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider">
-                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-blue-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                                     Featured AI Workflow
                                 </div>
 
@@ -489,6 +524,7 @@
 
                                 <div class="flex flex-wrap gap-2.5 pt-1">
                                     <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">Python</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">FastAPI</span>
                                     <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">FFmpeg</span>
                                     <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">YouTube Data API</span>
                                     <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">Auto-Captions</span>
@@ -500,19 +536,19 @@
                                 <div class="rounded-2xl bg-slate-50 dark:bg-navy-950/90 border border-slate-200 dark:border-slate-800 p-5 space-y-3.5">
                                     <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Automation Pipeline</div>
                                     <div class="flex items-center gap-3 text-sm font-medium">
-                                        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-podcast"></i></span>
+                                        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-podcast" aria-hidden="true"></i></span>
                                         <span>1. Podcast Ingestion</span>
                                     </div>
                                     <div class="flex items-center gap-3 text-sm font-medium">
-                                        <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-closed-captioning"></i></span>
-                                        <span>2. AI Transcription & Clips</span>
+                                        <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i></span>
+                                        <span>2. AI Transcription &amp; Clips</span>
                                     </div>
                                     <div class="flex items-center gap-3 text-sm font-medium">
-                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-film"></i></span>
-                                        <span>3. Video & Caption Rendering</span>
+                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+                                        <span>3. Video &amp; Caption Rendering</span>
                                     </div>
                                     <div class="flex items-center gap-3 text-sm font-medium">
-                                        <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0"><i class="fa-brands fa-youtube"></i></span>
+                                        <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
                                         <span>4. YouTube Shorts Ready</span>
                                     </div>
                                 </div>
@@ -528,7 +564,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Portfolio Showcase</span>
-                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">Data Analytics & Python Projects</h2>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">Data Analytics &amp; Python Projects</h2>
                     <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
                         Explore all 13 hands-on projects across Excel, Power BI, MySQL, Pandas, NumPy, and Tkinter. Click any project card to view analytical highlights.
                     </p>
@@ -574,55 +610,55 @@
         <section id="education" class="py-20 reveal">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-14">
-                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Academic Background</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">Academic Background</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">Education Timeline</h2>
                 </div>
 
-                <div class="relative border-l-2 border-cyan-500/30 ml-4 sm:ml-6 space-y-8">
+                <div class="relative border-l-2 border-cyan-500/35 ml-4 sm:ml-6 space-y-8">
                     <!-- Item 1 -->
                     <div class="relative pl-8 sm:pl-10">
-                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-50 dark:border-navy-950 shadow-md shadow-cyan-500/40"></span>
+                        <span class="absolute -left-[11px] top-6 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-50 dark:border-navy-950 shadow-md shadow-cyan-500/40" aria-hidden="true"></span>
                         <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/40 transition-all">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-bold">Pursuing</span>
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 text-xs font-bold">Pursuing</span>
                                 <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Undergraduate</span>
                             </div>
                             <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">Bachelor of Commerce (B.Com F)</h3>
-                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
-                                <i class="fa-solid fa-building-columns text-cyan-500 mr-1.5"></i>
-                                Indira Gandhi National Open University (IGNOU)
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1.5 flex items-center gap-2">
+                                <i class="fa-solid fa-building-columns text-cyan-600 dark:text-cyan-400" aria-hidden="true"></i>
+                                <span>Indira Gandhi National Open University (IGNOU)</span>
                             </p>
                         </div>
                     </div>
 
                     <!-- Item 2 -->
                     <div class="relative pl-8 sm:pl-10">
-                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-blue-500 border-4 border-slate-50 dark:border-navy-950"></span>
+                        <span class="absolute -left-[11px] top-6 w-5 h-5 rounded-full bg-blue-500 border-4 border-slate-50 dark:border-navy-950" aria-hidden="true"></span>
                         <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/40 transition-all">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">2024</span>
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Score: 80%</span>
+                                <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 text-xs font-bold">2024</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold">Score: 80%</span>
                             </div>
                             <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">Class 12 - Commerce</h3>
-                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
-                                <i class="fa-solid fa-school text-blue-500 mr-1.5"></i>
-                                Rao Phalad Singh Public School
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1.5 flex items-center gap-2">
+                                <i class="fa-solid fa-school text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
+                                <span>Rao Phalad Singh Public School</span>
                             </p>
                         </div>
                     </div>
 
                     <!-- Item 3 -->
                     <div class="relative pl-8 sm:pl-10">
-                        <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-indigo-500 border-4 border-slate-50 dark:border-navy-950"></span>
+                        <span class="absolute -left-[11px] top-6 w-5 h-5 rounded-full bg-indigo-500 border-4 border-slate-50 dark:border-navy-950" aria-hidden="true"></span>
                         <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/40 transition-all">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold">2022</span>
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Score: 78%</span>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 text-xs font-bold">2022</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-bold">Score: 78%</span>
                             </div>
                             <h3 class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">Class 10</h3>
-                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
-                                <i class="fa-solid fa-school text-indigo-500 mr-1.5"></i>
-                                Rao Phalad Singh Public School
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1.5 flex items-center gap-2">
+                                <i class="fa-solid fa-school text-indigo-600 dark:text-indigo-400" aria-hidden="true"></i>
+                                <span>Rao Phalad Singh Public School</span>
                             </p>
                         </div>
                     </div>
@@ -634,7 +670,7 @@
         <section id="contact" class="py-20 reveal">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Get In Touch</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">Get In Touch</span>
                     <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">Contact Me</h2>
                     <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
                         Have an entry-level opportunity, internship, or project collaboration in mind? Feel free to reach out!
@@ -647,48 +683,48 @@
                         <!-- Email Card -->
                         <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4 hover:border-cyan-500/40 transition-all">
                             <div class="flex items-center gap-4 min-w-0">
-                                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-lg shrink-0">
-                                    <i class="fa-solid fa-envelope"></i>
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                                 </div>
                                 <div class="min-w-0">
                                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</p>
-                                    <a href="mailto:ashwaryabeniwal@gmail.com" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-cyan-500 transition-colors truncate block">
+                                    <a href="mailto:ashwaryabeniwal@gmail.com" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors truncate block">
                                         ashwaryabeniwal@gmail.com
                                     </a>
                                 </div>
                             </div>
-                            <button id="copy-email-btn" title="Copy Email Address" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-cyan-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5">
-                                <i class="fa-regular fa-copy"></i>
+                            <button id="copy-email-btn" type="button" aria-label="Copy email address" title="Copy Email Address" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-cyan-500 hover:text-white text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all shrink-0 inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
                                 <span>Copy</span>
                             </button>
                         </div>
 
                         <!-- Phone Card -->
-                        <a href="tel:9817634318" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all group">
-                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-                                <i class="fa-solid fa-phone"></i>
+                        <a href="tel:9817634318" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</p>
-                                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">+91 9817634318</p>
+                                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">+91 9817634318</p>
                             </div>
                         </a>
 
                         <!-- GitHub Card -->
-                        <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all group">
+                        <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
                             <div class="w-12 h-12 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition-transform">
-                                <i class="fa-brands fa-github"></i>
+                                <i class="fa-brands fa-github" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub</p>
-                                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">github.com/Beniwalanshu</p>
+                                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">github.com/Beniwalanshu</p>
                             </div>
                         </a>
 
                         <!-- Location Card -->
                         <div class="glass-card rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
@@ -705,21 +741,26 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Your Name</label>
-                                    <input type="text" id="name" name="name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all">
+                                    <input type="text" id="name" name="name" required autocomplete="name" placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all">
                                 </div>
                                 <div>
                                     <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Your Email</label>
-                                    <input type="email" id="email" name="email" required placeholder="e.g. rahul@company.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all">
+                                    <input type="email" id="email" name="email" required autocomplete="email" placeholder="e.g. rahul@company.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all">
                                 </div>
                             </div>
                             <div>
                                 <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">Message</label>
                                 <textarea id="message" name="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all resize-none"></textarea>
                             </div>
-                            <button id="submit-btn" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                Send Message
-                            </button>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                                <button id="submit-btn" type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                    Send Message
+                                </button>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    Or email directly at <a href="mailto:ashwaryabeniwal@gmail.com" class="text-cyan-700 dark:text-cyan-400 underline underline-offset-2">ashwaryabeniwal@gmail.com</a>
+                                </p>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -728,7 +769,7 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-navy-950/80 backdrop-blur-md py-8">
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-navy-950/85 backdrop-blur-md py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
                 <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-xs">
@@ -737,8 +778,16 @@
                 <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Ashwarya Kumar</span>
             </div>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center">
-                &copy; <span id="current-year"></span> Ashwarya Kumar. All rights reserved. Built with HTML, CSS & JavaScript.
+                &copy; <span id="current-year"></span> Ashwarya Kumar. All rights reserved. Built with HTML, CSS &amp; JavaScript.
             </p>
+            <div class="flex items-center gap-4 text-sm text-slate-600 dark:text-slate-300">
+                <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                    <i class="fa-brands fa-github text-lg" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:ashwaryabeniwal@gmail.com" aria-label="Send Email" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                    <i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i>
+                </a>
+            </div>
         </div>
     </footer>
 
@@ -746,7 +795,7 @@
     <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
         <!-- Backdrop -->
         <div id="modal-backdrop" class="modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-sm opacity-0"></div>
-        
+
         <!-- Modal Box -->
         <div id="modal-box" class="modal-content relative w-full max-w-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden opacity-0 scale-95 max-h-[90vh] flex flex-col">
             <!-- Modal Header -->
@@ -768,7 +817,7 @@
                 </div>
 
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">Key Analytical Highlights & Deliverables</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">Key Analytical Highlights &amp; Deliverables</h4>
                     <ul id="modal-highlights" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300"></ul>
                 </div>
 
@@ -793,12 +842,12 @@
     </div>
 
     <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+    <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // =====================================================================
-        // 1. ALL 13 PORTFOLIO PROJECTS DATA
+        // 1. ALL 13 PORTFOLIO PROJECTS DATA (UNTOUCHED)
         // =====================================================================
         const projectsData = [
             {
@@ -973,7 +1022,6 @@
             }
         ];
 
-        // Styling metadata per technology
         const techMeta = {
             "Excel": {
                 icon: "fa-solid fa-file-excel",
@@ -1020,6 +1068,8 @@
         let activeCategory = "All";
         let searchQuery = "";
 
+        const prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         // =====================================================================
         // 2. THEME TOGGLE (DARK / LIGHT MODE)
         // =====================================================================
@@ -1062,15 +1112,20 @@
         const mobileMenu = document.getElementById("mobile-menu");
         const mobileMenuIcon = document.getElementById("mobile-menu-icon");
 
+        function setMobileMenuState(open) {
+            mobileMenu.classList.toggle("hidden", !open);
+            mobileMenuBtn.setAttribute("aria-expanded", String(open));
+            mobileMenuIcon.className = open ? "fa-solid fa-xmark text-lg" : "fa-solid fa-bars text-base";
+        }
+
         mobileMenuBtn.addEventListener("click", () => {
-            const isHidden = mobileMenu.classList.toggle("hidden");
-            mobileMenuIcon.className = isHidden ? "fa-solid fa-bars text-base" : "fa-solid fa-xmark text-lg";
+            const isCurrentlyOpen = !mobileMenu.classList.contains("hidden");
+            setMobileMenuState(!isCurrentlyOpen);
         });
 
         document.querySelectorAll(".mobile-nav-link").forEach(link => {
             link.addEventListener("click", () => {
-                mobileMenu.classList.add("hidden");
-                mobileMenuIcon.className = "fa-solid fa-bars text-base";
+                setMobileMenuState(false);
             });
         });
 
@@ -1085,10 +1140,16 @@
         ];
         const typingEl = document.getElementById("typing-text");
         let phraseIdx = 0;
-        let charIdx = 0;
+        let charIdx = typingPhrases[0].length;
         let isDeleting = false;
 
         function typeLoop() {
+            if (!typingEl) return;
+            if (prefersReducedMotion()) {
+                typingEl.textContent = typingPhrases[0];
+                return;
+            }
+
             const currentPhrase = typingPhrases[phraseIdx];
             if (isDeleting) {
                 charIdx--;
@@ -1111,12 +1172,13 @@
         }
 
         // =====================================================================
-        // 4B. ROTATING 3D SKILL SPHERE (WITH YOUR SKILLS)
+        // 4B. ROTATING 3D SKILL SPHERE (VISIBILITY-AWARE & HiDPI)
         // =====================================================================
         function initSkillSphere() {
             const canvas = document.getElementById("skill-sphere-canvas");
             if (!canvas) return;
             const ctx = canvas.getContext("2d");
+            if (!ctx) return;
 
             const mySkillLabels = [
                 { text: "Python", lat: -0.78, lon: 0.2, primary: true },
@@ -1169,8 +1231,23 @@
                 }
             }
 
-            let angleY = 0;
+            let angleY = 0.35;
             const tiltX = 0.24;
+            let isVisible = true;
+            let rafId = null;
+
+            function syncCanvasResolution() {
+                const rect = canvas.getBoundingClientRect();
+                const logicalSize = Math.max(240, Math.min(440, Math.round(rect.width || 420)));
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const targetPx = Math.round(logicalSize * dpr);
+
+                if (canvas.width !== targetPx || canvas.height !== targetPx) {
+                    canvas.width = targetPx;
+                    canvas.height = targetPx;
+                }
+                return { size: logicalSize, dpr };
+            }
 
             function drawRoundRect(x, y, w, h, r) {
                 ctx.beginPath();
@@ -1183,18 +1260,18 @@
             }
 
             function renderFrame() {
-                const size = 420;
-                if (canvas.width !== size || canvas.height !== size) {
-                    canvas.width = size;
-                    canvas.height = size;
-                }
+                const { size, dpr } = syncCanvasResolution();
+                ctx.save();
+                ctx.scale(dpr, dpr);
 
-                angleY += 0.006;
+                if (!prefersReducedMotion()) {
+                    angleY += 0.0055;
+                }
                 ctx.clearRect(0, 0, size, size);
 
                 const cx = size / 2;
                 const cy = size / 2;
-                const sphereR = size * 0.36;
+                const sphereR = size * 0.35;
                 const cosY = Math.cos(angleY);
                 const sinY = Math.sin(angleY);
                 const cosX = Math.cos(tiltX);
@@ -1206,7 +1283,7 @@
                 ctx.rotate(-0.14);
                 ctx.beginPath();
                 ctx.ellipse(0, 0, sphereR * 1.15, sphereR * 0.24, 0, 0, Math.PI * 2);
-                ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
                 ctx.lineWidth = 1;
                 ctx.stroke();
                 ctx.restore();
@@ -1273,9 +1350,9 @@
 
                 for (let i = 0; i < projectedSkills.length; i++) {
                     const sp = projectedSkills[i];
-                    const depthFactor = (sp.z + 1) * 0.5; // 0 (back) to 1 (front)
-                    const alpha = 0.28 + depthFactor * 0.72;
-                    const fontSize = Math.round((sp.primary ? 11 : 10) + depthFactor * 2.5);
+                    const depthFactor = (sp.z + 1) * 0.5;
+                    const alpha = 0.32 + depthFactor * 0.68;
+                    const fontSize = Math.round((sp.primary ? 11 : 10) + depthFactor * 2.2);
 
                     ctx.save();
                     ctx.globalAlpha = alpha;
@@ -1288,7 +1365,7 @@
                     const by = sp.sy - boxH / 2;
 
                     drawRoundRect(bx, by, boxW, boxH, boxH / 2);
-                    ctx.fillStyle = isDark ? "rgba(5, 11, 20, 0.85)" : "rgba(255, 255, 255, 0.92)";
+                    ctx.fillStyle = isDark ? "rgba(5, 11, 20, 0.88)" : "rgba(255, 255, 255, 0.94)";
                     ctx.fill();
 
                     ctx.lineWidth = sp.z > 0.2 ? 1.2 : 0.8;
@@ -1304,14 +1381,38 @@
                     ctx.restore();
                 }
 
-                requestAnimationFrame(renderFrame);
+                ctx.restore();
+
+                if (!prefersReducedMotion() && isVisible) {
+                    rafId = requestAnimationFrame(renderFrame);
+                } else {
+                    rafId = null;
+                }
             }
 
-            requestAnimationFrame(renderFrame);
+            renderFrame();
+
+            if (!prefersReducedMotion() && "IntersectionObserver" in window) {
+                const sphereObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isVisible = entry.isIntersecting;
+                        if (isVisible && !rafId) {
+                            rafId = requestAnimationFrame(renderFrame);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                sphereObserver.observe(canvas);
+            }
+
+            window.addEventListener("resize", () => {
+                if (!rafId) {
+                    renderFrame();
+                }
+            });
         }
 
         // =====================================================================
-        // 5. RENDER FILTER TABS & PROJECTS GRID
+        // 5. RENDER FILTER TABS & PROJECTS GRID (UNTOUCHED)
         // =====================================================================
         const filterTabsContainer = document.getElementById("filter-tabs");
         const projectsGrid = document.getElementById("projects-grid");
@@ -1420,7 +1521,7 @@
         });
 
         // =====================================================================
-        // 6. PROJECT DETAILS MODAL
+        // 6. PROJECT DETAILS MODAL (UNTOUCHED)
         // =====================================================================
         const modal = document.getElementById("project-modal");
         const modalBackdrop = document.getElementById("modal-backdrop");
@@ -1489,7 +1590,7 @@
         });
 
         // =====================================================================
-        // 7. COPY EMAIL & WEB3FORMS CONTACT SUBMIT + TOAST NOTIFICATIONS
+        // 7. COPY EMAIL & HONEST CONTACT FORM SUBMISSION + TOASTS
         // =====================================================================
         function showToast(message, type = "success") {
             const container = document.getElementById("toast-container");
@@ -1506,7 +1607,7 @@
                 : "fa-circle-check";
 
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 ${colors}`;
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i><span>${message}</span>`;
             container.appendChild(toast);
 
             requestAnimationFrame(() => {
@@ -1516,23 +1617,27 @@
             setTimeout(() => {
                 toast.classList.add("translate-y-4", "opacity-0");
                 setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            }, 3800);
         }
 
-        document.getElementById("copy-email-btn").addEventListener("click", () => {
+        document.getElementById("copy-email-btn").addEventListener("click", async () => {
             const email = "ashwaryabeniwal@gmail.com";
             try {
-                const tempInput = document.createElement("textarea");
-                tempInput.value = email;
-                tempInput.style.position = "fixed";
-                tempInput.style.opacity = "0";
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(email);
+                } else {
+                    const tempInput = document.createElement("textarea");
+                    tempInput.value = email;
+                    tempInput.style.position = "fixed";
+                    tempInput.style.opacity = "0";
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tempInput);
+                }
                 showToast("Email copied to clipboard!", "success");
             } catch (err) {
-                showToast("Could not copy email. Please copy manually.", "error");
+                showToast("Could not copy email automatically. Please copy ashwaryabeniwal@gmail.com.", "error");
             }
         });
 
@@ -1546,7 +1651,7 @@
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
             if (!name || !email || !message) {
-                showToast("Please fill in all fields before sending.", "error");
+                showToast("Please fill in your name, email, and message.", "error");
                 return;
             }
             if (!emailRegex.test(email)) {
@@ -1555,16 +1660,15 @@
             }
 
             const formData = new FormData(form);
-            const accessKey = formData.get("access_key");
+            const accessKey = String(formData.get("access_key") || "").trim();
 
             if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-                showToast(`Thank you, ${name}! (Add Web3Forms key to receive emails)`, "info");
-                form.reset();
+                showToast("Form key isn't set yet — message was not sent. Please email ashwaryabeniwal@gmail.com directly.", "info");
                 return;
             }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending...`;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Sending...`;
 
             try {
                 const response = await fetch("https://api.web3forms.com/submit", {
@@ -1573,32 +1677,37 @@
                     body: JSON.stringify(Object.fromEntries(formData))
                 });
                 const result = await response.json();
-                if (response.status === 200) {
+                if (response.ok && result.success) {
                     showToast(`Thank you, ${name}! Your message has been sent.`, "success");
                     form.reset();
                 } else {
-                    showToast(result.message || "Something went wrong. Please try again.", "error");
+                    showToast(result.message || "Could not send message. Please try emailing directly.", "error");
                 }
             } catch (error) {
-                showToast("Network error. Please try again later.", "error");
+                showToast("Network error while sending. Please email ashwaryabeniwal@gmail.com directly.", "error");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Message`;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message`;
             }
         });
 
         // =====================================================================
         // 8. SCROLL REVEAL & ACTIVE NAV LINK HIGHLIGHTING
         // =====================================================================
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                }
-            });
-        }, { threshold: 0.12 });
+        if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+            document.querySelectorAll(".reveal").forEach(el => el.classList.add("active"));
+        } else {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
 
-        document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+            document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+        }
 
         const sections = document.querySelectorAll("section[id]");
         const navLinks = document.querySelectorAll(".nav-link");
@@ -1613,11 +1722,11 @@
             });
             navLinks.forEach(link => {
                 link.classList.remove("active");
-                if (link.getAttribute("href") === `#${current}`) {
+                if (current && link.getAttribute("href") === `#${current}`) {
                     link.classList.add("active");
                 }
             });
-        });
+        }, { passive: true });
 
         // =====================================================================
         // 9. INITIALIZE ON LOAD
