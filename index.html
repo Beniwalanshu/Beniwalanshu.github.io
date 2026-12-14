@@ -281,10 +281,13 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Rotating 3D Skill Sphere Graphic -->
+                    <!-- Right Column: Rotating 3D Skill Sphere Graphic (Interactive Drag + Auto-Spin) -->
                     <div class="lg:col-span-5">
-                        <div class="relative w-full aspect-square max-w-[440px] mx-auto flex items-center justify-center">
-                            <canvas id="skill-sphere-canvas" width="420" height="420" aria-label="Interactive 3D sphere displaying core skills including Python, Power BI, MySQL, MS Excel, Pandas, and NumPy" role="img" class="w-full h-full block"></canvas>
+                        <div class="relative w-full aspect-square max-w-[440px] mx-auto flex flex-col items-center justify-center">
+                            <canvas id="skill-sphere-canvas" width="420" height="420" aria-label="Interactive 3D sphere displaying core skills including Python, Power BI, MySQL, MS Excel, Pandas, and NumPy" role="img" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+                            <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 mt-1 select-none">
+                                <i class="fa-solid fa-hand-pointer mr-1 text-cyan-500/80" aria-hidden="true"></i>Drag to rotate 360°
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -806,6 +809,11 @@
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-7 overflow-y-auto space-y-6">
+                <!-- Modal Preview Banner Image -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-navy-950 aspect-[16/9] max-h-56 w-full">
+                    <img id="modal-image" src="" alt="Project Preview" class="w-full h-full object-cover">
+                </div>
+
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">Project Overview</h4>
                     <p id="modal-overview" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
@@ -842,7 +850,63 @@
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // =====================================================================
-        // 1. ALL 13 PORTFOLIO PROJECTS DATA (WITH GITHUB REPO LINKS)
+        // 0. HIGH-RESOLUTION CUSTOM ANALYTICS PREVIEW THUMBNAIL GENERATOR (SVG)
+        // =====================================================================
+        function createProjectThumb(cfg) {
+            const { accent, accent2, kpi1, val1, kpi2, val2, bars, tag } = cfg;
+            const barHeights = bars || [44, 68, 52, 85, 62, 92, 74];
+            const barElements = barHeights.map((h, i) => {
+                const x = 36 + i * 32;
+                const y = 176 - h;
+                const fill = i === barHeights.length - 2 ? accent2 : accent;
+                return `<rect x="${x}" y="${y}" width="20" height="${h}" rx="4" fill="${fill}" opacity="${0.72 + (i * 0.04)}"/>`;
+            }).join("");
+
+            const linePoints = barHeights.map((h, i) => `${46 + i * 32},${166 - h}`).join(" ");
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#07101f"/>
+                        <stop offset="100%" stop-color="#0f1e36"/>
+                    </linearGradient>
+                    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#13233d"/>
+                        <stop offset="100%" stop-color="#0c1729"/>
+                    </linearGradient>
+                </defs>
+                <rect width="480" height="240" fill="url(#bg)"/>
+                <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+                    <line x1="0" y1="48" x2="480" y2="48"/><line x1="0" y1="96" x2="480" y2="96"/>
+                    <line x1="0" y1="144" x2="480" y2="144"/><line x1="0" y1="192" x2="480" y2="192"/>
+                </g>
+                <!-- Window Header -->
+                <circle cx="24" cy="22" r="4.5" fill="#ef4444"/><circle cx="38" cy="22" r="4.5" fill="#f59e0b"/><circle cx="52" cy="22" r="4.5" fill="#10b981"/>
+                <rect x="355" y="12" width="102" height="20" rx="10" fill="${accent}" fill-opacity="0.18" stroke="${accent}" stroke-opacity="0.5"/>
+                <text x="406" y="25" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="${accent}" text-anchor="middle">${tag}</text>
+
+                <!-- Left Chart Panel -->
+                <rect x="20" y="44" width="265" height="174" rx="12" fill="url(#cardGrad)" stroke="${accent}" stroke-opacity="0.25"/>
+                <text x="36" y="66" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#94a3b8">PERFORMANCE TREND</text>
+                ${barElements}
+                <polyline fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" points="${linePoints}"/>
+
+                <!-- Right KPI Cards -->
+                <rect x="298" y="44" width="162" height="80" rx="12" fill="url(#cardGrad)" stroke="${accent}" stroke-opacity="0.25"/>
+                <text x="314" y="68" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#94a3b8">${kpi1}</text>
+                <text x="314" y="98" font-family="Plus Jakarta Sans,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${val1}</text>
+                <rect x="314" y="108" width="46" height="4" rx="2" fill="${accent}"/>
+
+                <rect x="298" y="138" width="162" height="80" rx="12" fill="url(#cardGrad)" stroke="${accent2}" stroke-opacity="0.25"/>
+                <text x="314" y="162" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#94a3b8">${kpi2}</text>
+                <text x="314" y="192" font-family="Plus Jakarta Sans,sans-serif" font-size="22" font-weight="800" fill="${accent2}">${val2}</text>
+                <rect x="314" y="202" width="62" height="4" rx="2" fill="${accent2}"/>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // =====================================================================
+        // 1. ALL 13 PORTFOLIO PROJECTS DATA (WITH IMAGES & GITHUB REPO LINKS)
         // =====================================================================
         const projectsData = [
             {
@@ -856,7 +920,9 @@
                     "Automated revenue, profit margin, and YoY growth calculations using XLOOKUP & SUMIFS.",
                     "Created interactive charts highlighting peak shopping seasons and top-selling SKUs."
                 ],
-                stack: ["MS Excel", "Pivot Tables", "XLOOKUP", "Data Visualization", "Business Reporting"]
+                stack: ["MS Excel", "Pivot Tables", "XLOOKUP", "Data Visualization", "Business Reporting"],
+                github: "https://github.com/Beniwalanshu/Retail-Sales-Analysis-Business-Reporting",
+                fallbackImage: createProjectThumb({ accent: "#10b981", accent2: "#22d3ee", kpi1: "NET REVENUE", val1: "₹48.6L", kpi2: "YOY GROWTH", val2: "+18.4%", bars: [42, 58, 50, 74, 68, 92, 80], tag: "EXCEL BI" })
             },
             {
                 id: 2,
@@ -869,7 +935,9 @@
                     "Tracked monthly attrition rates and identified high-turnover roles using conditional formatting.",
                     "Designed an interactive HR dashboard with timeline filters for leadership reviews."
                 ],
-                stack: ["MS Excel", "HR Metrics", "Conditional Formatting", "Pivot Charts", "Salary Modeling"]
+                stack: ["MS Excel", "HR Metrics", "Conditional Formatting", "Pivot Charts", "Salary Modeling"],
+                github: "https://github.com/Beniwalanshu/Employee-HR-Analytics-Salary-Analysis",
+                fallbackImage: createProjectThumb({ accent: "#10b981", accent2: "#38bdf8", kpi1: "WORKFORCE", val1: "1,240", kpi2: "RETENTION", val2: "91.2%", bars: [78, 72, 65, 82, 76, 88, 70], tag: "HR ANALYTICS" })
             },
             {
                 id: 3,
@@ -883,7 +951,9 @@
                     "Delivered actionable insights on high-margin categories and discount impact."
                 ],
                 stack: ["Power BI", "DAX", "Power Query", "Data Modeling", "E-Commerce KPIs"],
-                github: "https://github.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard"
+                github: "https://github.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard",
+                image: "https://raw.githubusercontent.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard/main/images/dashboard_preview.png",
+                fallbackImage: createProjectThumb({ accent: "#f59e0b", accent2: "#06b6d4", kpi1: "ORDERS", val1: "2,500", kpi2: "UPI SHARE", val2: "46.0%", bars: [48, 62, 55, 78, 84, 96, 88], tag: "POWER BI" })
             },
             {
                 id: 4,
@@ -897,7 +967,9 @@
                     "Visualized branch-wise financial performance with interactive risk filters."
                 ],
                 stack: ["Power BI", "DAX Time Intelligence", "Financial Analytics", "Power Query", "KPI Cards"],
-                github: "https://github.com/Beniwalanshu/Banking-Financial-Performance-Dashboard"
+                github: "https://github.com/Beniwalanshu/Banking-Financial-Performance-Dashboard",
+                image: "https://raw.githubusercontent.com/Beniwalanshu/Banking-Financial-Performance-Dashboard/main/images/dashboard_preview.png",
+                fallbackImage: createProjectThumb({ accent: "#f59e0b", accent2: "#10b981", kpi1: "LOAN BOOK", val1: "₹84.2Cr", kpi2: "AVG CIBIL", val2: "735", bars: [55, 64, 70, 76, 82, 90, 85], tag: "BANKING BI" })
             },
             {
                 id: 5,
@@ -911,7 +983,9 @@
                     "Enabled quick filtering by doctor specialization, admission type, and date range."
                 ],
                 stack: ["Power BI", "Healthcare KPIs", "DAX", "Power Query", "Operational Reporting"],
-                github: "https://github.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard"
+                github: "https://github.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard",
+                image: "https://raw.githubusercontent.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard/main/images/dashboard_preview.png",
+                fallbackImage: createProjectThumb({ accent: "#3b82f6", accent2: "#22d3ee", kpi1: "PATIENT VISITS", val1: "2,800", kpi2: "INSURANCE", val2: "69.0%", bars: [50, 68, 60, 84, 72, 91, 79], tag: "HEALTHCARE" })
             },
             {
                 id: 6,
@@ -925,7 +999,9 @@
                     "Identified slow-moving and overstocked SKUs to optimize working capital."
                 ],
                 stack: ["Power BI", "Supply Chain Analytics", "DAX", "Inventory KPIs", "Data Modeling"],
-                github: "https://github.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard"
+                github: "https://github.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard",
+                image: "https://raw.githubusercontent.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard/main/images/dashboard_preview.png",
+                fallbackImage: createProjectThumb({ accent: "#8b5cf6", accent2: "#10b981", kpi1: "SHIPMENTS", val1: "2,600", kpi2: "OTD SLA", val2: "66.4%", bars: [62, 54, 76, 68, 86, 94, 81], tag: "LOGISTICS" })
             },
             {
                 id: 7,
@@ -939,7 +1015,8 @@
                     "Calculated monthly revenue growth, cart abandonment metrics, and category sales share."
                 ],
                 stack: ["MySQL", "SQL Queries", "CTEs & Window Functions", "Database Design", "Joins"],
-                github: "https://github.com/Beniwalanshu/E-Commerce-Database-Sales-Analysis"
+                github: "https://github.com/Beniwalanshu/E-Commerce-Database-Sales-Analysis",
+                fallbackImage: createProjectThumb({ accent: "#0ea5e9", accent2: "#22d3ee", kpi1: "SQL QUERIES", val1: "25+ CTEs", kpi2: "SCHEMA", val2: "3NF SQL", bars: [45, 70, 62, 88, 79, 95, 84], tag: "MYSQL EDA" })
             },
             {
                 id: 8,
@@ -952,7 +1029,9 @@
                     "Aggregated account-level risk scores using subqueries and window aggregations.",
                     "Generated structured audit views summarizing flagged transactions by branch and channel."
                 ],
-                stack: ["MySQL", "Fraud Detection", "Window Functions", "Subqueries", "Data Auditing"]
+                stack: ["MySQL", "Fraud Detection", "Window Functions", "Subqueries", "Data Auditing"],
+                github: "https://github.com/Beniwalanshu/Banking-Transaction-Fraud-Analysis",
+                fallbackImage: createProjectThumb({ accent: "#0ea5e9", accent2: "#f43f5e", kpi1: "RISK AUDIT", val1: "100% LOGS", kpi2: "ANOMALIES", val2: "FLAGGED", bars: [38, 52, 88, 44, 92, 60, 48], tag: "FRAUD SQL" })
             },
             {
                 id: 9,
@@ -966,7 +1045,8 @@
                     "Identified content addition trends over the years and average movie durations."
                 ],
                 stack: ["Python", "Pandas", "Data Cleaning", "EDA", "Jupyter Notebook"],
-                github: "https://github.com/Beniwalanshu/netflix-movies-tv-shows-eda"
+                github: "https://github.com/Beniwalanshu/netflix-movies-tv-shows-eda",
+                fallbackImage: createProjectThumb({ accent: "#a855f7", accent2: "#f43f5e", kpi1: "TITLES", val1: "8,807", kpi2: "MOVIES / TV", val2: "70 / 30%", bars: [35, 48, 64, 82, 94, 89, 76], tag: "PANDAS EDA" })
             },
             {
                 id: 10,
@@ -980,7 +1060,8 @@
                     "Engineered features for average basket size and repeat purchase frequency."
                 ],
                 stack: ["Python", "Pandas", "Customer Segmentation", "EDA", "Data Wrangling"],
-                github: "https://github.com/Beniwalanshu/Retail-Customer-Shopping-Analysis"
+                github: "https://github.com/Beniwalanshu/Retail-Customer-Shopping-Analysis",
+                fallbackImage: createProjectThumb({ accent: "#a855f7", accent2: "#22d3ee", kpi1: "RFM TIERS", val1: "4 SEGMENTS", kpi2: "BASKET AVG", val2: "₹3,420", bars: [52, 66, 74, 60, 85, 93, 82], tag: "RFM PYTHON" })
             },
             {
                 id: 11,
@@ -994,7 +1075,8 @@
                     "Normalized scores and automated grade classification without slow Python loops."
                 ],
                 stack: ["Python", "NumPy", "Statistical Analysis", "Vectorization", "Array Computing"],
-                github: "https://github.com/Beniwalanshu/Student-Academic-Performance-Result-Analysis"
+                github: "https://github.com/Beniwalanshu/Student-Academic-Performance-Result-Analysis",
+                fallbackImage: createProjectThumb({ accent: "#06b6d4", accent2: "#3b82f6", kpi1: "PERCENTILE", val1: "P95 RANK", kpi2: "PASS RATE", val2: "94.5%", bars: [40, 58, 76, 92, 84, 68, 52], tag: "NUMPY STATS" })
             },
             {
                 id: 12,
@@ -1008,7 +1090,8 @@
                     "Included built-in HR summary metrics for department headcount and payroll totals."
                 ],
                 stack: ["Python", "Tkinter GUI", "MySQL", "CRUD Operations", "Desktop App"],
-                github: "https://github.com/Beniwalanshu/Employee-Management-HR-Analytics-System"
+                github: "https://github.com/Beniwalanshu/Employee-Management-HR-Analytics-System",
+                fallbackImage: createProjectThumb({ accent: "#6366f1", accent2: "#22d3ee", kpi1: "MODULES", val1: "FULL CRUD", kpi2: "BACKEND", val2: "MYSQL DB", bars: [64, 72, 68, 84, 78, 90, 86], tag: "PYTHON GUI" })
             },
             {
                 id: 13,
@@ -1022,7 +1105,8 @@
                     "Added low-stock alerts and quick product search by ID or name."
                 ],
                 stack: ["Python", "Tkinter GUI", "MySQL", "Billing Automation", "Inventory Control"],
-                github: "https://github.com/Beniwalanshu/Inventory-Billing-Management-System"
+                github: "https://github.com/Beniwalanshu/Inventory-Billing-Management-System",
+                fallbackImage: createProjectThumb({ accent: "#6366f1", accent2: "#10b981", kpi1: "INVOICING", val1: "AUTO GST", kpi2: "STOCK SYNC", val2: "REAL-TIME", bars: [58, 74, 82, 70, 88, 95, 84], tag: "POS SYSTEM" })
             }
         ];
 
@@ -1176,7 +1260,7 @@
         }
 
         // =====================================================================
-        // 4B. ROTATING 3D SKILL SPHERE (VISIBILITY-AWARE & HiDPI)
+        // 4B. ROTATING 3D SKILL SPHERE (AUTO-SPIN + INTERACTIVE CURSOR DRAG)
         // =====================================================================
         function initSkillSphere() {
             const canvas = document.getElementById("skill-sphere-canvas");
@@ -1236,9 +1320,46 @@
             }
 
             let angleY = 0.35;
-            const tiltX = 0.24;
+            let tiltX = 0.24;
+            let velY = 0.0055;
+            let velX = 0;
+            let isDragging = false;
+            let lastPointerX = 0;
+            let lastPointerY = 0;
             let isVisible = true;
             let rafId = null;
+
+            canvas.addEventListener("pointerdown", (e) => {
+                isDragging = true;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+                velY = 0;
+                velX = 0;
+                canvas.setPointerCapture(e.pointerId);
+            });
+
+            canvas.addEventListener("pointermove", (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - lastPointerX;
+                const dy = e.clientY - lastPointerY;
+                lastPointerX = e.clientX;
+                lastPointerY = e.clientY;
+
+                velY = dx * 0.0075;
+                velX = dy * 0.0075;
+                angleY += velY;
+                tiltX = Math.max(-1.1, Math.min(1.1, tiltX + velX));
+
+                if (!rafId) renderFrame();
+            });
+
+            const endDrag = (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+            };
+            canvas.addEventListener("pointerup", endDrag);
+            canvas.addEventListener("pointercancel", endDrag);
 
             function syncCanvasResolution() {
                 const rect = canvas.getBoundingClientRect();
@@ -1268,8 +1389,11 @@
                 ctx.save();
                 ctx.scale(dpr, dpr);
 
-                if (!prefersReducedMotion()) {
-                    angleY += 0.0055;
+                if (!prefersReducedMotion() && !isDragging) {
+                    angleY += velY;
+                    tiltX = Math.max(-1.1, Math.min(1.1, tiltX + velX));
+                    velY += (0.0055 - velY) * 0.04;
+                    velX *= 0.92;
                 }
                 ctx.clearRect(0, 0, size, size);
 
@@ -1416,7 +1540,7 @@
         }
 
         // =====================================================================
-        // 5. RENDER FILTER TABS & PROJECTS GRID
+        // 5. RENDER FILTER TABS & PROJECTS GRID (WITH PREVIEW IMAGES)
         // =====================================================================
         const filterTabsContainer = document.getElementById("filter-tabs");
         const projectsGrid = document.getElementById("projects-grid");
@@ -1471,26 +1595,34 @@
             emptyState.classList.add("hidden");
             projectsGrid.innerHTML = filtered.map(project => {
                 const meta = techMeta[project.tech];
+                const imgSrc = project.image || project.fallbackImage;
                 return `
-                    <article onclick="openProjectModal(${project.id})" class="glass-card rounded-3xl p-6 flex flex-col justify-between cursor-pointer group hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300">
+                    <article onclick="openProjectModal(${project.id})" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300">
                         <div>
-                            <div class="flex items-center justify-between gap-3 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${meta.badgeClass}">
+                            <!-- Preview Thumbnail -->
+                            <div class="relative aspect-[16/9] w-full overflow-hidden bg-navy-950 border-b border-slate-200/60 dark:border-slate-800">
+                                <img src="${imgSrc}" alt="${project.title} preview" loading="lazy" onerror="this.onerror=null;this.src='${project.fallbackImage}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md bg-navy-950/80 ${meta.badgeClass}">
                                     <i class="${meta.icon}"></i>
                                     ${project.tech}
                                 </span>
-                                <span class="w-9 h-9 rounded-xl ${meta.iconBg} flex items-center justify-center text-sm group-hover:scale-110 transition-transform">
+                                <span class="absolute top-3 right-3 w-8 h-8 rounded-xl backdrop-blur-md bg-navy-950/80 ${meta.iconBg} flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
                                     <i class="${meta.icon}"></i>
                                 </span>
                             </div>
-                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug mb-2.5">
-                                ${project.title}
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                                ${project.shortDesc}
-                            </p>
+
+                            <!-- Card Content -->
+                            <div class="p-6 pb-2">
+                                <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug mb-2.5">
+                                    ${project.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+                                    ${project.shortDesc}
+                                </p>
+                            </div>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+                        <div class="px-6 pb-6 pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-400">#${String(project.id).padStart(2, '0')}</span>
                             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform">
                                 View Details
@@ -1541,6 +1673,11 @@
             document.getElementById("modal-badge").innerHTML = `<i class="${meta.icon}"></i> ${project.tech}`;
             document.getElementById("modal-title").textContent = project.title;
             document.getElementById("modal-overview").textContent = project.overview;
+
+            const modalImg = document.getElementById("modal-image");
+            modalImg.onerror = function() { this.onerror = null; this.src = project.fallbackImage; };
+            modalImg.src = project.image || project.fallbackImage;
+            modalImg.alt = `${project.title} preview`;
 
             document.getElementById("modal-highlights").innerHTML = project.highlights.map(item => `
                 <li class="flex items-start gap-2.5">
