@@ -1535,7 +1535,7 @@
 
             let angleY = 0.35;
             let tiltX = 0.24;
-            let velY = 0.0055;
+            let velY = 0.002;
             let velX = 0;
             let isDragging = false;
             let lastPointerX = 0;
@@ -1606,7 +1606,7 @@
                 if (!prefersReducedMotion() && !isDragging) {
                     angleY += velY;
                     tiltX = Math.max(-1.1, Math.min(1.1, tiltX + velX));
-                    velY += (0.0055 - velY) * 0.04;
+                    velY += (0.002 - velY) * 0.04;
                     velX *= 0.92;
                 }
                 ctx.clearRect(0, 0, size, size);
