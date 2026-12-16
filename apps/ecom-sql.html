@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcomSQL — Nordic Database Workbench</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };</script>
+    <style>
+        body {
+            background-color: #0c1017; color: #f1f5f9; font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 18% 15%, rgba(234,88,12,0.12), transparent 36%), radial-gradient(circle at 82% 85%, rgba(45,212,191,0.10), transparent 36%);
+            min-height: 100vh;
+        }
+        .db-card { background: rgba(18, 24, 34, 0.9); backdrop-filter: blur(14px); border: 1px solid rgba(45, 212, 191, 0.22); }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="antialiased">
+        <!-- UPGRADED 2-COLUMN SPLIT-SCREEN SAAS AUTH PORTAL -->
+    <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto" style="background-color:#0c1017; background-image: radial-gradient(circle at 18% 20%, rgba(234,88,12,0.20), transparent 42%), radial-gradient(circle at 82% 80%, rgba(45,212,191,0.16), transparent 42%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+            <!-- Left (7 Cols): Brand Aurora, Headline, 3 Floating Capability Cards & Preview Pills -->
+            <div class="lg:col-span-7 space-y-6 p-2 sm:p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-teal-400/30 text-xs font-bold text-slate-200 transition-all">
+                        ← Back to Portfolio
+                    </a>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-white/5 border border-teal-400/30 text-teal-400">EcomSQL Workbench · Enterprise Suite</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-orange-600 to-teal-500 bg-clip-text text-transparent">
+                        Query 3NF E-Commerce Tables in WebAssembly.
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                        3NF Relational SQLite & CSV Studio. Create a private user-scoped workspace to analyze your own records or CSV datasets in real time.
+                    </p>
+                </div>
+
+                <!-- 3 Floating Glass Capability Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="rounded-2xl p-4 border border-teal-400/30 backdrop-blur-md shadow-xl" style="background:rgba(18, 24, 34, 0.9);">
+                        <div class="text-xs font-extrabold text-teal-400 mb-1">AI Data Copilot</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Natural-language query bar to filter anomalies, top N rows &amp; live insights.</p>
+                    </div>
+                    <div class="rounded-2xl p-4 border border-teal-400/30 backdrop-blur-md shadow-xl" style="background:rgba(18, 24, 34, 0.9);">
+                        <div class="text-xs font-extrabold text-teal-400 mb-1">1-Click PDF &amp; CSV Export</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Download executive PDF reports and structured CSV datasets anytime.</p>
+                    </div>
+                    <div class="rounded-2xl p-4 border border-teal-400/30 backdrop-blur-md shadow-xl" style="background:rgba(18, 24, 34, 0.9);">
+                        <div class="text-xs font-extrabold text-teal-400 mb-1">SHA-256 Encrypted Local Vault</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Browser-native Web Crypto hashing with isolated user storage.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Sample-Preview Pills -->
+                <div class="space-y-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Interactive Workspace Capabilities (Click to Preview)</div>
+                    <div class="flex flex-wrap gap-2"><button type="button" onclick="previewCapability('3NF Relational Schema')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-teal-400/30 text-slate-200 transition-all">3NF Relational Schema</button><button type="button" onclick="previewCapability('JOIN & GROUP BY')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-teal-400/30 text-slate-200 transition-all">JOIN & GROUP BY</button><button type="button" onclick="previewCapability('Auto Chart Output')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-teal-400/30 text-slate-200 transition-all">Auto Chart Output</button><button type="button" onclick="previewCapability('Pandas Sandbox')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-teal-400/30 text-slate-200 transition-all">Pandas Sandbox</button></div>
+                    <div id="auth-pill-preview" class="hidden rounded-xl px-4 py-2.5 text-xs text-slate-200 border border-teal-400/30 bg-white/5"></div>
+                </div>
+            </div>
+
+            <!-- Right (5 Cols): Glassmorphic Auth Card -->
+            <div class="lg:col-span-5 rounded-3xl p-7 sm:p-8 shadow-2xl border border-teal-400/30 backdrop-blur-xl space-y-5" style="background:rgba(18, 24, 34, 0.9);">
+                <div>
+                    <div class="text-xs font-mono text-teal-400 font-bold uppercase tracking-wider">Workspace Access</div>
+                    <h2 class="text-xl font-extrabold text-white mt-0.5">EcomSQL Workbench</h2>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-800" style="background:#0c1017;">
+                    <button id="tab-signup" type="button" onclick="switchAuthTab('signup')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white transition-all">1. Create Account (Signup)</button>
+                    <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">2. Sign In (Login)</button>
+                </div>
+
+                <div id="auth-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-4 py-3 text-xs text-rose-300"></div>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="space-y-4">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </span>
+                        <input id="signup-name" type="text" required placeholder="Full Name" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <input id="signup-email" type="email" required placeholder="Work Email" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <select id="signup-role" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;"><option value="SQL Data Analyst">SQL Data Analyst</option><option value="Database Architect">Database Architect</option><option value="BI Developer">BI Developer</option></select>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </span>
+                            <input id="signup-password" type="password" minlength="6" required oninput="updatePwdStrength(this.value)" placeholder="Password (min 6 chars)" class="w-full pl-10 pr-12 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                            <button type="button" onclick="togglePwdVis('signup-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-white">Show</button>
+                        </div>
+                        <!-- Live 3-Bar Password Strength Meter -->
+                        <div class="space-y-1">
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <div id="pwd-bar-1" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                                <div id="pwd-bar-2" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                                <div id="pwd-bar-3" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                            </div>
+                            <div id="pwd-strength-lbl" class="text-[11px] font-mono text-slate-400">Strength: Enter 6+ characters</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white font-bold text-sm shadow-lg transition-all">Create Account &amp; Enter Workspace</button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-4 hidden">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <input id="login-email" type="email" required placeholder="Email Address" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </span>
+                        <input id="login-password" type="password" minlength="6" required placeholder="Password" class="w-full pl-10 pr-12 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                        <button type="button" onclick="togglePwdVis('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-white">Show</button>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white font-bold text-sm shadow-lg transition-all">Sign In to Workspace</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-workspace" class="hidden min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 db-card border-b border-teal-400/20">
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="toggleSchema()" class="px-2.5 py-1.5 rounded-lg bg-[#0c1017] border border-slate-700 text-xs font-mono text-teal-300">☰ Schema</button>
+                    <span class="font-extrabold text-sm sm:text-base text-white">EcomSQL Relational Workbench</span>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c1017] border border-slate-800">
+                        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                        <span id="nav-user-name" class="text-xs font-bold text-white"></span>
+                        <span id="nav-user-role" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-orange-600/25 text-orange-300"></span>
+                    </div>
+                    <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-teal-500/20 border border-teal-400/35 text-teal-300 text-xs font-bold">Export CSV</button>
+                    <button onclick="exportPDF()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-teal-400/30 text-white text-xs font-bold">Export PDF</button>
+                    <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">Logout</button>
+                    <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold">← Back to Portfolio</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 flex-1">
+            <!-- Collapsible Left Schema Explorer -->
+            <aside id="schema-drawer" class="lg:w-72 shrink-0 db-card rounded-3xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-white">Schema Explorer</h2>
+                    <span class="text-[10px] font-mono text-orange-400">3NF SQLite</span>
+                </div>
+                <div id="schema-cards" class="space-y-2.5 text-xs">
+                    <div class="text-slate-400">Tables appear once orders or CSV data are added.</div>
+                </div>
+            </aside>
+
+            <!-- Center Console + Input + Bottom Visual Output Tabs -->
+            <div class="flex-1 space-y-6">
+                <section class="db-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-white">Enter Your Details / Upload CSV</h2>
+                            <p class="text-xs text-slate-400">Add relational order rows or upload a `.csv` file to populate <code class="text-teal-300">customers, orders, products, payments</code></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-orange-600/20 border border-orange-500/40 text-orange-300 text-xs font-bold">
+                                Upload CSV
+                                <input id="csv-upload" type="file" accept=".csv" class="hidden">
+                            </label>
+                            <button type="button" onclick="loadSampleRows()" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">Load 5 Sample Rows</button>
+                            <button type="button" onclick="clearWorkspace()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-semibold">Clear</button>
+                        </div>
+                    </div>
+
+                    <form id="order-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Customer Name</label><input id="o-cust" type="text" required placeholder="Aarav Mehta" class="w-full px-4 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">City</label><input id="o-city" type="text" required placeholder="Mumbai" class="w-full px-4 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Product</label><input id="o-prod" type="text" required placeholder="ANC Headphones" class="w-full px-4 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label><input id="o-cat" type="text" required placeholder="Electronics" class="w-full px-4 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Quantity</label><input id="o-qty" type="number" min="1" required value="1" class="w-full px-4 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base font-mono text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Unit Price (₹) &amp; Method</label><div class="grid grid-cols-2 gap-3"><input id="o-price" type="number" min="1" required value="3500" class="w-full px-3 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base font-mono text-teal-300"><select id="o-pay" class="w-full px-3 py-3.5 rounded-xl bg-[#0c1017] border border-slate-700 text-base text-white"><option>UPI</option><option>Credit Card</option><option>NetBanking</option></select></div></div>
+                        </div>
+                        <div class="mt-5">
+                            <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white text-sm font-bold shadow-lg">+ Insert Normalized Order</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Empty State -->
+                <section id="empty-state" class="db-card rounded-3xl p-10 text-center space-y-2">
+                    <div class="text-sm font-bold text-white">Relational Database Workspace is Empty</div>
+                    <p class="text-xs text-slate-400">Enter your details above or upload a CSV to generate live analytics &amp; charts.</p>
+                </section>
+
+                <!-- Center SQL Console + Bottom Visual Output Tabs -->
+                <div id="dashboard-body" class="hidden space-y-6">
+            <!-- ASK AI DATA COPILOT BAR -->
+            <section class="rounded-2xl p-5 border border-teal-400/30 space-y-3" style="background:rgba(18, 24, 34, 0.9);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-600 to-teal-500 text-white text-[11px] font-extrabold">AI DATA COPILOT</span>
+                        <span class="text-xs text-slate-300 font-semibold">Ask natural-language questions over your live workspace records</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="runCopilot('Top 5 highest')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-teal-400/30 text-[11px] font-semibold text-slate-200">Top 5 highest</button>
+                        <button type="button" onclick="runCopilot('Filter anomalies / high value')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-teal-400/30 text-[11px] font-semibold text-slate-200">Filter anomalies / high value</button>
+                        <button type="button" onclick="runCopilot('Sort ascending')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-teal-400/30 text-[11px] font-semibold text-slate-200">Sort ascending</button>
+                        <button type="button" onclick="runCopilot('Summary insights')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-teal-400/30 text-[11px] font-semibold text-slate-200">Summary insights</button>
+                        <button type="button" onclick="runCopilot('Reset')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-[11px] font-semibold text-rose-300">Reset</button>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault(); runCopilot(document.getElementById('copilot-input').value);" class="flex flex-col sm:flex-row gap-3">
+                    <input id="copilot-input" type="text" placeholder="e.g. Top 5 highest, Filter anomalies, > 50000, or keyword..." class="flex-1 px-4 py-3 rounded-xl border border-slate-700 text-sm text-white focus:outline-none focus:border-white/50" style="background:#0c1017;">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white text-xs font-extrabold shrink-0">Ask AI Copilot</button>
+                </form>
+                <div id="copilot-insight" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium border border-teal-400/30 bg-white/5 text-slate-200"></div>
+            </section>
+            <!-- TOGGLEABLE IN-BROWSER PYTHON / PANDAS CONSOLE (PYODIDE) -->
+            <section class="rounded-2xl p-5 border border-teal-400/30 space-y-3" style="background:rgba(18, 24, 34, 0.9);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-teal-400/30 text-xs font-mono font-bold text-teal-400">Python / Pandas Sandbox</span>
+                        <span id="py-status" class="text-[11px] font-mono text-slate-400">Lazy-loaded Pyodide v0.26.2 (click Run to initialize)</span>
+                    </div>
+                    <button type="button" onclick="document.getElementById('py-body').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-teal-400/30 text-xs font-bold text-slate-200">Toggle Python / Pandas Console</button>
+                </div>
+                <div id="py-body" class="hidden space-y-3 pt-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setPyCode('desc')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-teal-400/30 text-[11px] font-mono text-slate-200">df.describe()</button>
+                        <button type="button" onclick="setPyCode('head')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-teal-400/30 text-[11px] font-mono text-slate-200">df.head(10)</button>
+                        <button type="button" onclick="setPyCode('cols')" class="px-2.5 py-1 rounded-lg bg-white/5 border border-teal-400/30 text-[11px] font-mono text-slate-200">df.dtypes &amp; shape</button>
+                        <button type="button" onclick="runPyodideCode()" class="ml-auto px-5 py-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white text-xs font-extrabold">▶ Run Python / Pandas</button>
+                    </div>
+                    <textarea id="py-editor" rows="5" spellcheck="false" class="w-full p-4 rounded-xl border border-slate-700 font-mono text-xs text-teal-400 focus:outline-none" style="background:#0c1017;">import pandas as pd
+df = pd.DataFrame(user_records)
+print("Shape:", df.shape)
+print(df.describe(include='all'))</textarea>
+                    <pre id="py-output" class="p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto max-h-60" style="background:#0c1017;">Click "▶ Run Python / Pandas" to execute on your live workspace records.</pre>
+                </div>
+            </section>
+                    <section class="db-card rounded-3xl p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm font-bold text-white">SQL Console (JOIN / GROUP BY)</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setPreset('cat')" class="px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-300 text-[11px] font-semibold">Category JOIN</button>
+                                <button onclick="setPreset('cust')" class="px-2.5 py-1 rounded-lg bg-orange-600/20 text-orange-300 text-[11px] font-semibold">Top Customers</button>
+                                <button onclick="execSQL()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-orange-600 to-teal-500 text-white text-xs font-bold">▶ Execute SQL</button>
+                            </div>
+                        </div>
+                        <textarea id="sql-in" rows="4" spellcheck="false" class="w-full p-4 rounded-xl bg-[#0c1017] border border-slate-700 font-mono text-xs text-teal-300">SELECT p.category, COUNT(o.order_id) AS orders, SUM(o.qty * p.price) AS revenue FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.category ORDER BY revenue DESC;</textarea>
+                    </section>
+
+                    <!-- Bottom Visual Output Tabs -->
+                    <section class="db-card rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex gap-2">
+                                <button id="vtab-tbl" onclick="switchOutTab('tbl')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white">Table Output</button>
+                                <button id="vtab-cht" onclick="switchOutTab('cht')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0c1017] border border-slate-700 text-slate-300">Chart Generator</button>
+                            </div>
+                            <span id="sql-stat" class="text-xs font-mono text-slate-400">Ready</span>
+                        </div>
+                        <div id="out-tbl-wrap" class="overflow-x-auto max-h-64 rounded-xl border border-slate-800 bg-[#0c1017]"></div>
+                        <div id="out-cht-wrap" class="hidden h-64"><canvas id="sqlChart"></canvas></div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const APP_ID = 'ecom_sql_workbench';
+        const USERS_KEY = 'beniwal_enterprise_users_v1';
+        const SESSION_KEY = 'beniwal_session_' + APP_ID;
+
+        async function sha256Hex(str) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+        function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+        function switchAuthTab(m) {
+            const s = m === 'signup';
+            document.getElementById('signup-form').classList.toggle('hidden', !s);
+            document.getElementById('login-form').classList.toggle('hidden', s);
+            document.getElementById('auth-error').classList.add('hidden');
+            document.getElementById('tab-signup').className = s ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white' : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400';
+            document.getElementById('tab-login').className = !s ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white' : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400';
+        }
+        document.getElementById('signup-form').addEventListener('submit', async e => {
+            e.preventDefault(); const err = document.getElementById('auth-error'); err.classList.add('hidden');
+            const name = document.getElementById('signup-name').value.trim(), email = document.getElementById('signup-email').value.trim().toLowerCase(), role = document.getElementById('signup-role').value, pwd = document.getElementById('signup-password').value;
+            const users = getUsers(); if (users.some(u => u.email === email)) { err.textContent = 'Email already exists.'; err.classList.remove('hidden'); return; }
+            const hash = await sha256Hex(pwd); users.push({ name, email, role, hash }); localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({ name, email, role })); enterWorkspace({ name, email, role });
+        });
+        document.getElementById('login-form').addEventListener('submit', async e => {
+            e.preventDefault(); const err = document.getElementById('auth-error'); err.classList.add('hidden');
+            const email = document.getElementById('login-email').value.trim().toLowerCase(), hash = await sha256Hex(document.getElementById('login-password').value);
+            const user = getUsers().find(u => u.email === email && u.hash === hash);
+            if (!user) { err.textContent = 'Invalid credentials.'; err.classList.remove('hidden'); return; }
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(user)); enterWorkspace(user);
+        });
+        function logoutUser() { sessionStorage.removeItem(SESSION_KEY); document.getElementById('app-workspace').classList.add('hidden'); document.getElementById('authScreen').classList.remove('hidden'); switchAuthTab('signup'); }
+
+        let currentUser = null, rows = [], uploadedCsv = null, db = null, SQLRef = null, lastRes = null, sqlChart = null;
+        function storageKey() { return `workspace_${APP_ID}_${currentUser.email}`; }
+        function toggleSchema() { document.getElementById('schema-drawer').classList.toggle('hidden'); }
+        function switchOutTab(t) {
+            const isT = t === 'tbl';
+            document.getElementById('out-tbl-wrap').classList.toggle('hidden', !isT);
+            document.getElementById('out-cht-wrap').classList.toggle('hidden', isT);
+            document.getElementById('vtab-tbl').className = isT ? 'px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white' : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0c1017] border border-slate-700 text-slate-300';
+            document.getElementById('vtab-cht').className = !isT ? 'px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-orange-600 to-teal-500 text-white' : 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0c1017] border border-slate-700 text-slate-300';
+            if (!isT) renderChart();
+        }
+
+        async function enterWorkspace(u) {
+            currentUser = u;
+            document.getElementById('nav-user-name').textContent = u.name;
+            document.getElementById('nav-user-role').textContent = u.role;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('app-workspace').classList.remove('hidden');
+            const saved = JSON.parse(localStorage.getItem(storageKey()) || '{"rows":[],"csv":null}');
+            rows = saved.rows || []; uploadedCsv = saved.csv || null;
+            await rebuildDB(); renderAll();
+        }
+
+        async function rebuildDB() {
+            if (!SQLRef && typeof initSqlJs === 'function') SQLRef = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
+            if (!SQLRef) return;
+            db = new SQLRef.Database();
+            db.run(`CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT, city TEXT); CREATE TABLE products (product_id INTEGER PRIMARY KEY, title TEXT, category TEXT, price REAL); CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, product_id INTEGER, qty INTEGER, order_date TEXT); CREATE TABLE payments (payment_id INTEGER PRIMARY KEY, order_id INTEGER, method TEXT, amount REAL);`);
+            const cmap = new Map(), pmap = new Map();
+            rows.forEach((r, idx) => {
+                if (!cmap.has(r.customer)) { const cid = cmap.size + 1; cmap.set(r.customer, cid); db.run('INSERT INTO customers VALUES (?,?,?)', [cid, r.customer, r.city]); }
+                const pk = `${r.product}|${r.category}`;
+                if (!pmap.has(pk)) { const pid = pmap.size + 1; pmap.set(pk, pid); db.run('INSERT INTO products VALUES (?,?,?,?)', [pid, r.product, r.category, r.price]); }
+                const oid = idx + 1;
+                db.run('INSERT INTO orders VALUES (?,?,?,?,?)', [oid, cmap.get(r.customer), pmap.get(pk), r.qty, r.date]);
+                db.run('INSERT INTO payments VALUES (?,?,?,?)', [oid, oid, r.payment, r.qty * r.price]);
+            });
+            if (uploadedCsv) {
+                const cols = uploadedCsv.headers.map(h => `"${h.replace(/[^a-zA-Z0-9_]/g, '_')}" TEXT`);
+                db.run(`CREATE TABLE uploaded_csv (${cols.join(',')});`);
+                const st = db.prepare(`INSERT INTO uploaded_csv VALUES (${cols.map(() => '?').join(',')})`);
+                uploadedCsv.rows.forEach(rw => st.run(cols.map((_, i) => isNaN(Number(rw[i])) || rw[i] === '' ? (rw[i] ?? '') : Number(rw[i]))));
+                st.free();
+            }
+        }
+
+        function saveAndRefresh() { localStorage.setItem(storageKey(), JSON.stringify({ rows, csv: uploadedCsv })); rebuildDB().then(renderAll); }
+
+        function renderAll() {
+            const has = rows.length > 0 || uploadedCsv !== null;
+            document.getElementById('empty-state').classList.toggle('hidden', has);
+            document.getElementById('dashboard-body').classList.toggle('hidden', !has);
+            if (!has || !db) { document.getElementById('schema-cards').innerHTML = '<div class="text-slate-400">Tables appear once orders or CSV data are added.</div>'; return; }
+
+            copilotTransform(rows);
+            const tbls = ['customers', 'products', 'orders', 'payments']; if (uploadedCsv) tbls.push('uploaded_csv');
+            document.getElementById('schema-cards').innerHTML = tbls.map(t => {
+                const cnt = db.exec(`SELECT COUNT(*) FROM ${t}`)[0].values[0][0];
+                return `<div onclick="document.getElementById('sql-in').value='SELECT * FROM ${t} LIMIT 25;';execSQL();" class="cursor-pointer p-3 rounded-xl bg-[#0c1017] border border-slate-800 hover:border-teal-400/50 flex justify-between font-mono text-xs"><span class="text-teal-300 font-bold">${t}</span><span class="text-orange-400">${cnt} rows</span></div>`;
+            }).join('');
+            execSQL();
+        }
+
+        function setPreset(k) {
+            const q = {
+                cat: `SELECT p.category, COUNT(o.order_id) AS orders, SUM(o.qty * p.price) AS revenue FROM orders o JOIN products p ON o.product_id = p.product_id GROUP BY p.category ORDER BY revenue DESC;`,
+                cust: `SELECT c.name, c.city, SUM(pay.amount) AS total_spend FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN payments pay ON o.order_id = pay.order_id GROUP BY c.customer_id ORDER BY total_spend DESC;`
+            };
+            document.getElementById('sql-in').value = q[k]; execSQL();
+        }
+
+        function execSQL() {
+            const stat = document.getElementById('sql-stat'), out = document.getElementById('out-tbl-wrap');
+            try {
+                const res = db.exec(document.getElementById('sql-in').value.trim());
+                if (!res.length) { stat.textContent = '0 rows'; out.innerHTML = '<div class="p-3 text-xs text-slate-400">0 rows returned.</div>'; lastRes = null; return; }
+                lastRes = res[0]; stat.textContent = `${lastRes.values.length} row(s)`;
+                out.innerHTML = `<table class="w-full text-left border-collapse font-mono text-xs"><thead><tr class="text-teal-300 border-b border-slate-800">${lastRes.columns.map(c => `<th class="py-2 px-3">${c}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-800/60">${lastRes.values.map(r => `<tr>${r.map(v => `<td class="py-2 px-3 text-slate-200">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+                if (!document.getElementById('out-cht-wrap').classList.contains('hidden')) renderChart();
+            } catch (e) { stat.textContent = 'SQL Error'; out.innerHTML = `<div class="p-3 text-xs font-mono text-rose-400">${e.message}</div>`; }
+        }
+
+        function renderChart() {
+            if (!lastRes || !lastRes.values.length) return;
+            const { columns, values } = lastRes;
+            const numIdx = columns.findIndex((_, i) => typeof values[0][i] === 'number' || (!isNaN(Number(values[0][i])) && values[0][i] !== ''));
+            if (numIdx === -1) return;
+            const lblIdx = numIdx === 0 && columns.length > 1 ? 1 : 0;
+            if (sqlChart) sqlChart.destroy();
+            sqlChart = new Chart(document.getElementById('sqlChart'), {
+                type: 'bar',
+                data: { labels: values.map(r => String(r[lblIdx])), datasets: [{ label: columns[numIdx], data: values.map(r => Number(r[numIdx]) || 0), backgroundColor: 'rgba(234,88,12,0.82)', borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { ticks: { color: '#94a3b8' } }, y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } } } }
+            });
+        }
+
+        document.getElementById('order-form').addEventListener('submit', e => {
+            e.preventDefault();
+            rows.push({ customer: document.getElementById('o-cust').value.trim(), city: document.getElementById('o-city').value.trim(), product: document.getElementById('o-prod').value.trim(), category: document.getElementById('o-cat').value.trim(), qty: Number(document.getElementById('o-qty').value), price: Number(document.getElementById('o-price').value), payment: document.getElementById('o-pay').value, date: new Date().toISOString().slice(0, 10) });
+            document.getElementById('o-cust').value = ''; document.getElementById('o-prod').value = '';
+            saveAndRefresh();
+        });
+        document.getElementById('csv-upload').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                const lines = ev.target.result.trim().split(/\r?\n/).filter(Boolean); if (lines.length < 2) return;
+                uploadedCsv = { headers: lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, '')), rows: lines.slice(1).map(l => l.split(',').map(v => v.trim().replace(/^"|"$/g, ''))) };
+                document.getElementById('sql-in').value = 'SELECT * FROM uploaded_csv LIMIT 25;';
+                saveAndRefresh();
+            };
+            r.readAsText(f);
+        });
+        function loadSampleRows() {
+            const d = new Date().toISOString().slice(0, 10);
+            [
+                { customer: 'Aarav Mehta', city: 'Mumbai', product: 'ANC Headphones', category: 'Electronics', qty: 1, price: 5999, payment: 'UPI', date: d },
+                { customer: 'Priya Nair', city: 'Bengaluru', product: 'Mechanical Keyboard', category: 'Electronics', qty: 2, price: 4200, payment: 'Credit Card', date: d },
+                { customer: 'Rohan Verma', city: 'Delhi', product: 'Linen Blazer', category: 'Apparel', qty: 1, price: 3499, payment: 'UPI', date: d },
+                { customer: 'Sneha Iyer', city: 'Chennai', product: 'Espresso Set', category: 'Home Decor', qty: 2, price: 1899, payment: 'NetBanking', date: d },
+                { customer: 'Vikram Singh', city: 'Jaipur', product: 'Fitness Band', category: 'Electronics', qty: 3, price: 2799, payment: 'UPI', date: d }
+            ].forEach(x => rows.push(x));
+            saveAndRefresh();
+        }
+        function clearWorkspace() { rows = []; uploadedCsv = null; saveAndRefresh(); }
+        function exportCSV() {
+            if (!lastRes) return;
+            const csv = [lastRes.columns.join(','), ...lastRes.values.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(','))].join('\n');
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'ecom_sql_output.csv'; a.click();
+        }
+
+        
+        // ==================== AUTH UX HELPERS ====================
+        function togglePwdVis(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            const isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? 'Hide' : 'Show';
+        }
+        function updatePwdStrength(val) {
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+            if (val.length >= 10 || /[^A-Za-z0-9]/.test(val)) score++;
+            const colors = ['bg-rose-500', 'bg-amber-400', 'bg-emerald-400'];
+            const labels = ['Weak (min 6 chars)', 'Medium (add numbers/caps)', 'Strong Password'];
+            for (let i = 1; i <= 3; i++) {
+                const b = document.getElementById('pwd-bar-' + i);
+                if (b) b.className = 'h-1.5 rounded-full transition-colors ' + (i <= score ? colors[score - 1] : 'bg-slate-800');
+            }
+            const lbl = document.getElementById('pwd-strength-lbl');
+            if (lbl) lbl.textContent = val.length === 0 ? 'Strength: Enter 6+ characters' : 'Strength: ' + labels[Math.max(0, score - 1)];
+        }
+        function previewCapability(pill) {
+            const box = document.getElementById('auth-pill-preview');
+            if (!box) return;
+            box.textContent = '✓ Active Feature in EcomSQL Workbench: ' + pill + ' — Sign up on the right to launch your private workspace.';
+            box.classList.remove('hidden');
+        }
+
+        // ==================== ASK AI DATA COPILOT ====================
+        let copilotQuery = '';
+        function runCopilot(q) {
+            copilotQuery = (q || '').trim();
+            const inp = document.getElementById('copilot-input');
+            if (inp) inp.value = copilotQuery === 'Reset' ? '' : copilotQuery;
+            if (copilotQuery.toLowerCase() === 'reset') copilotQuery = '';
+            renderAll();
+        }
+        function copilotTransform(items) {
+            const ins = document.getElementById('copilot-insight');
+            if (!items || !items.length) {
+                if (ins) ins.classList.add('hidden');
+                return items;
+            }
+            const q = (copilotQuery || '').trim().toLowerCase();
+            if (!q) {
+                if (ins) ins.classList.add('hidden');
+                return items;
+            }
+            const mKey = 'price';
+            let res = [...items];
+            let msg = '';
+            const vals = items.map(x => Number(x[mKey]) || 0);
+            const avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+            const maxVal = Math.max(...vals);
+            const minVal = Math.min(...vals);
+
+            if (q.includes('summary') || q.includes('insight')) {
+                const anomCnt = items.filter(item => ((item.price * item.qty) >= 5000)).length;
+                msg = `AI Summary: ${items.length} records analyzed · Metric (price) Avg: ${avg.toFixed(1)}, Min: ${minVal}, Max: ${maxVal} · High-Value/Anomalies: ${anomCnt}.`;
+            } else if (q.includes('top') || q.includes('highest')) {
+                const nMatch = q.match(/\d+/);
+                const n = nMatch ? parseInt(nMatch[0], 10) : 5;
+                res.sort((a, b) => (Number(b[mKey]) || 0) - (Number(a[mKey]) || 0));
+                res = res.slice(0, n);
+                msg = `AI Copilot: Showing top ${res.length} highest records sorted by price (Max: ${maxVal}).`;
+            } else if (q.includes('asc') || q.includes('lowest') || q.includes('bottom')) {
+                res.sort((a, b) => (Number(a[mKey]) || 0) - (Number(b[mKey]) || 0));
+                msg = `AI Copilot: Sorted ${res.length} records ascending by price (Min: ${minVal}).`;
+            } else if (q.includes('anomal') || q.includes('high value') || q.includes('risk') || q.includes('fail')) {
+                res = res.filter(item => ((item.price * item.qty) >= 5000) || (Number(item[mKey]) || 0) >= avg);
+                msg = `AI Copilot: Flagged ${res.length} anomaly / high-value record(s) out of ${items.length}.`;
+            } else if (/[><]=?\s*\d+/.test(q)) {
+                const m = q.match(/([><]=?)\s*(\d+(?:\.\d+)?)/);
+                const op = m[1], num = Number(m[2]);
+                res = res.filter(x => {
+                    const v = Number(x[mKey]) || 0;
+                    return op === '>' ? v > num : op === '>=' ? v >= num : op === '<' ? v < num : v <= num;
+                });
+                msg = `AI Copilot: Filtered ${res.length} record(s) where price ${op} ${num}.`;
+            } else {
+                res = res.filter(x => JSON.stringify(x).toLowerCase().includes(q));
+                msg = `AI Copilot: Found ${res.length} record(s) matching "${copilotQuery}".`;
+            }
+            if (ins) {
+                ins.textContent = msg;
+                ins.classList.remove('hidden');
+            }
+            return res;
+        }
+
+        // ==================== 1-CLICK EXECUTIVE PDF EXPORT ====================
+        function exportPDF() {
+            if (typeof html2pdf !== 'function') {
+                alert('PDF library is still loading. Please try again in a second.');
+                return;
+            }
+            const user = currentUser || { name: 'Guest', role: 'Analyst' };
+            const liveRows = copilotTransform(rows);
+            const kpis = Array.from(document.querySelectorAll('#dashboard-body .text-3xl, #dashboard-body .text-2xl'))
+                .slice(0, 4)
+                .map(el => ({
+                    val: el.textContent.trim(),
+                    lbl: el.previousElementSibling ? el.previousElementSibling.textContent.trim() : 'KPI'
+                }));
+
+            const cols = liveRows.length ? Object.keys(liveRows[0]).slice(0, 8) : ['Status'];
+            const tblRows = liveRows.length
+                ? liveRows.slice(0, 40).map(r => `<tr>${cols.map(c => `<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11px;color:#0f172a;">${r[c]}</td>`).join('')}</tr>`).join('')
+                : '<tr><td style="padding:10px;font-size:12px;color:#64748b;">No records entered yet.</td></tr>';
+
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'padding:24px;background:#ffffff;color:#0f172a;font-family:Inter,Arial,sans-serif;width:760px;';
+            wrap.innerHTML = `
+                <div style="border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;">
+                    <div>
+                        <h1 style="margin:0;font-size:20px;font-weight:800;color:#0f172a;">EcomSQL Workbench — Executive Report</h1>
+                        <p style="margin:4px 0 0;font-size:12px;color:#475569;">3NF Relational SQLite & CSV Studio</p>
+                    </div>
+                    <div style="text-align:right;font-size:11px;color:#475569;">
+                        <div><b>User:</b> ${user.name} (${user.role})</div>
+                        <div><b>Generated:</b> ${new Date().toLocaleString()}</div>
+                    </div>
+                </div>
+                ${kpis.length ? `<div style="display:grid;grid-template-columns:repeat(${kpis.length},1fr);gap:10px;margin-bottom:18px;">${kpis.map(k => `<div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;text-transform:uppercase;">${k.lbl}</div><div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:4px;">${k.val}</div></div>`).join('')}</div>` : ''}
+                <table style="width:100%;border-collapse:collapse;">
+                    <thead><tr style="background:#f1f5f9;">${cols.map(c => `<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #cbd5e1;font-size:10px;text-transform:uppercase;color:#334155;">${c}</th>`).join('')}</tr></thead>
+                    <tbody>${tblRows}</tbody>
+                </table>
+            `;
+            html2pdf().set({
+                margin: 10,
+                filename: 'ecom-sql_executive_report.pdf',
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrap).save();
+        }
+        
+        let pyodideInstance = null;
+        function setPyCode(kind) {
+            const snippets = {
+                desc: "import pandas as pd\ndf = pd.DataFrame(user_records)\nprint('Shape:', df.shape)\nprint(df.describe(include='all'))",
+                head: "import pandas as pd\ndf = pd.DataFrame(user_records)\nprint(df.head(10).to_string())",
+                cols: "import pandas as pd\ndf = pd.DataFrame(user_records)\nprint('Rows, Cols:', df.shape)\nprint(df.dtypes)"
+            };
+            document.getElementById('py-editor').value = snippets[kind];
+        }
+        async function runPyodideCode() {
+            const outEl = document.getElementById('py-output');
+            const stEl = document.getElementById('py-status');
+            const liveRows = rows;
+            if (!liveRows || !liveRows.length) {
+                outEl.textContent = 'Add at least 1 record first so user_records is populated.';
+                return;
+            }
+            try {
+                if (!pyodideInstance) {
+                    stEl.textContent = 'Loading Pyodide + Pandas (first run ~3-6s)...';
+                    outEl.textContent = 'Downloading Pyodide runtime from CDN...';
+                    if (!window.loadPyodide) {
+                        await new Promise((res, rej) => {
+                            const s = document.createElement('script');
+                            s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';
+                            s.onload = res; s.onerror = rej;
+                            document.head.appendChild(s);
+                        });
+                    }
+                    pyodideInstance = await loadPyodide();
+                    await pyodideInstance.loadPackage('pandas');
+                    stEl.textContent = 'Pyodide + Pandas Ready';
+                }
+                pyodideInstance.globals.set('user_records_json', JSON.stringify(liveRows));
+                const userCode = document.getElementById('py-editor').value;
+                const wrapped = `
+import json, io, sys
+user_records = json.loads(user_records_json)
+_buf = io.StringIO()
+_old_out, _old_err = sys.stdout, sys.stderr
+sys.stdout = sys.stderr = _buf
+try:
+${userCode.split('\n').map(l => '    ' + l).join('\n')}
+finally:
+    sys.stdout, sys.stderr = _old_out, _old_err
+_buf.getvalue()
+`;
+                const output = await pyodideInstance.runPythonAsync(wrapped);
+                outEl.textContent = output || '(Executed with no printed output)';
+            } catch (err) {
+                stEl.textContent = 'Python Error';
+                outEl.textContent = 'Error: ' + (err.message || err);
+            }
+        }
+        
+    
+        (function boot() {
+            const s = sessionStorage.getItem(SESSION_KEY);
+            if (s) { try { enterWorkspace(JSON.parse(s)); return; } catch {} }
+            switchAuthTab('signup');
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BillOps POS — Two-Column GST POS Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } } };</script>
+    <style>
+        body {
+            background-color: #0e0916; color: #fdf4ff; font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 18% 15%, rgba(217,70,239,0.14), transparent 36%), radial-gradient(circle at 82% 85%, rgba(6,182,212,0.12), transparent 36%);
+            min-height: 100vh;
+        }
+        .pos-card { background: rgba(24, 15, 38, 0.88); backdrop-filter: blur(14px); border: 1px solid rgba(217, 70, 239, 0.25); }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="antialiased">
+        <!-- UPGRADED 2-COLUMN SPLIT-SCREEN SAAS AUTH PORTAL -->
+    <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto" style="background-color:#0e0916; background-image: radial-gradient(circle at 18% 20%, rgba(217,70,239,0.20), transparent 42%), radial-gradient(circle at 82% 80%, rgba(6,182,212,0.16), transparent 42%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+            <!-- Left (7 Cols): Brand Aurora, Headline, 3 Floating Capability Cards & Preview Pills -->
+            <div class="lg:col-span-7 space-y-6 p-2 sm:p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-xs font-bold text-slate-200 transition-all">
+                        ← Back to Portfolio
+                    </a>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-white/5 border border-fuchsia-500/30 text-fuchsia-400">BillOps POS · Enterprise Suite</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-fuchsia-500 to-cyan-400 bg-clip-text text-transparent">
+                        Generate GST Invoices & Sync Stock Instantly.
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                        GST Invoicing & Real-Time Stock Sync. Create a private user-scoped workspace to analyze your own records or CSV datasets in real time.
+                    </p>
+                </div>
+
+                <!-- 3 Floating Glass Capability Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="rounded-2xl p-4 border border-fuchsia-500/30 backdrop-blur-md shadow-xl" style="background:rgba(24, 15, 38, 0.88);">
+                        <div class="text-xs font-extrabold text-fuchsia-400 mb-1">AI Data Copilot</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Natural-language query bar to filter anomalies, top N rows &amp; live insights.</p>
+                    </div>
+                    <div class="rounded-2xl p-4 border border-fuchsia-500/30 backdrop-blur-md shadow-xl" style="background:rgba(24, 15, 38, 0.88);">
+                        <div class="text-xs font-extrabold text-fuchsia-400 mb-1">1-Click PDF &amp; CSV Export</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Download executive PDF reports and structured CSV datasets anytime.</p>
+                    </div>
+                    <div class="rounded-2xl p-4 border border-fuchsia-500/30 backdrop-blur-md shadow-xl" style="background:rgba(24, 15, 38, 0.88);">
+                        <div class="text-xs font-extrabold text-fuchsia-400 mb-1">SHA-256 Encrypted Local Vault</div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">Browser-native Web Crypto hashing with isolated user storage.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Sample-Preview Pills -->
+                <div class="space-y-2">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Interactive Workspace Capabilities (Click to Preview)</div>
+                    <div class="flex flex-wrap gap-2"><button type="button" onclick="previewCapability('5% / 12% / 18% GST')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-slate-200 transition-all">5% / 12% / 18% GST</button><button type="button" onclick="previewCapability('CGST + SGST Split')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-slate-200 transition-all">CGST + SGST Split</button><button type="button" onclick="previewCapability('Printable Receipt')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-slate-200 transition-all">Printable Receipt</button><button type="button" onclick="previewCapability('Auto Stock Deduct')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-slate-200 transition-all">Auto Stock Deduct</button></div>
+                    <div id="auth-pill-preview" class="hidden rounded-xl px-4 py-2.5 text-xs text-slate-200 border border-fuchsia-500/30 bg-white/5"></div>
+                </div>
+            </div>
+
+            <!-- Right (5 Cols): Glassmorphic Auth Card -->
+            <div class="lg:col-span-5 rounded-3xl p-7 sm:p-8 shadow-2xl border border-fuchsia-500/30 backdrop-blur-xl space-y-5" style="background:rgba(24, 15, 38, 0.88);">
+                <div>
+                    <div class="text-xs font-mono text-fuchsia-400 font-bold uppercase tracking-wider">Workspace Access</div>
+                    <h2 class="text-xl font-extrabold text-white mt-0.5">BillOps POS</h2>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-800" style="background:#0e0916;">
+                    <button id="tab-signup" type="button" onclick="switchAuthTab('signup')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] font-extrabold transition-all">1. Create Account (Signup)</button>
+                    <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all">2. Sign In (Login)</button>
+                </div>
+
+                <div id="auth-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-4 py-3 text-xs text-rose-300"></div>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="space-y-4">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </span>
+                        <input id="signup-name" type="text" required placeholder="Full Name" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <input id="signup-email" type="email" required placeholder="Work Email" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <select id="signup-role" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;"><option value="POS Billing Cashier">POS Billing Cashier</option><option value="Store Manager">Store Manager</option><option value="Inventory Controller">Inventory Controller</option></select>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </span>
+                            <input id="signup-password" type="password" minlength="6" required oninput="updatePwdStrength(this.value)" placeholder="Password (min 6 chars)" class="w-full pl-10 pr-12 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                            <button type="button" onclick="togglePwdVis('signup-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-white">Show</button>
+                        </div>
+                        <!-- Live 3-Bar Password Strength Meter -->
+                        <div class="space-y-1">
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <div id="pwd-bar-1" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                                <div id="pwd-bar-2" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                                <div id="pwd-bar-3" class="h-1.5 rounded-full bg-slate-800 transition-colors"></div>
+                            </div>
+                            <div id="pwd-strength-lbl" class="text-[11px] font-mono text-slate-400">Strength: Enter 6+ characters</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] font-extrabold font-bold text-sm shadow-lg transition-all">Create Account &amp; Enter Workspace</button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-4 hidden">
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </span>
+                        <input id="login-email" type="email" required placeholder="Email Address" class="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </span>
+                        <input id="login-password" type="password" minlength="6" required placeholder="Password" class="w-full pl-10 pr-12 py-3.5 rounded-xl border border-slate-700 text-base text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                        <button type="button" onclick="togglePwdVis('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-white">Show</button>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] font-extrabold font-bold text-sm shadow-lg transition-all">Sign In to Workspace</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-workspace" class="hidden min-h-screen flex flex-col">
+        <header class="sticky top-0 z-30 pos-card border-b border-fuchsia-500/25">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-400 flex items-center justify-center text-[#0e0916] font-extrabold text-xs">BO</div>
+                    <span class="font-extrabold text-sm sm:text-base text-white">BillOps Two-Column GST POS</span>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0e0916] border border-fuchsia-950">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        <span id="nav-user-name" class="text-xs font-bold text-white"></span>
+                        <span id="nav-user-role" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-fuchsia-500/20 text-fuchsia-300"></span>
+                    </div>
+                    <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/40 text-fuchsia-300 text-xs font-bold">Export CSV</button>
+                    <button onclick="exportPDF()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-fuchsia-500/30 text-white text-xs font-bold">Export PDF</button>
+                    <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">Logout</button>
+                    <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold">← Back to Portfolio</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
+            <!-- Left 60% (7 cols): Product Catalog & Bill Builder -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Catalog Add Form -->
+                <section class="pos-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-white">Enter Your Details / Upload CSV</h2>
+                            <p class="text-xs text-slate-400">1. Add store products to unlock POS billing &amp; automatic stock deduction</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/40 text-fuchsia-300 text-xs font-bold">
+                                Upload CSV
+                                <input id="csv-upload" type="file" accept=".csv" class="hidden">
+                            </label>
+                            <button type="button" onclick="loadSampleRows()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">Load 5 Sample Rows</button>
+                            <button type="button" onclick="clearWorkspace()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-semibold">Clear</button>
+                        </div>
+                    </div>
+
+                    <form id="prod-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Product Name</label><input id="pr-name" type="text" required placeholder="USB-C POS Hub" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label><input id="pr-cat" type="text" required placeholder="Hardware" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Unit Price (₹)</label><input id="pr-price" type="number" min="1" required value="1450" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base font-mono text-cyan-300"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Opening Stock</label><input id="pr-stock" type="number" min="1" required value="25" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base font-mono text-white"></div>
+                        </div>
+                        <div class="mt-5">
+                            <button type="submit" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] text-sm font-extrabold">+ Add Product to Catalog</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Empty State -->
+                <section id="empty-state" class="pos-card rounded-3xl p-10 text-center space-y-2">
+                    <div class="text-sm font-bold text-white">POS Product Catalog is Empty</div>
+                    <p class="text-xs text-slate-400">Enter your details above or upload a CSV to generate live analytics &amp; charts.</p>
+                </section>
+
+                <!-- Bill Builder & Stock Ledger -->
+                <div id="dashboard-body" class="hidden space-y-6">
+            <!-- ASK AI DATA COPILOT BAR -->
+            <section class="rounded-2xl p-5 border border-fuchsia-500/30 space-y-3" style="background:rgba(24, 15, 38, 0.88);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] font-extrabold text-[11px] font-extrabold">AI DATA COPILOT</span>
+                        <span class="text-xs text-slate-300 font-semibold">Ask natural-language questions over your live workspace records</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="runCopilot('Top 5 highest')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-[11px] font-semibold text-slate-200">Top 5 highest</button>
+                        <button type="button" onclick="runCopilot('Filter anomalies / high value')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-[11px] font-semibold text-slate-200">Filter anomalies / high value</button>
+                        <button type="button" onclick="runCopilot('Sort ascending')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-[11px] font-semibold text-slate-200">Sort ascending</button>
+                        <button type="button" onclick="runCopilot('Summary insights')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-fuchsia-500/30 text-[11px] font-semibold text-slate-200">Summary insights</button>
+                        <button type="button" onclick="runCopilot('Reset')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-[11px] font-semibold text-rose-300">Reset</button>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault(); runCopilot(document.getElementById('copilot-input').value);" class="flex flex-col sm:flex-row gap-3">
+                    <input id="copilot-input" type="text" placeholder="e.g. Top 5 highest, Filter anomalies, > 50000, or keyword..." class="flex-1 px-4 py-3 rounded-xl border border-slate-700 text-sm text-white focus:outline-none focus:border-white/50" style="background:#0e0916;">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] font-extrabold text-xs font-extrabold shrink-0">Ask AI Copilot</button>
+                </form>
+                <div id="copilot-insight" class="hidden rounded-xl px-4 py-2.5 text-xs font-medium border border-fuchsia-500/30 bg-white/5 text-slate-200"></div>
+            </section>
+                    <section class="pos-card rounded-3xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white">2. Customer Bill Builder</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Business Name</label><input id="pos-cust" type="text" placeholder="Aarav Retail Mart" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base text-white"></div>
+                            <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-300 mb-1.5">Select Item</label><select id="pos-item" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base text-white"></select></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">Quantity</label><input id="pos-qty" type="number" min="1" value="1" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base font-mono text-white"></div>
+                            <div><label class="block text-xs font-semibold text-slate-300 mb-1.5">GST Slab</label><select id="pos-gst" class="w-full px-4 py-3.5 rounded-xl bg-[#0e0916] border border-fuchsia-950 text-base font-mono text-white"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option></select></div>
+                        </div>
+                        <div id="pos-err" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-4 py-3 text-xs text-rose-300"></div>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <button type="button" onclick="addToCart()" class="px-8 py-3.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/45 text-fuchsia-300 text-sm font-bold">+ Add Line Item</button>
+                            <button type="button" onclick="finalizeBill()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916] text-sm font-extrabold">Generate GST Invoice</button>
+                        </div>
+                    </section>
+
+                    <section class="pos-card rounded-3xl p-6 overflow-x-auto">
+                        <h3 class="text-sm font-bold text-white mb-3">Live Catalog Stock</h3>
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead><tr class="bg-[#0e0916] text-slate-400 uppercase border-b border-fuchsia-950"><th class="py-2.5 px-3">Product</th><th class="py-2.5 px-3">Category</th><th class="py-2.5 px-3">Price</th><th class="py-2.5 px-3">Stock</th></tr></thead>
+                            <tbody id="stock-tbody" class="divide-y divide-fuchsia-950/60"></tbody>
+                        </table>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Right 40% (5 cols): Live Printable GST Tax Invoice Receipt Preview + Billing Chart -->
+            <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-6">
+                <section class="pos-card rounded-3xl p-6 space-y-4 border-2 border-cyan-500/30">
+                    <div class="flex items-center justify-between border-b border-fuchsia-950 pb-4">
+                        <div>
+                            <div class="text-[11px] font-mono text-cyan-400" id="inv-no">INV-001</div>
+                            <h3 class="text-base font-extrabold text-white" id="inv-cust-lbl">Walk-in Customer</h3>
+                        </div>
+                        <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-xs font-bold">Print Receipt</button>
+                    </div>
+
+                    <div id="cart-lines" class="space-y-2 min-h-[120px] max-h-56 overflow-y-auto text-xs">
+                        <div class="text-slate-500 text-center py-8">Receipt items appear here as you build a bill.</div>
+                    </div>
+
+                    <div class="pt-4 border-t border-dashed border-fuchsia-900 space-y-1.5 text-xs font-mono">
+                        <div class="flex justify-between text-slate-400"><span>Taxable Value</span><span id="inv-sub">₹0.00</span></div>
+                        <div class="flex justify-between text-fuchsia-300"><span>CGST (50%)</span><span id="inv-cgst">₹0.00</span></div>
+                        <div class="flex justify-between text-cyan-300"><span>SGST (50%)</span><span id="inv-sgst">₹0.00</span></div>
+                        <div class="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-fuchsia-950"><span>Grand Total</span><span id="inv-tot" class="text-cyan-400">₹0.00</span></div>
+                    </div>
+                </section>
+
+                <section class="pos-card rounded-3xl p-6 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white">Daily Billing Summary</h3>
+                        <span id="k-rev" class="font-mono text-xs font-bold text-fuchsia-300">₹0 Billed</span>
+                    </div>
+                    <div class="h-48"><canvas id="billChart"></canvas></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const APP_ID = 'billops_pos';
+        const USERS_KEY = 'beniwal_enterprise_users_v1';
+        const SESSION_KEY = 'beniwal_session_' + APP_ID;
+
+        async function sha256Hex(str) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+        function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+        function switchAuthTab(m) {
+            const s = m === 'signup';
+            document.getElementById('signup-form').classList.toggle('hidden', !s);
+            document.getElementById('login-form').classList.toggle('hidden', s);
+            document.getElementById('auth-error').classList.add('hidden');
+            document.getElementById('tab-signup').className = s ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916]' : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400';
+            document.getElementById('tab-login').className = !s ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-[#0e0916]' : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-400';
+        }
+        document.getElementById('signup-form').addEventListener('submit', async e => {
+            e.preventDefault(); const err = document.getElementById('auth-error'); err.classList.add('hidden');
+            const name = document.getElementById('signup-name').value.trim(), email = document.getElementById('signup-email').value.trim().toLowerCase(), role = document.getElementById('signup-role').value, pwd = document.getElementById('signup-password').value;
+            const users = getUsers(); if (users.some(u => u.email === email)) { err.textContent = 'Email already exists.'; err.classList.remove('hidden'); return; }
+            const hash = await sha256Hex(pwd); users.push({ name, email, role, hash }); localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify({ name, email, role })); enterWorkspace({ name, email, role });
+        });
+        document.getElementById('login-form').addEventListener('submit', async e => {
+            e.preventDefault(); const err = document.getElementById('auth-error'); err.classList.add('hidden');
+            const email = document.getElementById('login-email').value.trim().toLowerCase(), hash = await sha256Hex(document.getElementById('login-password').value);
+            const user = getUsers().find(u => u.email === email && u.hash === hash);
+            if (!user) { err.textContent = 'Invalid credentials.'; err.classList.remove('hidden'); return; }
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(user)); enterWorkspace(user);
+        });
+        function logoutUser() { sessionStorage.removeItem(SESSION_KEY); document.getElementById('app-workspace').classList.add('hidden'); document.getElementById('authScreen').classList.remove('hidden'); switchAuthTab('signup'); }
+
+        let currentUser = null, state = { inventory: [], bills: [] }, cart = [], billChart = null, bound = false;
+        function storageKey() { return `workspace_${APP_ID}_${currentUser.email}`; }
+
+        function enterWorkspace(u) {
+            currentUser = u;
+            document.getElementById('nav-user-name').textContent = u.name;
+            document.getElementById('nav-user-role').textContent = u.role;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('app-workspace').classList.remove('hidden');
+            state = JSON.parse(localStorage.getItem(storageKey()) || '{"inventory":[],"bills":[]}');
+            if (!bound) {
+                bound = true;
+                document.getElementById('pos-cust').addEventListener('input', () => { document.getElementById('inv-cust-lbl').textContent = document.getElementById('pos-cust').value || 'Walk-in Customer'; });
+            }
+            renderAll();
+        }
+        function saveAndRefresh() { localStorage.setItem(storageKey(), JSON.stringify(state)); renderAll(); }
+
+        function addToCart() {
+            const err = document.getElementById('pos-err'); err.classList.add('hidden');
+            const id = document.getElementById('pos-item').value, qty = parseInt(document.getElementById('pos-qty').value, 10) || 1, gst = parseInt(document.getElementById('pos-gst').value, 10);
+            const prod = state.inventory.find(i => i.id === id), inCart = cart.filter(c => c.id === id).reduce((s, c) => s + c.qty, 0);
+            if (!prod || qty + inCart > prod.stock) { err.textContent = `Insufficient stock. Remaining: ${(prod?.stock || 0) - inCart}`; err.classList.remove('hidden'); return; }
+            const base = prod.price * qty; cart.push({ id: prod.id, name: prod.name, qty, gst, base, tax: base * (gst / 100) }); renderCart();
+        }
+
+        function renderCart() {
+            const el = document.getElementById('cart-lines');
+            el.innerHTML = cart.length ? cart.map((c, i) => `
+                <div class="flex justify-between items-center bg-[#0e0916] px-3 py-2 rounded-xl border border-fuchsia-950">
+                    <span><b class="text-white">${c.name}</b> ×${c.qty} (${c.gst}%)</span>
+                    <span class="font-mono text-cyan-300">₹${(c.base + c.tax).toFixed(2)} <button onclick="cart.splice(${i},1);renderCart()" class="ml-2 text-rose-400">×</button></span>
+                </div>
+            `).join('') : '<div class="text-slate-500 text-center py-8">Receipt items appear here as you build a bill.</div>';
+            const sub = cart.reduce((s, c) => s + c.base, 0), tax = cart.reduce((s, c) => s + c.tax, 0);
+            document.getElementById('inv-no').textContent = `INV-${String(1 + state.bills.length).padStart(3, '0')}`;
+            document.getElementById('inv-sub').textContent = '₹' + sub.toFixed(2);
+            document.getElementById('inv-cgst').textContent = '₹' + (tax / 2).toFixed(2);
+            document.getElementById('inv-sgst').textContent = '₹' + (tax / 2).toFixed(2);
+            document.getElementById('inv-tot').textContent = '₹' + (sub + tax).toFixed(2);
+        }
+
+        function finalizeBill() {
+            const err = document.getElementById('pos-err'); err.classList.add('hidden');
+            if (!cart.length) { err.textContent = 'Add at least one item to generate an invoice.'; err.classList.remove('hidden'); return; }
+            cart.forEach(c => { const p = state.inventory.find(i => i.id === c.id); if (p) p.stock = Math.max(0, p.stock - c.qty); });
+            const sub = cart.reduce((s, c) => s + c.base, 0), tax = cart.reduce((s, c) => s + c.tax, 0);
+            state.bills.push({ inv: `INV-${String(1 + state.bills.length).padStart(3, '0')}`, customer: document.getElementById('pos-cust').value.trim() || 'Walk-in', subtotal: sub, cgst: tax / 2, sgst: tax / 2, gst: tax, total: sub + tax });
+            cart = []; saveAndRefresh();
+        }
+
+        function renderAll() {
+            const has = state.inventory.length > 0;
+            document.getElementById('empty-state').classList.toggle('hidden', has);
+            document.getElementById('dashboard-body').classList.toggle('hidden', !has);
+            renderCart();
+            const totRev = state.bills.reduce((s, b) => s + b.total, 0);
+            document.getElementById('k-rev').textContent = '₹' + Math.round(totRev).toLocaleString('en-IN') + ' Billed';
+
+            if (billChart) billChart.destroy();
+            billChart = new Chart(document.getElementById('billChart'), {
+                type: 'bar',
+                data: { labels: state.bills.length ? state.bills.map(b => b.inv) : ['Standby'], datasets: [{ label: 'Taxable', data: state.bills.length ? state.bills.map(b => b.subtotal) : [0], backgroundColor: 'rgba(217,70,239,0.8)', borderRadius: 5 }, { label: 'GST', data: state.bills.length ? state.bills.map(b => b.gst) : [0], backgroundColor: 'rgba(6,182,212,0.8)', borderRadius: 5 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { x: { stacked: true, ticks: { color: '#94a3b8' } }, y: { stacked: true, beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.08)' } } } }
+            });
+            if (!has) return;
+
+            document.getElementById('pos-item').innerHTML = state.inventory.map(i => `<option value="${i.id}">${i.name} (₹${i.price} | Stock: ${i.stock})</option>`).join('');
+            const invDisplay = copilotTransform(state.inventory);
+            document.getElementById('stock-tbody').innerHTML = invDisplay.map(i => `
+                <tr class="hover:bg-fuchsia-500/5"><td class="py-2.5 px-3 font-semibold text-white">${i.name}</td><td class="py-2.5 px-3">${i.cat}</td><td class="py-2.5 px-3 font-mono">₹${i.price.toLocaleString('en-IN')}</td><td class="py-2.5 px-3 font-mono font-bold ${i.stock <= 5 ? 'text-rose-400' : 'text-cyan-300'}">${i.stock}</td></tr>
+            `).join('');
+        }
+
+        document.getElementById('prod-form').addEventListener('submit', e => {
+            e.preventDefault();
+            state.inventory.push({ id: 'P' + (state.inventory.length + 1) + '_' + Date.now().toString().slice(-3), name: document.getElementById('pr-name').value.trim(), cat: document.getElementById('pr-cat').value.trim(), price: Number(document.getElementById('pr-price').value), stock: Number(document.getElementById('pr-stock').value) });
+            document.getElementById('pr-name').value = '';
+            saveAndRefresh();
+        });
+        document.getElementById('csv-upload').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                ev.target.result.trim().split(/\r?\n/).slice(1).forEach(l => {
+                    const c = l.split(',').map(x => x.trim().replace(/^"|"$/g, ''));
+                    if (c.length >= 3) state.inventory.push({ id: 'P' + (state.inventory.length + 1), name: c[0], cat: c[1] || 'General', price: Number(c[2]) || 100, stock: Number(c[3]) || 10 });
+                });
+                saveAndRefresh();
+            };
+            r.readAsText(f);
+        });
+        function loadSampleRows() {
+            [
+                { name: 'Wireless Barcode Reader', cat: 'Hardware', price: 2400, stock: 25 },
+                { name: 'Thermal Paper Pack (10x)', cat: 'Supplies', price: 580, stock: 50 },
+                { name: 'USB-C POS Hub', cat: 'Hardware', price: 1450, stock: 18 },
+                { name: 'Smart Weighing Scale', cat: 'Hardware', price: 4200, stock: 10 },
+                { name: 'Adhesive Label Roll', cat: 'Supplies', price: 320, stock: 60 }
+            ].forEach((x, i) => state.inventory.push({ id: `P${state.inventory.length + i + 1}`, ...x }));
+            saveAndRefresh();
+        }
+        function clearWorkspace() { state = { inventory: [], bills: [] }; cart = []; saveAndRefresh(); }
+        function exportCSV() {
+            const csv = ['Invoice,Customer,Subtotal,CGST,SGST,Total_INR', ...state.bills.map(b => `${b.inv},"${b.customer}",${b.subtotal.toFixed(2)},${b.cgst.toFixed(2)},${b.sgst.toFixed(2)},${b.total.toFixed(2)}`)].join('\n');
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'billops_gst_pos.csv'; a.click();
+        }
+
+        
+        // ==================== AUTH UX HELPERS ====================
+        function togglePwdVis(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            const isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? 'Hide' : 'Show';
+        }
+        function updatePwdStrength(val) {
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+            if (val.length >= 10 || /[^A-Za-z0-9]/.test(val)) score++;
+            const colors = ['bg-rose-500', 'bg-amber-400', 'bg-emerald-400'];
+            const labels = ['Weak (min 6 chars)', 'Medium (add numbers/caps)', 'Strong Password'];
+            for (let i = 1; i <= 3; i++) {
+                const b = document.getElementById('pwd-bar-' + i);
+                if (b) b.className = 'h-1.5 rounded-full transition-colors ' + (i <= score ? colors[score - 1] : 'bg-slate-800');
+            }
+            const lbl = document.getElementById('pwd-strength-lbl');
+            if (lbl) lbl.textContent = val.length === 0 ? 'Strength: Enter 6+ characters' : 'Strength: ' + labels[Math.max(0, score - 1)];
+        }
+        function previewCapability(pill) {
+            const box = document.getElementById('auth-pill-preview');
+            if (!box) return;
+            box.textContent = '✓ Active Feature in BillOps POS: ' + pill + ' — Sign up on the right to launch your private workspace.';
+            box.classList.remove('hidden');
+        }
+
+        // ==================== ASK AI DATA COPILOT ====================
+        let copilotQuery = '';
+        function runCopilot(q) {
+            copilotQuery = (q || '').trim();
+            const inp = document.getElementById('copilot-input');
+            if (inp) inp.value = copilotQuery === 'Reset' ? '' : copilotQuery;
+            if (copilotQuery.toLowerCase() === 'reset') copilotQuery = '';
+            renderAll();
+        }
+        function copilotTransform(items) {
+            const ins = document.getElementById('copilot-insight');
+            if (!items || !items.length) {
+                if (ins) ins.classList.add('hidden');
+                return items;
+            }
+            const q = (copilotQuery || '').trim().toLowerCase();
+            if (!q) {
+                if (ins) ins.classList.add('hidden');
+                return items;
+            }
+            const mKey = 'price';
+            let res = [...items];
+            let msg = '';
+            const vals = items.map(x => Number(x[mKey]) || 0);
+            const avg = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+            const maxVal = Math.max(...vals);
+            const minVal = Math.min(...vals);
+
+            if (q.includes('summary') || q.includes('insight')) {
+                const anomCnt = items.filter(item => (item.stock <= 10)).length;
+                msg = `AI Summary: ${items.length} records analyzed · Metric (price) Avg: ${avg.toFixed(1)}, Min: ${minVal}, Max: ${maxVal} · High-Value/Anomalies: ${anomCnt}.`;
+            } else if (q.includes('top') || q.includes('highest')) {
+                const nMatch = q.match(/\d+/);
+                const n = nMatch ? parseInt(nMatch[0], 10) : 5;
+                res.sort((a, b) => (Number(b[mKey]) || 0) - (Number(a[mKey]) || 0));
+                res = res.slice(0, n);
+                msg = `AI Copilot: Showing top ${res.length} highest records sorted by price (Max: ${maxVal}).`;
+            } else if (q.includes('asc') || q.includes('lowest') || q.includes('bottom')) {
+                res.sort((a, b) => (Number(a[mKey]) || 0) - (Number(b[mKey]) || 0));
+                msg = `AI Copilot: Sorted ${res.length} records ascending by price (Min: ${minVal}).`;
+            } else if (q.includes('anomal') || q.includes('high value') || q.includes('risk') || q.includes('fail')) {
+                res = res.filter(item => (item.stock <= 10) || (Number(item[mKey]) || 0) >= avg);
+                msg = `AI Copilot: Flagged ${res.length} anomaly / high-value record(s) out of ${items.length}.`;
+            } else if (/[><]=?\s*\d+/.test(q)) {
+                const m = q.match(/([><]=?)\s*(\d+(?:\.\d+)?)/);
+                const op = m[1], num = Number(m[2]);
+                res = res.filter(x => {
+                    const v = Number(x[mKey]) || 0;
+                    return op === '>' ? v > num : op === '>=' ? v >= num : op === '<' ? v < num : v <= num;
+                });
+                msg = `AI Copilot: Filtered ${res.length} record(s) where price ${op} ${num}.`;
+            } else {
+                res = res.filter(x => JSON.stringify(x).toLowerCase().includes(q));
+                msg = `AI Copilot: Found ${res.length} record(s) matching "${copilotQuery}".`;
+            }
+            if (ins) {
+                ins.textContent = msg;
+                ins.classList.remove('hidden');
+            }
+            return res;
+        }
+
+        // ==================== 1-CLICK EXECUTIVE PDF EXPORT ====================
+        function exportPDF() {
+            if (typeof html2pdf !== 'function') {
+                alert('PDF library is still loading. Please try again in a second.');
+                return;
+            }
+            const user = currentUser || { name: 'Guest', role: 'Analyst' };
+            const liveRows = copilotTransform(state.inventory);
+            const kpis = Array.from(document.querySelectorAll('#dashboard-body .text-3xl, #dashboard-body .text-2xl'))
+                .slice(0, 4)
+                .map(el => ({
+                    val: el.textContent.trim(),
+                    lbl: el.previousElementSibling ? el.previousElementSibling.textContent.trim() : 'KPI'
+                }));
+
+            const cols = liveRows.length ? Object.keys(liveRows[0]).slice(0, 8) : ['Status'];
+            const tblRows = liveRows.length
+                ? liveRows.slice(0, 40).map(r => `<tr>${cols.map(c => `<td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:11px;color:#0f172a;">${r[c]}</td>`).join('')}</tr>`).join('')
+                : '<tr><td style="padding:10px;font-size:12px;color:#64748b;">No records entered yet.</td></tr>';
+
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'padding:24px;background:#ffffff;color:#0f172a;font-family:Inter,Arial,sans-serif;width:760px;';
+            wrap.innerHTML = `
+                <div style="border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;">
+                    <div>
+                        <h1 style="margin:0;font-size:20px;font-weight:800;color:#0f172a;">BillOps POS — Executive Report</h1>
+                        <p style="margin:4px 0 0;font-size:12px;color:#475569;">GST Invoicing & Real-Time Stock Sync</p>
+                    </div>
+                    <div style="text-align:right;font-size:11px;color:#475569;">
+                        <div><b>User:</b> ${user.name} (${user.role})</div>
+                        <div><b>Generated:</b> ${new Date().toLocaleString()}</div>
+                    </div>
+                </div>
+                ${kpis.length ? `<div style="display:grid;grid-template-columns:repeat(${kpis.length},1fr);gap:10px;margin-bottom:18px;">${kpis.map(k => `<div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;"><div style="font-size:10px;color:#64748b;text-transform:uppercase;">${k.lbl}</div><div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:4px;">${k.val}</div></div>`).join('')}</div>` : ''}
+                <table style="width:100%;border-collapse:collapse;">
+                    <thead><tr style="background:#f1f5f9;">${cols.map(c => `<th style="text-align:left;padding:7px 8px;border-bottom:2px solid #cbd5e1;font-size:10px;text-transform:uppercase;color:#334155;">${c}</th>`).join('')}</tr></thead>
+                    <tbody>${tblRows}</tbody>
+                </table>
+            `;
+            html2pdf().set({
+                margin: 10,
+                filename: 'billops-inventory_executive_report.pdf',
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(wrap).save();
+        }
+        
+    
+        (function boot() {
+            const s = sessionStorage.getItem(SESSION_KEY);
+            if (s) { try { enterWorkspace(JSON.parse(s)); return; } catch {} }
+            switchAuthTab('signup');
+        })();
+    </script>
+</body>
+</html>
