@@ -177,8 +177,9 @@
             <div class="flex items-center justify-between h-16">
                 <!-- Logo / Brand -->
                 <a href="#home" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-xl">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform">
-                        AK
+                    <div class="w-9 h-9 rounded-xl overflow-hidden border-2 border-cyan-400/70 shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition-transform shrink-0 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <img src="https://github.com/Beniwalanshu.png" alt="Ashwarya Kumar" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <span class="hidden w-full h-full items-center justify-center text-white font-display font-bold text-lg">AK</span>
                     </div>
                     <div class="leading-tight">
                         <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight block">Ashwarya Kumar</span>
@@ -306,10 +307,16 @@
                     <!-- Location & Summary Card -->
                     <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl mb-5">
-                                <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                            <div class="flex items-center gap-3.5 mb-5">
+                                <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-cyan-400/70 shadow-lg shadow-cyan-500/25 bg-cyan-500/15 flex items-center justify-center shrink-0">
+                                    <img src="https://github.com/Beniwalanshu.png" alt="Ashwarya Kumar" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                    <span class="hidden w-full h-full items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">Who I Am</h3>
+                                    <p class="text-xs font-semibold text-cyan-700 dark:text-cyan-400">Ashwarya Kumar · Data Analyst</p>
+                                </div>
                             </div>
-                            <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white mb-2.5">Who I Am</h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                                 Pursuing B.Com (F) from IGNOU with a strong interest in organizing, cleaning, and analyzing data using Excel, SQL, Power BI, and Python to support clear business reporting.
                             </p>
@@ -1005,6 +1012,7 @@
                 stack: ["MS Excel", "Pivot Tables", "XLOOKUP", "Data Visualization", "Business Reporting"],
                 github: "https://github.com/Beniwalanshu/Retail-Sales-Analysis-Business-Reporting",
                 demoUrl: "apps/retail-mis.html",
+                image: "images/projects/retail-sales.png",
                 fallbackImage: createProjectThumb({ accent: "#10b981", accent2: "#22d3ee", kpi1: "NET REVENUE", val1: "₹48.6L", kpi2: "YOY GROWTH", val2: "+18.4%", bars: [42, 58, 50, 74, 68, 92, 80], tag: "EXCEL BI" })
             },
             {
@@ -1024,6 +1032,7 @@
                 stack: ["MS Excel", "HR Metrics", "Conditional Formatting", "Pivot Charts", "Salary Modeling"],
                 github: "https://github.com/Beniwalanshu/Employee-HR-Analytics-Salary-Analysis",
                 demoUrl: "apps/workforce-hr.html",
+                image: "images/projects/hr-salary.png",
                 fallbackImage: createProjectThumb({ accent: "#10b981", accent2: "#38bdf8", kpi1: "WORKFORCE", val1: "1,240", kpi2: "RETENTION", val2: "91.2%", bars: [78, 72, 65, 82, 76, 88, 70], tag: "HR ANALYTICS" })
             },
             {
@@ -1043,7 +1052,7 @@
                 stack: ["Power BI", "DAX", "Power Query", "Data Modeling", "E-Commerce KPIs"],
                 github: "https://github.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard",
                 demoUrl: "apps/cartpulse-ecom.html",
-                image: "https://raw.githubusercontent.com/Beniwalanshu/E-Commerce-Sales-Customer-Analytics-Dashboard/main/images/dashboard_preview.png",
+                image: "images/projects/ecommerce-dash.png",
                 fallbackImage: createProjectThumb({ accent: "#f59e0b", accent2: "#06b6d4", kpi1: "ORDERS", val1: "2,500", kpi2: "UPI SHARE", val2: "46.0%", bars: [48, 62, 55, 78, 84, 96, 88], tag: "POWER BI" })
             },
             {
@@ -1063,7 +1072,7 @@
                 stack: ["Power BI", "DAX Time Intelligence", "Financial Analytics", "Power Query", "KPI Cards"],
                 github: "https://github.com/Beniwalanshu/Banking-Financial-Performance-Dashboard",
                 demoUrl: "apps/finperf-banking.html",
-                image: "https://raw.githubusercontent.com/Beniwalanshu/Banking-Financial-Performance-Dashboard/main/images/dashboard_preview.png",
+                image: "images/projects/banking-dash.png",
                 fallbackImage: createProjectThumb({ accent: "#f59e0b", accent2: "#10b981", kpi1: "LOAN BOOK", val1: "₹84.2Cr", kpi2: "AVG CIBIL", val2: "735", bars: [55, 64, 70, 76, 82, 90, 85], tag: "BANKING BI" })
             },
             {
@@ -1083,7 +1092,7 @@
                 stack: ["Power BI", "Healthcare KPIs", "DAX", "Power Query", "Operational Reporting"],
                 github: "https://github.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard",
                 demoUrl: "apps/mediops-health.html",
-                image: "https://raw.githubusercontent.com/Beniwalanshu/Hospital-Healthcare-Analytics-Dashboard/main/images/dashboard_preview.png",
+                image: "images/projects/hospital-dash.png",
                 fallbackImage: createProjectThumb({ accent: "#3b82f6", accent2: "#22d3ee", kpi1: "PATIENT VISITS", val1: "2,800", kpi2: "INSURANCE", val2: "69.0%", bars: [50, 68, 60, 84, 72, 91, 79], tag: "HEALTHCARE" })
             },
             {
@@ -1103,7 +1112,7 @@
                 stack: ["Power BI", "Supply Chain Analytics", "DAX", "Inventory KPIs", "Data Modeling"],
                 github: "https://github.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard",
                 demoUrl: "apps/stockpilot-supply.html",
-                image: "https://raw.githubusercontent.com/Beniwalanshu/Supply-Chain-Inventory-Management-Dashboard/main/images/dashboard_preview.png",
+                image: "images/projects/supply-chain.png",
                 fallbackImage: createProjectThumb({ accent: "#8b5cf6", accent2: "#10b981", kpi1: "SHIPMENTS", val1: "2,600", kpi2: "OTD SLA", val2: "66.4%", bars: [62, 54, 76, 68, 86, 94, 81], tag: "LOGISTICS" })
             },
             {
@@ -1124,6 +1133,7 @@
                 stack: ["MySQL", "SQL Queries", "CTEs & Window Functions", "Database Design", "Joins"],
                 github: "https://github.com/Beniwalanshu/E-Commerce-Database-Sales-Analysis",
                 demoUrl: "apps/ecom-sql.html",
+                image: "images/projects/ecommerce-sql.png",
                 fallbackImage: createProjectThumb({ accent: "#0ea5e9", accent2: "#22d3ee", kpi1: "SQL QUERIES", val1: "25+ CTEs", kpi2: "SCHEMA", val2: "3NF SQL", bars: [45, 70, 62, 88, 79, 95, 84], tag: "MYSQL EDA" })
             },
             {
@@ -1144,6 +1154,7 @@
                 stack: ["MySQL", "Fraud Detection", "Window Functions", "Subqueries", "Data Auditing"],
                 github: "https://github.com/Beniwalanshu/Banking-Transaction-Fraud-Analysis",
                 demoUrl: "apps/finguard-banking.html",
+                image: "images/projects/banking-fraud.png",
                 fallbackImage: createProjectThumb({ accent: "#0ea5e9", accent2: "#f43f5e", kpi1: "RISK AUDIT", val1: "100% LOGS", kpi2: "ANOMALIES", val2: "FLAGGED", bars: [38, 52, 88, 44, 92, 60, 48], tag: "FRAUD SQL" })
             },
             {
@@ -1163,6 +1174,7 @@
                 stack: ["Python", "Pandas", "Data Cleaning", "EDA", "Jupyter Notebook"],
                 github: "https://github.com/Beniwalanshu/netflix-movies-tv-shows-eda",
                 demoUrl: "apps/streamflix-netflix.html",
+                image: "images/projects/netflix.png",
                 fallbackImage: createProjectThumb({ accent: "#a855f7", accent2: "#f43f5e", kpi1: "TITLES", val1: "8,807", kpi2: "MOVIES / TV", val2: "70 / 30%", bars: [35, 48, 64, 82, 94, 89, 76], tag: "PANDAS EDA" })
             },
             {
@@ -1182,6 +1194,7 @@
                 stack: ["Python", "Pandas", "Customer Segmentation", "EDA", "Data Wrangling"],
                 github: "https://github.com/Beniwalanshu/Retail-Customer-Shopping-Analysis",
                 demoUrl: "apps/retail-pulse.html",
+                image: "images/projects/retail-shopping.png",
                 fallbackImage: createProjectThumb({ accent: "#a855f7", accent2: "#22d3ee", kpi1: "RFM TIERS", val1: "4 SEGMENTS", kpi2: "BASKET AVG", val2: "₹3,420", bars: [52, 66, 74, 60, 85, 93, 82], tag: "RFM PYTHON" })
             },
             {
@@ -1201,6 +1214,7 @@
                 stack: ["Python", "NumPy", "Statistical Analysis", "Vectorization", "Array Computing"],
                 github: "https://github.com/Beniwalanshu/Student-Academic-Performance-Result-Analysis",
                 demoUrl: "apps/edumetrics-student.html",
+                image: "images/projects/student-results.png",
                 fallbackImage: createProjectThumb({ accent: "#06b6d4", accent2: "#3b82f6", kpi1: "PERCENTILE", val1: "P95 RANK", kpi2: "PASS RATE", val2: "94.5%", bars: [40, 58, 76, 92, 84, 68, 52], tag: "NUMPY STATS" })
             },
             {
@@ -1220,6 +1234,7 @@
                 stack: ["Python", "Tkinter GUI", "MySQL", "CRUD Operations", "Desktop App"],
                 github: "https://github.com/Beniwalanshu/Employee-Management-HR-Analytics-System",
                 demoUrl: "apps/workforce-hr.html",
+                image: "images/projects/hr-system.png",
                 fallbackImage: createProjectThumb({ accent: "#6366f1", accent2: "#22d3ee", kpi1: "MODULES", val1: "FULL CRUD", kpi2: "BACKEND", val2: "MYSQL DB", bars: [64, 72, 68, 84, 78, 90, 86], tag: "PYTHON GUI" })
             },
             {
@@ -1239,6 +1254,7 @@
                 stack: ["Python", "Tkinter GUI", "MySQL", "Billing Automation", "Inventory Control"],
                 github: "https://github.com/Beniwalanshu/Inventory-Billing-Management-System",
                 demoUrl: "apps/billops-inventory.html",
+                image: "images/projects/inventory-billing.png",
                 fallbackImage: createProjectThumb({ accent: "#6366f1", accent2: "#10b981", kpi1: "INVOICING", val1: "AUTO GST", kpi2: "STOCK SYNC", val2: "REAL-TIME", bars: [58, 74, 82, 70, 88, 95, 84], tag: "POS SYSTEM" })
             }
         ];
@@ -1892,8 +1908,8 @@
                     <article onclick="openProjectModal(${project.id})" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300">
                         <div>
                             <!-- Preview Thumbnail -->
-                            <div class="relative aspect-[16/9] w-full overflow-hidden bg-navy-950 border-b border-slate-200/60 dark:border-slate-800">
-                                <img src="${imgSrc}" alt="${project.title} preview" loading="lazy" onerror="this.onerror=null;this.src='${project.fallbackImage}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="relative w-full h-44 overflow-hidden bg-navy-950 border-b border-slate-200/60 dark:border-slate-800">
+                                <img src="${imgSrc}" alt="${project.title} preview" loading="lazy" onerror="this.onerror=null;this.src='${project.fallbackImage}';" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md bg-navy-950/80 ${meta.badgeClass}">
                                     <i class="${meta.icon}"></i>
