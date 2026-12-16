@@ -8,11 +8,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://beniwalanshu.github.io/">
     <meta property="og:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
-    <meta property="og:description" content="Aspiring Data Analyst &amp; MIS Executive skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
+    <meta property="og:description" content="Aspiring Data Analyst &amp; Python Automation / Analytics Developer skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
     <meta property="og:image" content="https://beniwalanshu.github.io/images/projects/retail-shopping.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
-    <meta name="twitter:description" content="Aspiring Data Analyst &amp; MIS Executive skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
+    <meta name="twitter:description" content="Aspiring Data Analyst &amp; Python Automation / Analytics Developer skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
     <meta name="twitter:image" content="https://beniwalanshu.github.io/images/projects/retail-shopping.png">
 
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -147,6 +147,33 @@
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
 
+        /* 3D Magnetic Tilt & Radial Spotlight Glow (Desktop Pointer) */
+        .project-card-tilt {
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .project-card-spotlight {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            background: radial-gradient(
+                360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+                rgba(34, 211, 238, 0.17),
+                rgba(129, 140, 248, 0.09) 45%,
+                transparent 72%
+            );
+            z-index: 1;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .project-card-tilt:hover .project-card-spotlight {
+                opacity: 1;
+            }
+        }
+
         /* Respect Reduced Motion Preference */
         @media (prefers-reduced-motion: reduce) {
             html {
@@ -160,6 +187,9 @@
             .animate-blob,
             .animate-cursor {
                 animation: none !important;
+            }
+            .project-card-tilt {
+                transform: none !important;
             }
         }
 
@@ -223,6 +253,413 @@
                 text-decoration: none !important;
             }
         }
+
+        /* ==================== MODULAR UPGRADES (SCOPED .adv-*) ==================== */
+        .adv-glass {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.22);
+        }
+        .dark .adv-glass {
+            background: rgba(17, 28, 48, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 20px 50px -24px rgba(2, 6, 23, 0.75);
+        }
+
+        /* 1. AutoClipsAI_V2 Pipeline Visualizer */
+        .adv-pipeline-track {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+        @media (min-width: 1024px) {
+            .adv-pipeline-track {
+                flex-direction: row;
+                align-items: center;
+                gap: 0;
+            }
+        }
+        .adv-node {
+            position: relative;
+            flex: 1 1 0%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 1rem 1rem 1.05rem;
+            border-radius: 1rem;
+            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+        }
+        .dark .adv-node {
+            background: rgba(10, 18, 32, 0.88);
+            border-color: rgba(56, 189, 248, 0.18);
+        }
+        .adv-node:hover {
+            transform: translateY(-2px);
+            border-color: rgba(34, 211, 238, 0.55);
+        }
+        .adv-node.adv-node--active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(99, 102, 241, 0.16));
+            border-color: rgba(34, 211, 238, 0.85);
+            box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3), 0 12px 28px -12px rgba(6, 182, 212, 0.45);
+        }
+        .adv-node-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #0891b2;
+        }
+        .dark .adv-node-badge {
+            color: #22d3ee;
+        }
+        .adv-node-pulse {
+            width: 0.48rem;
+            height: 0.48rem;
+            border-radius: 9999px;
+            background: #22d3ee;
+            box-shadow: 0 0 8px rgba(34, 211, 238, 0.85);
+            animation: advPulse 2s infinite;
+        }
+        .adv-connector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            height: 1.5rem;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .adv-connector::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.25), rgba(99, 102, 241, 0.7), rgba(34, 211, 238, 0.25));
+        }
+        .adv-connector-dot {
+            position: relative;
+            z-index: 1;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #22d3ee, #818cf8);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+            animation: advFlowY 1.8s linear infinite;
+        }
+        @media (min-width: 1024px) {
+            .adv-connector {
+                width: 2.25rem;
+                height: 2px;
+                margin: 0 0.15rem;
+            }
+            .adv-connector::before {
+                top: 50%;
+                bottom: auto;
+                left: 0;
+                right: 0;
+                width: auto;
+                height: 2px;
+                transform: translateY(-50%);
+                background: repeating-linear-gradient(
+                    90deg,
+                    rgba(34, 211, 238, 0.65) 0 6px,
+                    rgba(99, 102, 241, 0.22) 6px 12px
+                );
+                background-size: 24px 2px;
+                animation: advDashX 1.2s linear infinite;
+            }
+            .adv-connector-dot {
+                animation: advFlowX 1.8s linear infinite;
+            }
+        }
+        .adv-inspector {
+            border-radius: 1.25rem;
+            background: rgba(248, 250, 252, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 1.35rem;
+            transition: border-color 0.25s ease;
+        }
+        .dark .adv-inspector {
+            background: rgba(5, 11, 20, 0.85);
+            border-color: rgba(56, 189, 248, 0.22);
+        }
+
+        /* 3. Floating "Ashwarya's AI Co-Pilot" Widget */
+        .adv-ai-toggle {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.72rem 1.1rem;
+            border-radius: 9999px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #06b6d4, #4f46e5);
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            box-shadow: 0 14px 32px -10px rgba(6, 182, 212, 0.55);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .adv-ai-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px -10px rgba(99, 102, 241, 0.65);
+        }
+        .adv-ai-popup {
+            position: fixed;
+            bottom: 4.75rem;
+            right: 1.25rem;
+            z-index: 46;
+            width: min(26rem, calc(100vw - 1.75rem));
+            border-radius: 1.25rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.34);
+            box-shadow: 0 24px 60px -16px rgba(2, 6, 23, 0.42);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform-origin: bottom right;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .dark .adv-ai-popup {
+            background: rgba(5, 11, 20, 0.94);
+            border-color: rgba(34, 211, 238, 0.34);
+            box-shadow: 0 24px 64px -12px rgba(2, 6, 23, 0.9);
+        }
+        .adv-ai-popup.adv-ai-popup--closed {
+            opacity: 0;
+            transform: translateY(10px) scale(0.96);
+            pointer-events: none;
+        }
+        .adv-ai-online-dot {
+            position: relative;
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: 9999px;
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+            flex-shrink: 0;
+        }
+        .adv-ai-online-dot::after {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(16, 185, 129, 0.7);
+            animation: advAiPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        .adv-ai-log {
+            height: 17.5rem;
+            max-height: 46vh;
+            overflow-y: auto;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+        .adv-ai-msg {
+            display: flex;
+            flex-direction: column;
+            max-width: 90%;
+        }
+        .adv-ai-msg--user {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+        .adv-ai-msg--bot {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+        .adv-ai-bubble {
+            padding: 0.62rem 0.85rem;
+            border-radius: 1rem;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        .adv-ai-msg--user .adv-ai-bubble {
+            background: linear-gradient(135deg, #0891b2, #4f46e5);
+            color: #ffffff;
+            border-bottom-right-radius: 0.3rem;
+            box-shadow: 0 8px 20px -10px rgba(6, 182, 212, 0.6);
+        }
+        .adv-ai-msg--bot .adv-ai-bubble {
+            background: rgba(241, 245, 249, 0.95);
+            color: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-bottom-left-radius: 0.3rem;
+        }
+        .dark .adv-ai-msg--bot .adv-ai-bubble {
+            background: rgba(17, 28, 48, 0.86);
+            color: #e2e8f0;
+            border-color: rgba(56, 189, 248, 0.22);
+        }
+        .adv-ai-thinking {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.74rem;
+            color: #0891b2;
+        }
+        .dark .adv-ai-thinking {
+            color: #22d3ee;
+        }
+        .adv-ai-wave {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+        }
+        .adv-ai-wave span {
+            width: 0.34rem;
+            height: 0.34rem;
+            border-radius: 9999px;
+            background: currentColor;
+            animation: advWave 0.9s infinite ease-in-out;
+        }
+        .adv-ai-wave span:nth-child(2) { animation-delay: 0.15s; }
+        .adv-ai-wave span:nth-child(3) { animation-delay: 0.3s; }
+        .adv-ai-jump-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.45rem;
+        }
+        .adv-ai-jump-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.26rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(99, 102, 241, 0.14);
+            color: #4338ca;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        .dark .adv-ai-jump-pill {
+            background: rgba(99, 102, 241, 0.22);
+            color: #a5b4fc;
+            border-color: rgba(129, 140, 248, 0.4);
+        }
+        .adv-ai-jump-pill:hover {
+            background: rgba(34, 211, 238, 0.2);
+            color: #22d3ee;
+            border-color: rgba(34, 211, 238, 0.55);
+            transform: translateY(-1px);
+        }
+        .adv-ai-chip {
+            padding: 0.3rem 0.62rem;
+            border-radius: 9999px;
+            font-size: 0.69rem;
+            font-weight: 600;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            background: rgba(6, 182, 212, 0.09);
+            color: #0e7490;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+        .dark .adv-ai-chip {
+            color: #67e8f9;
+            background: rgba(34, 211, 238, 0.1);
+            border-color: rgba(34, 211, 238, 0.28);
+        }
+        .adv-ai-chip:hover {
+            background: rgba(99, 102, 241, 0.18);
+            border-color: rgba(129, 140, 248, 0.55);
+            transform: translateY(-1px);
+        }
+        .adv-ai-mic {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(241, 245, 249, 0.9);
+            color: #0e7490;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .dark .adv-ai-mic {
+            background: rgba(17, 28, 48, 0.9);
+            border-color: rgba(56, 189, 248, 0.28);
+            color: #67e8f9;
+        }
+        .adv-ai-mic.adv-ai-mic--listening {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: rgba(244, 63, 94, 0.75);
+            color: #fb7185;
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2);
+            animation: advPulse 1.1s infinite;
+        }
+
+        @keyframes advAiPing {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes advWave {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+            40% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        @keyframes advPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.82); }
+        }
+        @keyframes advDashX {
+            from { background-position: 0 0; }
+            to { background-position: 24px 0; }
+        }
+        @keyframes advFlowX {
+            0% { transform: translateX(-10px); opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { transform: translateX(10px); opacity: 0.3; }
+        }
+        @keyframes advFlowY {
+            0% { transform: translateY(-5px); opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { transform: translateY(5px); opacity: 0.3; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .adv-node-pulse,
+            .adv-connector::before,
+            .adv-connector-dot,
+            .adv-ai-online-dot::after,
+            .adv-ai-wave span,
+            .adv-ai-mic.adv-ai-mic--listening {
+                animation: none !important;
+            }
+        }
+        @media print {
+            .adv-ai-toggle,
+            .adv-ai-popup {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-300">
@@ -265,8 +702,13 @@
                     <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Contact</a>
                 </nav>
 
-                <!-- Right Actions: Resume, Theme Toggle & Mobile Hamburger -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Right Actions: Command Palette, Resume, Theme Toggle & Mobile Hamburger -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button id="open-cmd-palette-btn" type="button" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K or /)" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-navy-800/90 hover:border-cyan-500/60 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                        <i class="fa-solid fa-magnifying-glass text-cyan-600 dark:text-cyan-400 text-[11px]" aria-hidden="true"></i>
+                        <span class="hidden lg:inline text-slate-500 dark:text-slate-400">Quick Jump</span>
+                        <kbd class="px-1.5 py-0.5 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-cyan-700 dark:text-cyan-300 leading-none">⌘K</kbd>
+                    </button>
                     <button id="open-resume-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500/15 dark:bg-navy-800/90 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
                         <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
                         <span>Resume</span>
@@ -299,8 +741,9 @@
 
     <main id="main-content" class="pt-16">
         <!-- ==================== 1. HERO SECTION ==================== -->
-        <section id="home" class="relative min-h-[90vh] flex items-center py-14 sm:py-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <section id="home" class="relative min-h-[90vh] flex items-center py-14 sm:py-24 overflow-hidden">
+            <canvas id="hero-network-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     <!-- Left Column: Intro & CTA -->
                     <div class="lg:col-span-7 space-y-6">
@@ -460,7 +903,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                                 <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800">
                                     <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Program</div>
-                                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Data Analytics &amp; MIS Training</div>
+                                    <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Data Analytics Training</div>
                                 </div>
                                 <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200/60 dark:border-slate-800">
                                     <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Institute</div>
@@ -662,7 +1105,7 @@
                                     <a href="apps/autoclips-ai.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all">
                                         <span>Live Demo ↗</span>
                                     </a>
-                                    <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors">
+                                    <a href="https://github.com/Beniwalanshu/AutoClipsAI-Podcast-to-Shorts-Pipeline" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors">
                                         <i class="fa-brands fa-github" aria-hidden="true"></i>
                                         <span>GitHub Repo</span>
                                     </a>
@@ -798,6 +1241,132 @@
                                 <i class="fa-solid fa-school text-indigo-600 dark:text-indigo-400" aria-hidden="true"></i>
                                 <span>Rao Phalad Singh Public School</span>
                             </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6B. AUTOCLIPSAI_V2 PIPELINE VISUALIZER ==================== -->
+        <section id="autoclips-pipeline" class="py-20 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">System Architecture</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white mt-2">AutoClipsAI_V2 Pipeline Visualizer</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
+                        Interactive 5-stage Python automation flow from YouTube podcast ingestion to 15s+ Shorts export. Click any node to inspect its Python tools, core logic, and execution status.
+                    </p>
+                </div>
+
+                <div class="adv-glass rounded-3xl p-6 sm:p-8 space-y-6">
+                    <!-- Animated Horizontal Node Flow -->
+                    <div id="adv-pipeline-nodes" class="adv-pipeline-track" role="tablist" aria-label="AutoClipsAI_V2 Pipeline Stages">
+                        <button type="button" role="tab" aria-selected="true" data-adv-stage="0" class="adv-node adv-node--active">
+                            <span class="adv-node-badge">
+                                <span class="adv-node-pulse" aria-hidden="true"></span>
+                                <span>Stage 01</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-sm font-display font-bold text-slate-900 dark:text-white">YouTube URL</span>
+                            </div>
+                        </button>
+
+                        <div class="adv-connector" aria-hidden="true"><span class="adv-connector-dot"></span></div>
+
+                        <button type="button" role="tab" aria-selected="false" data-adv-stage="1" class="adv-node">
+                            <span class="adv-node-badge">
+                                <span class="adv-node-pulse" aria-hidden="true"></span>
+                                <span>Stage 02</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-sm font-display font-bold text-slate-900 dark:text-white">yt-dlp Ingestion</span>
+                            </div>
+                        </button>
+
+                        <div class="adv-connector" aria-hidden="true"><span class="adv-connector-dot"></span></div>
+
+                        <button type="button" role="tab" aria-selected="false" data-adv-stage="2" class="adv-node">
+                            <span class="adv-node-badge">
+                                <span class="adv-node-pulse" aria-hidden="true"></span>
+                                <span>Stage 03</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-crop-simple" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-sm font-display font-bold text-slate-900 dark:text-white">YuNet 9:16 Face Tracking</span>
+                            </div>
+                        </button>
+
+                        <div class="adv-connector" aria-hidden="true"><span class="adv-connector-dot"></span></div>
+
+                        <button type="button" role="tab" aria-selected="false" data-adv-stage="3" class="adv-node">
+                            <span class="adv-node-badge">
+                                <span class="adv-node-pulse" aria-hidden="true"></span>
+                                <span>Stage 04</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-sm font-display font-bold text-slate-900 dark:text-white">SQLite DB Tracking</span>
+                            </div>
+                        </button>
+
+                        <div class="adv-connector" aria-hidden="true"><span class="adv-connector-dot"></span></div>
+
+                        <button type="button" role="tab" aria-selected="false" data-adv-stage="4" class="adv-node">
+                            <span class="adv-node-badge">
+                                <span class="adv-node-pulse" aria-hidden="true"></span>
+                                <span>Stage 05</span>
+                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-solid fa-film" aria-hidden="true"></i>
+                                </span>
+                                <span class="text-sm font-display font-bold text-slate-900 dark:text-white">15s+ Shorts Export</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Stage Inspector Panel -->
+                    <div id="adv-pipeline-inspector" class="adv-inspector space-y-4" role="tabpanel" aria-live="polite">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-3.5">
+                            <div>
+                                <span id="adv-insp-step" class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">Stage 01 / 05</span>
+                                <h3 id="adv-insp-title" class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white mt-0.5">YouTube URL</h3>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span id="adv-insp-status-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                                    <span id="adv-insp-status-label">READY · VALIDATED</span>
+                                </span>
+                                <a href="https://github.com/Beniwalanshu/AutoClipsAI-Podcast-to-Shorts-Pipeline" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-800 dark:text-cyan-300 border border-slate-300 dark:border-cyan-500/30 transition-colors">
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                    <span>Source Code ↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                            <div class="lg:col-span-4 space-y-2">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Python Tools</div>
+                                <div id="adv-insp-tools" class="flex flex-wrap gap-2"></div>
+                            </div>
+                            <div class="lg:col-span-4 space-y-1.5">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Logic</div>
+                                <p id="adv-insp-logic" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                            </div>
+                            <div class="lg:col-span-4 space-y-1.5">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sample Execution Status</div>
+                                <pre id="adv-insp-log" class="p-3 rounded-xl bg-slate-900 text-cyan-300 font-mono text-xs leading-relaxed overflow-x-auto border border-slate-700/80 whitespace-pre-wrap"></pre>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1061,7 +1630,7 @@
                     <!-- Resume Header -->
                     <header class="border-b-2 border-slate-900 pb-4">
                         <h1 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-slate-900">Ashwarya Kumar</h1>
-                        <p class="text-xs sm:text-sm font-semibold text-cyan-800 mt-1">Aspiring Data Analyst &amp; MIS Executive</p>
+                        <p class="text-xs sm:text-sm font-semibold text-cyan-800 mt-1">Aspiring Data Analyst &amp; Python Automation Developer</p>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700 mt-2.5">
                             <span>Rewari, Haryana, India</span>
                             <span aria-hidden="true">&bull;</span>
@@ -1077,7 +1646,7 @@
                     <section class="space-y-1.5">
                         <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Professional Summary</h2>
                         <p class="text-[13px] text-slate-800 leading-relaxed">
-                            Aspiring Data Analyst &amp; MIS Executive skilled in organizing, cleaning, and analyzing business data using Python, SQL, Power BI, and Excel to build automated dashboards and reporting workflows.
+                            Aspiring Data Analyst &amp; Python Automation Developer skilled in organizing, cleaning, and analyzing business data using Python, SQL, Power BI, and Excel to build automated dashboards and reporting workflows.
                         </p>
                     </section>
 
@@ -1115,7 +1684,7 @@
                                     <h3 class="font-bold text-slate-900">Employee Management &amp; HR Analytics System</h3>
                                     <span class="text-xs font-medium text-slate-600">Python, MySQL, Tkinter</span>
                                 </div>
-                                <p class="text-slate-700">Built an integrated HR and payroll MIS application automating employee records, salary breakdowns, department analytics, and relational MySQL queries.</p>
+                                <p class="text-slate-700">Built an integrated HR and payroll analytics application automating employee records, salary breakdowns, department analytics, and relational MySQL queries.</p>
                             </div>
                             <div>
                                 <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -1132,7 +1701,7 @@
                         <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Training &amp; Education</h2>
                         <div class="space-y-1.5 text-[13px] text-slate-800">
                             <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                <p><strong>Data Analytics &amp; MIS Practical Training</strong> &mdash; ZillionSoftech (<a href="https://www.zillionsoftech.com/" target="_blank" rel="noopener noreferrer" class="hover:underline">zillionsoftech.com</a>)</p>
+                                <p><strong>Data Analytics Practical Training</strong> &mdash; ZillionSoftech (<a href="https://www.zillionsoftech.com/" target="_blank" rel="noopener noreferrer" class="hover:underline">zillionsoftech.com</a>)</p>
                                 <span class="text-xs text-slate-600">Excel, SQL, Power BI, Python</span>
                             </div>
                             <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -1144,6 +1713,79 @@
                 </article>
             </div>
         </div>
+    </div>
+
+    <!-- ==================== COMMAND PALETTE MODAL (CTRL+K / CMD+K) ==================== -->
+    <div id="command-palette-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-label">
+        <div id="cmd-palette-backdrop" class="modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-sm opacity-0"></div>
+
+        <div id="cmd-palette-box" class="modal-content relative w-full max-w-2xl bg-white/95 dark:bg-navy-900/95 backdrop-blur-xl border border-slate-200 dark:border-cyan-500/30 rounded-3xl shadow-2xl shadow-cyan-500/10 overflow-hidden opacity-0 scale-95 flex flex-col">
+            <!-- Search Input Header -->
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-200/80 dark:border-slate-800">
+                <i class="fa-solid fa-terminal text-cyan-600 dark:text-cyan-400 text-sm" aria-hidden="true"></i>
+                <label id="cmd-palette-label" for="cmd-palette-input" class="sr-only">Command Palette Search</label>
+                <input id="cmd-palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to section, run action, or search projects (Python, SQL, Power BI, RFM)..." class="w-full bg-transparent text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none">
+                <kbd class="hidden sm:inline-flex px-2 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">ESC</kbd>
+            </div>
+
+            <!-- Results List -->
+            <div id="cmd-palette-results" role="listbox" aria-label="Command Results" class="max-h-[60vh] overflow-y-auto p-3 space-y-1"></div>
+
+            <!-- Keyboard Hints Footer -->
+            <div class="px-5 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-navy-950/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-3">
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 font-mono">↑↓</kbd> Navigate</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 font-mono">↵</kbd> Select</span>
+                </div>
+                <span class="text-cyan-700 dark:text-cyan-400 font-medium">Press <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 font-mono">/</kbd> or <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 font-mono">Ctrl+K</kbd> anytime</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING "ASHWARYA'S AI CO-PILOT" WIDGET ==================== -->
+    <div id="adv-ai-widget">
+        <div id="adv-ai-popup" class="adv-ai-popup adv-ai-popup--closed" role="dialog" aria-modal="false" aria-label="Ashwarya's AI Co-Pilot">
+            <!-- Sleek Header -->
+            <div class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 bg-slate-100/90 dark:bg-navy-900/95 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="adv-ai-online-dot" aria-hidden="true"></span>
+                    <div class="min-w-0">
+                        <div class="text-xs font-display font-bold text-slate-900 dark:text-white truncate">Ashwarya AI <span class="text-emerald-600 dark:text-emerald-400 font-semibold">&bull; Online</span></div>
+                        <div class="text-[10px] font-mono text-slate-500 dark:text-cyan-400/80 truncate">Bilingual Co-Pilot (EN / Hinglish)</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button id="adv-ai-sound" type="button" title="Toggle reply chime" aria-label="Toggle sound" aria-pressed="true" class="w-7 h-7 rounded-lg text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-300 hover:bg-slate-200/70 dark:hover:bg-navy-800 flex items-center justify-center transition-colors text-xs">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                    </button>
+                    <button id="adv-ai-clear" type="button" title="Clear chat" aria-label="Clear chat" class="w-7 h-7 rounded-lg text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-300 hover:bg-slate-200/70 dark:hover:bg-navy-800 flex items-center justify-center transition-colors text-xs">
+                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    </button>
+                    <button id="adv-ai-close" type="button" title="Minimize" aria-label="Minimize AI Co-Pilot" class="w-7 h-7 rounded-lg text-slate-600 hover:text-rose-500 dark:text-slate-300 dark:hover:text-rose-400 hover:bg-slate-200/70 dark:hover:bg-navy-800 flex items-center justify-center transition-colors text-xs">
+                        <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Chat Feed -->
+            <div id="adv-ai-log" class="adv-ai-log" aria-live="polite"></div>
+
+            <!-- Dynamic Suggested Follow-Up Chips -->
+            <div id="adv-ai-chips" class="px-3.5 py-2 border-t border-slate-200/80 dark:border-slate-800/90 bg-slate-50/85 dark:bg-navy-950/85 flex flex-wrap gap-1.5"></div>
+
+            <!-- Input + Voice Mic + Send -->
+            <form id="adv-ai-form" class="px-3 py-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-2 bg-white/95 dark:bg-navy-900/95">
+                <input id="adv-ai-input" type="text" autocomplete="off" spellcheck="false" placeholder="Ask anything about Ashwarya's skills, projects, or role..." class="w-full min-w-0 bg-transparent text-xs text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none">
+                <button id="adv-ai-mic" type="button" title="Voice input" aria-label="Voice input" class="adv-ai-mic hidden">
+                    <span aria-hidden="true">🎤</span>
+                </button>
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white text-xs font-bold shadow-sm shrink-0 transition-all">Send</button>
+            </form>
+        </div>
+
+        <button id="adv-ai-toggle" type="button" aria-expanded="false" aria-controls="adv-ai-popup" class="adv-ai-toggle">
+            <span>&gt;_ Ask AI</span>
+        </button>
     </div>
 
     <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
@@ -2115,8 +2757,9 @@
                 const imgSrc = project.image || project.fallbackImage;
                 const isSql = project.actionType === "sql";
                 return `
-                    <article onclick="openProjectModal(${project.id})" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all duration-300">
-                        <div>
+                    <article onclick="openProjectModal(${project.id})" class="project-card-tilt glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer group hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-[border-color,box-shadow] duration-300">
+                        <div class="project-card-spotlight" aria-hidden="true"></div>
+                        <div class="relative z-10">
                             <!-- Preview Thumbnail -->
                             <div class="relative w-full h-44 overflow-hidden bg-navy-950 border-b border-slate-200/60 dark:border-slate-800">
                                 <img src="${imgSrc}" alt="${project.title} preview" loading="lazy" onerror="this.onerror=null;this.src='${project.fallbackImage}';" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500">
@@ -2144,7 +2787,7 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="px-6 pb-6 pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="relative z-10 px-6 pb-6 pt-4 mt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-white text-xs font-bold shadow-sm shadow-cyan-500/20 transition-all">
                                     <span>Live Demo ↗</span>
@@ -2162,6 +2805,7 @@
                     </article>
                 `;
             }).join("");
+            attachProjectCardTilt();
         }
 
         searchInput.addEventListener("input", (e) => {
@@ -2334,6 +2978,10 @@
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
+                const cmdPaletteEl = document.getElementById("command-palette-modal");
+                if (cmdPaletteEl && !cmdPaletteEl.classList.contains("hidden")) {
+                    return;
+                }
                 if (!resumeModal.classList.contains("hidden")) {
                     closeResumeModal();
                 } else if (!modal.classList.contains("hidden")) {
@@ -2502,7 +3150,556 @@
         }, { passive: true });
 
         // =====================================================================
-        // 9. INITIALIZE ON LOAD
+        // 9. HERO CURSOR-REACTIVE DATA NETWORK PARTICLE CANVAS
+        // =====================================================================
+        function initHeroNetwork() {
+            const hero = document.getElementById("home");
+            const canvas = document.getElementById("hero-network-canvas");
+            if (!hero || !canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let nodes = [];
+            let rafId = null;
+            let isVisible = true;
+            const pointer = { x: null, y: null, active: false };
+            const MAX_DIST = 120;
+
+            function buildNodes() {
+                const count = window.innerWidth < 768 ? 20 : 45;
+                nodes = Array.from({ length: count }, (_, idx) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.48,
+                    vy: (Math.random() - 0.5) * 0.48,
+                    r: 1.5 + Math.random() * 1.6,
+                    isCyan: idx % 2 === 0
+                }));
+            }
+
+            function resizeCanvas() {
+                const rect = hero.getBoundingClientRect();
+                width = Math.max(1, Math.floor(rect.width));
+                height = Math.max(1, Math.floor(rect.height));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildNodes();
+            }
+
+            function drawFrame(advance) {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    if (advance) {
+                        n.x += n.vx;
+                        n.y += n.vy;
+                        if (n.x < 0 || n.x > width) n.vx *= -1;
+                        if (n.y < 0 || n.y > height) n.vy *= -1;
+                        n.x = Math.max(0, Math.min(width, n.x));
+                        n.y = Math.max(0, Math.min(height, n.y));
+                    }
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const m = nodes[j];
+                        const dx = n.x - m.x;
+                        const dy = n.y - m.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < MAX_DIST) {
+                            const alpha = (1 - dist / MAX_DIST) * 0.24;
+                            ctx.strokeStyle = n.isCyan
+                                ? `rgba(34, 211, 238, ${alpha.toFixed(3)})`
+                                : `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(m.x, m.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (pointer.active && pointer.x !== null && pointer.y !== null) {
+                        const dx = n.x - pointer.x;
+                        const dy = n.y - pointer.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < MAX_DIST) {
+                            const alpha = (1 - dist / MAX_DIST) * 0.48;
+                            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+                            ctx.lineWidth = 1.15;
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(pointer.x, pointer.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    ctx.fillStyle = n.isCyan ? "rgba(34, 211, 238, 0.55)" : "rgba(129, 140, 248, 0.52)";
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function stopLoop() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            }
+
+            function tick() {
+                if (!isVisible || document.hidden || prefersReducedMotion()) {
+                    rafId = null;
+                    return;
+                }
+                drawFrame(true);
+                rafId = requestAnimationFrame(tick);
+            }
+
+            function startLoop() {
+                if (prefersReducedMotion()) {
+                    drawFrame(false);
+                    return;
+                }
+                if (rafId === null && isVisible && !document.hidden) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            }
+
+            window.addEventListener("mousemove", (e) => {
+                if (!isVisible) return;
+                const rect = hero.getBoundingClientRect();
+                if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
+                    pointer.x = e.clientX - rect.left;
+                    pointer.y = e.clientY - rect.top;
+                    pointer.active = true;
+                } else {
+                    pointer.active = false;
+                }
+            }, { passive: true });
+
+            document.addEventListener("mouseleave", () => { pointer.active = false; });
+            window.addEventListener("blur", () => { pointer.active = false; });
+
+            let resizeTimer = null;
+            window.addEventListener("resize", () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    resizeCanvas();
+                    if (prefersReducedMotion()) drawFrame(false);
+                }, 120);
+            }, { passive: true });
+
+            if ("IntersectionObserver" in window) {
+                const heroObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isVisible = entry.isIntersecting;
+                        if (isVisible) {
+                            startLoop();
+                        } else {
+                            stopLoop();
+                        }
+                    });
+                }, { threshold: 0.02 });
+                heroObserver.observe(hero);
+            }
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    stopLoop();
+                } else {
+                    startLoop();
+                }
+            });
+
+            resizeCanvas();
+            startLoop();
+        }
+
+        // =====================================================================
+        // 10. 3D MAGNETIC TILT & RADIAL SPOTLIGHT ON PROJECT CARDS
+        // =====================================================================
+        function attachProjectCardTilt() {
+            const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            if (!finePointer || prefersReducedMotion()) return;
+
+            const cards = document.querySelectorAll("#projects-grid .project-card-tilt");
+            cards.forEach(card => {
+                let targetRx = 0;
+                let targetRy = 0;
+                let targetLift = 0;
+                let curRx = 0;
+                let curRy = 0;
+                let curLift = 0;
+                let tiltRaf = null;
+
+                function animateTilt() {
+                    curRx += (targetRx - curRx) * 0.16;
+                    curRy += (targetRy - curRy) * 0.16;
+                    curLift += (targetLift - curLift) * 0.16;
+
+                    const settled =
+                        Math.abs(targetRx - curRx) < 0.02 &&
+                        Math.abs(targetRy - curRy) < 0.02 &&
+                        Math.abs(targetLift - curLift) < 0.05;
+
+                    if (settled && targetRx === 0 && targetRy === 0 && targetLift === 0) {
+                        card.style.transform = "";
+                        tiltRaf = null;
+                        return;
+                    }
+
+                    card.style.transform = `perspective(1000px) translate3d(0, ${curLift.toFixed(2)}px, 0) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+                    tiltRaf = settled ? null : requestAnimationFrame(animateTilt);
+                }
+
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const px = Math.max(0, Math.min(1, x / rect.width));
+                    const py = Math.max(0, Math.min(1, y / rect.height));
+
+                    card.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
+                    card.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
+
+                    targetRx = Math.max(-5, Math.min(5, (0.5 - py) * 10));
+                    targetRy = Math.max(-5, Math.min(5, (px - 0.5) * 10));
+                    targetLift = -5;
+                    if (!tiltRaf) tiltRaf = requestAnimationFrame(animateTilt);
+                }, { passive: true });
+
+                card.addEventListener("mouseleave", () => {
+                    targetRx = 0;
+                    targetRy = 0;
+                    targetLift = 0;
+                    if (!tiltRaf) tiltRaf = requestAnimationFrame(animateTilt);
+                });
+            });
+        }
+
+        // =====================================================================
+        // 11. DEVELOPER COMMAND PALETTE (CTRL+K / CMD+K / /)
+        // =====================================================================
+        function initCommandPalette() {
+            const cmdModal = document.getElementById("command-palette-modal");
+            const cmdBackdrop = document.getElementById("cmd-palette-backdrop");
+            const cmdBox = document.getElementById("cmd-palette-box");
+            const cmdInput = document.getElementById("cmd-palette-input");
+            const cmdResults = document.getElementById("cmd-palette-results");
+            const openBtn = document.getElementById("open-cmd-palette-btn");
+            if (!cmdModal || !cmdInput || !cmdResults) return;
+
+            let filteredItems = [];
+            let activeIdx = 0;
+
+            function jumpToSection(id) {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+            }
+
+            async function copyPortfolioEmail() {
+                const email = "ashwaryabeniwal@gmail.com";
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(email);
+                    } else {
+                        const tmp = document.createElement("textarea");
+                        tmp.value = email;
+                        tmp.style.position = "fixed";
+                        tmp.style.opacity = "0";
+                        document.body.appendChild(tmp);
+                        tmp.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(tmp);
+                    }
+                    showToast("Email copied to clipboard!", "success");
+                } catch (err) {
+                    showToast("Email: ashwaryabeniwal@gmail.com", "info");
+                }
+            }
+
+            const baseItems = [
+                {
+                    group: "Quick Navigation",
+                    title: "About Me & Core Strengths",
+                    subtitle: "Profile overview, location & core analytical strengths",
+                    keywords: "about profile strengths bio rewari",
+                    icon: "fa-solid fa-user-astronaut",
+                    run: () => jumpToSection("about")
+                },
+                {
+                    group: "Quick Navigation",
+                    title: "Technical Skills",
+                    subtitle: "Python, SQL, Power BI, MS Excel & interactive 3D sphere",
+                    keywords: "skills python sql power bi excel pandas numpy dax",
+                    icon: "fa-solid fa-layer-group",
+                    run: () => jumpToSection("skills")
+                },
+                {
+                    group: "Quick Navigation",
+                    title: "Projects (13 Flagship Apps)",
+                    subtitle: "Explore interactive dashboards, SQL labs & live web apps",
+                    keywords: "projects portfolio apps dashboards demos",
+                    icon: "fa-solid fa-grid-2",
+                    run: () => jumpToSection("projects")
+                },
+                {
+                    group: "Quick Navigation",
+                    title: "Education & Training",
+                    subtitle: "B.Com (F) IGNOU & ZillionSoftech Data Analytics training",
+                    keywords: "education training ignou zillionsoftech degree analytics",
+                    icon: "fa-solid fa-graduation-cap",
+                    run: () => jumpToSection("education")
+                },
+                {
+                    group: "Quick Navigation",
+                    title: "Contact & Inquiry Form",
+                    subtitle: "Send a direct message via Web3Forms",
+                    keywords: "contact message hire inquiry form email",
+                    icon: "fa-solid fa-paper-plane",
+                    run: () => jumpToSection("contact")
+                },
+                {
+                    group: "Direct Actions",
+                    title: "Open Resume & PDF Download",
+                    subtitle: "View single-column resume & print/save as PDF",
+                    keywords: "resume cv pdf download print",
+                    icon: "fa-solid fa-file-lines",
+                    run: () => openResumeModal()
+                },
+                {
+                    group: "Direct Actions",
+                    title: "Copy Email Address",
+                    subtitle: "ashwaryabeniwal@gmail.com",
+                    keywords: "copy email mailto clipboard contact",
+                    icon: "fa-solid fa-copy",
+                    run: () => copyPortfolioEmail()
+                },
+                {
+                    group: "Direct Actions",
+                    title: "Open GitHub Profile",
+                    subtitle: "github.com/Beniwalanshu",
+                    keywords: "github repos code profile beniwalanshu",
+                    icon: "fa-brands fa-github",
+                    run: () => window.open("https://github.com/Beniwalanshu", "_blank", "noopener,noreferrer")
+                },
+                {
+                    group: "Projects",
+                    title: "AutoClipsAI V2 — YouTube Shorts Automation",
+                    subtitle: "Featured AI Workflow · Python, FFmpeg, YouTube Data API",
+                    keywords: "autoclipsai v2 featured python ffmpeg youtube shorts yunet ai video",
+                    icon: "fa-solid fa-wand-magic-sparkles",
+                    run: () => jumpToSection("featured")
+                },
+                ...projectsData.map(p => ({
+                    group: "Projects",
+                    title: p.title,
+                    subtitle: `${p.tech} · ${p.shortDesc}`,
+                    keywords: `${p.tech} ${p.title} ${p.shortDesc} ${(p.highlights || []).join(" ")}`,
+                    icon: (techMeta[p.tech] && techMeta[p.tech].icon) || "fa-solid fa-diagram-project",
+                    run: () => {
+                        jumpToSection("projects");
+                        setTimeout(() => openProjectModal(p.id), 160);
+                    }
+                }))
+            ];
+
+            function fuzzyScore(query, text) {
+                if (!query) return 1;
+                const q = query.toLowerCase().trim();
+                const t = text.toLowerCase();
+                if (!q) return 1;
+                const directIdx = t.indexOf(q);
+                if (directIdx !== -1) {
+                    return 100 - Math.min(directIdx, 40) + q.length * 2;
+                }
+                let qi = 0;
+                let score = 0;
+                let streak = 0;
+                for (let ti = 0; ti < t.length && qi < q.length; ti++) {
+                    if (t[ti] === q[qi]) {
+                        qi++;
+                        streak++;
+                        score += 2 + streak;
+                    } else {
+                        streak = 0;
+                    }
+                }
+                return qi === q.length ? score : 0;
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            function renderCmdResults(query) {
+                const trimmed = query.trim();
+                if (!trimmed) {
+                    filteredItems = baseItems.slice();
+                } else {
+                    filteredItems = baseItems
+                        .map(item => {
+                            const titleScore = fuzzyScore(trimmed, item.title) * 2;
+                            const kwScore = fuzzyScore(trimmed, `${item.group} ${item.keywords}`);
+                            const best = Math.max(titleScore, kwScore);
+                            return { item, score: best };
+                        })
+                        .filter(entry => entry.score > 0)
+                        .sort((a, b) => b.score - a.score)
+                        .map(entry => entry.item);
+                }
+
+                activeIdx = 0;
+                if (filteredItems.length === 0) {
+                    cmdResults.innerHTML = `
+                        <div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-cyan-500/60 text-xl mb-2 block" aria-hidden="true"></i>
+                            No matching commands or projects for "<span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(trimmed)}</span>"
+                        </div>`;
+                    return;
+                }
+
+                let html = "";
+                let lastGroup = "";
+                filteredItems.forEach((item, idx) => {
+                    if (item.group !== lastGroup) {
+                        lastGroup = item.group;
+                        html += `<div class="px-3 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">${escapeHtml(item.group)}</div>`;
+                    }
+                    const isActive = idx === activeIdx;
+                    html += `
+                        <button type="button" data-cmd-idx="${idx}" role="option" aria-selected="${isActive}" class="cmd-result-item w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-colors ${isActive ? "bg-cyan-500/15 border border-cyan-500/40 text-slate-900 dark:text-white" : "border border-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800/80"}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xs shrink-0">
+                                    <i class="${item.icon}" aria-hidden="true"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="text-sm font-semibold truncate">${escapeHtml(item.title)}</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.subtitle)}</div>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-turn-down rotate-90 text-[10px] text-slate-400 shrink-0" aria-hidden="true"></i>
+                        </button>`;
+                });
+                cmdResults.innerHTML = html;
+
+                cmdResults.querySelectorAll(".cmd-result-item").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.getAttribute("data-cmd-idx"));
+                        executeCmdItem(idx);
+                    });
+                    btn.addEventListener("mouseenter", () => {
+                        const idx = Number(btn.getAttribute("data-cmd-idx"));
+                        setActiveCmdIdx(idx, false);
+                    });
+                });
+            }
+
+            function setActiveCmdIdx(nextIdx, scrollIntoView = true) {
+                if (filteredItems.length === 0) return;
+                activeIdx = (nextIdx + filteredItems.length) % filteredItems.length;
+                const btns = cmdResults.querySelectorAll(".cmd-result-item");
+                btns.forEach((btn, i) => {
+                    const active = i === activeIdx;
+                    btn.setAttribute("aria-selected", String(active));
+                    btn.className = `cmd-result-item w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-colors ${active ? "bg-cyan-500/15 border border-cyan-500/40 text-slate-900 dark:text-white" : "border border-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800/80"}`;
+                    if (active && scrollIntoView) {
+                        btn.scrollIntoView({ block: "nearest" });
+                    }
+                });
+            }
+
+            function executeCmdItem(idx) {
+                const target = filteredItems[idx];
+                if (!target) return;
+                closeCmdPalette();
+                setTimeout(() => target.run(), 90);
+            }
+
+            function openCmdPalette() {
+                setMobileMenuState(false);
+                cmdInput.value = "";
+                renderCmdResults("");
+                cmdModal.classList.remove("hidden");
+                cmdModal.classList.add("flex");
+                document.body.style.overflow = "hidden";
+                requestAnimationFrame(() => {
+                    cmdBackdrop.classList.remove("opacity-0");
+                    cmdBox.classList.remove("opacity-0", "scale-95");
+                    cmdInput.focus();
+                });
+            }
+
+            function closeCmdPalette() {
+                if (cmdModal.classList.contains("hidden")) return;
+                cmdBackdrop.classList.add("opacity-0");
+                cmdBox.classList.add("opacity-0", "scale-95");
+                setTimeout(() => {
+                    cmdModal.classList.add("hidden");
+                    cmdModal.classList.remove("flex");
+                    if (modal.classList.contains("hidden") && resumeModal.classList.contains("hidden")) {
+                        document.body.style.overflow = "";
+                    }
+                }, 180);
+            }
+
+            if (openBtn) openBtn.addEventListener("click", openCmdPalette);
+            if (cmdBackdrop) cmdBackdrop.addEventListener("click", closeCmdPalette);
+
+            cmdInput.addEventListener("input", () => {
+                renderCmdResults(cmdInput.value);
+            });
+
+            cmdInput.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setActiveCmdIdx(activeIdx + 1, true);
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setActiveCmdIdx(activeIdx - 1, true);
+                } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    executeCmdItem(activeIdx);
+                } else if (e.key === "Escape") {
+                    e.preventDefault();
+                    closeCmdPalette();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                    e.preventDefault();
+                    if (cmdModal.classList.contains("hidden")) {
+                        openCmdPalette();
+                    } else {
+                        closeCmdPalette();
+                    }
+                    return;
+                }
+                if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                    const activeEl = document.activeElement;
+                    const tag = activeEl ? activeEl.tagName : "";
+                    const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(tag) || (activeEl && activeEl.isContentEditable);
+                    if (!isTyping && cmdModal.classList.contains("hidden")) {
+                        e.preventDefault();
+                        openCmdPalette();
+                    }
+                    return;
+                }
+                if (e.key === "Escape" && !cmdModal.classList.contains("hidden")) {
+                    closeCmdPalette();
+                }
+            });
+        }
+
+        // =====================================================================
+        // 12. INITIALIZE ON LOAD
         // =====================================================================
         document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("current-year").textContent = new Date().getFullYear();
@@ -2510,7 +3707,713 @@
             renderProjects();
             typeLoop();
             initSkillSphere();
+            initHeroNetwork();
+            initCommandPalette();
         });
+
+        // =====================================================================
+        // 13. MODULAR UPGRADES (PIPELINE VISUALIZER, AI TERMINAL)
+        // =====================================================================
+        (function () {
+            function esc(str) {
+                return String(str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            // -----------------------------------------------------------------
+            // 13A. AutoClipsAI_V2 Pipeline Visualizer
+            // -----------------------------------------------------------------
+            const pipelineStages = [
+                {
+                    step: "Stage 01 / 05",
+                    title: "YouTube URL",
+                    status: "VALIDATED · READY",
+                    tools: ["Python", "YouTube Data API", "URL Parser"],
+                    logic: "Validates incoming podcast or long-form YouTube URLs, extracts video IDs and episode metadata, and initializes a reproducible pipeline job payload.",
+                    log: "$ python pipeline.py --url https://youtube.com/watch?v=...\n[OK] YouTube video ID parsed & episode metadata fetched\n[OK] Job queued for yt-dlp ingestion"
+                },
+                {
+                    step: "Stage 02 / 05",
+                    title: "yt-dlp Ingestion",
+                    status: "STREAM FETCHED",
+                    tools: ["yt-dlp", "FFmpeg", "Python subprocess", "File Handling"],
+                    logic: "Downloads source video/audio streams via yt-dlp, normalizes media tracks with FFmpeg, and manages local temporary asset paths cleanly.",
+                    log: "$ yt-dlp -f bestvideo+bestaudio --merge-output-format mp4\n[OK] Source stream downloaded to workspace\n[OK] Media normalized for frame & audio processing"
+                },
+                {
+                    step: "Stage 03 / 05",
+                    title: "YuNet 9:16 Face Tracking",
+                    status: "9:16 CROP LOCKED",
+                    tools: ["OpenCV (cv2)", "YuNet Face Detector", "NumPy", "FFmpeg"],
+                    logic: "Runs YuNet face detection across frames and computes smoothed NumPy crop coordinates to keep the active speaker centered in a 9:16 vertical viewport.",
+                    log: "$ python face_reframe.py --model yunet --aspect 9:16\n[OK] Active speaker bounding boxes tracked\n[OK] Vertical 9:16 crop window stabilized"
+                },
+                {
+                    step: "Stage 04 / 05",
+                    title: "SQLite DB Tracking",
+                    status: "COMMITTED TO DB",
+                    tools: ["SQLite (sqlite3)", "SQL Queries", "Python"],
+                    logic: "Persists episode IDs, clip timestamps, framing mode, and completion status in SQLite using parameterized queries to prevent duplicate processing.",
+                    log: "$ sqlite3 autoclips.db \"SELECT stage, status FROM clips;\"\n[OK] Clip state & timestamps persisted in SQLite\n[OK] Deduplication check passed"
+                },
+                {
+                    step: "Stage 05 / 05",
+                    title: "15s+ Shorts Export",
+                    status: "SHORTS EXPORTED",
+                    tools: ["FFmpeg", "Python", "Auto-Captions", "YouTube Shorts"],
+                    logic: "Enforces the 15s+ minimum clip duration guardrail, renders burned-in captions onto the 9:16 stream via FFmpeg, and exports Shorts-ready MP4 files.",
+                    log: "$ python export_shorts.py --min-duration 15 --captions on\n[OK] Duration guardrail (>=15s) verified\n[OK] Captions burned & 9:16 MP4 exported"
+                }
+            ];
+
+            function initPipelineVisualizer() {
+                const container = document.getElementById("adv-pipeline-nodes");
+                if (!container) return;
+                const nodes = container.querySelectorAll(".adv-node");
+                const stepEl = document.getElementById("adv-insp-step");
+                const titleEl = document.getElementById("adv-insp-title");
+                const statusLabelEl = document.getElementById("adv-insp-status-label");
+                const toolsEl = document.getElementById("adv-insp-tools");
+                const logicEl = document.getElementById("adv-insp-logic");
+                const logEl = document.getElementById("adv-insp-log");
+
+                function selectStage(idx) {
+                    const stage = pipelineStages[idx];
+                    if (!stage) return;
+                    nodes.forEach((btn, i) => {
+                        const active = i === idx;
+                        btn.classList.toggle("adv-node--active", active);
+                        btn.setAttribute("aria-selected", String(active));
+                    });
+                    stepEl.textContent = stage.step;
+                    titleEl.textContent = stage.title;
+                    statusLabelEl.textContent = stage.status;
+                    toolsEl.innerHTML = stage.tools
+                        .map(t => `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 dark:bg-navy-800 border border-cyan-500/25 text-xs font-semibold text-cyan-800 dark:text-cyan-300">${esc(t)}</span>`)
+                        .join("");
+                    logicEl.textContent = stage.logic;
+                    logEl.textContent = stage.log;
+                }
+
+                nodes.forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const idx = Number(btn.getAttribute("data-adv-stage"));
+                        selectStage(idx);
+                    });
+                });
+
+                selectStage(0);
+            }
+
+            // -----------------------------------------------------------------
+            // 13C. Floating "Ashwarya's AI Co-Pilot" (Peer Persona + Session Memory)
+            // -----------------------------------------------------------------
+            const JUMP_TARGETS = {
+                projects: { label: "Explore Projects ↓", targetId: "projects" },
+                pipeline: { label: "View Pipeline ↓", targetId: "autoclips-pipeline" },
+                contact: { label: "Contact Now ↓", targetId: "contact" },
+                autoclipsRepo: { label: "AutoClipsAI GitHub ↗", href: "https://github.com/Beniwalanshu/AutoClipsAI-Podcast-to-Shorts-Pipeline" }
+            };
+
+            const INITIAL_CHIPS = [
+                "Why Hire Ashwarya?",
+                "Python & SQL Stack",
+                "AutoClipsAI_V2 Pipeline",
+                "Training & ZillionSoftech"
+            ];
+
+            function pickRandom(list) {
+                return list[Math.floor(Math.random() * list.length)];
+            }
+
+            const CONVERSATIONAL_REPLIES = {
+                greeting: {
+                    en: [
+                        "Hey there! Welcome to Ashwarya's corner of the web. Curious about his Python automation pipelines, 13 interactive data apps, or ZillionSoftech Data Analytics training? Fire away!",
+                        "Hello! Good to have you here. Ask me anything—whether it's how AutoClipsAI_V2 tracks faces in 9:16, his 2,000-order RFM analysis, or how to reach him.",
+                        "Hey! I'm Ashwarya's Co-Pilot—basically his portfolio's hype-person, minus the fluff. Want the quick tour of his Python/SQL stack or flagship projects?"
+                    ],
+                    hi: [
+                        "Namaste dost! Ashwarya ke portfolio mein swagat hai. Python automation, 13 interactive data apps, ya ZillionSoftech ki Data Analytics training—jo poochna ho bejhijhak poochho!",
+                        "Arre hey! Badhiya hai ki aap aaye. AutoClipsAI_V2 ka 9:16 pipeline samajhna ho ya 2,000 orders wala RFM project, batao kahan se shuru karein?",
+                        "Hello bhai! Main Ashwarya ka AI Co-Pilot hoon—bina kisi fake hype ke seedhi baat karta hoon. Skills, projects, ya contact—kya dekhna hai?"
+                    ],
+                    jumps: ["projects", "pipeline"],
+                    followUps: INITIAL_CHIPS
+                },
+                thanks: {
+                    en: [
+                        "Anytime! Glad that helped. Want to peek at the live pipeline or shoot Ashwarya a quick email?",
+                        "You got it! Always happy to walk through his projects. What should we check out next?",
+                        "No problem at all! If you're scouting for a Data Analyst or Python Automation role, his inbox is just a click away."
+                    ],
+                    hi: [
+                        "Arre koi baat nahi yaar! Aur kuch jaanna ho projects ya skills ke baare mein toh batao.",
+                        "Always welcome bhai! Agar live pipeline ya projects check karne hain toh neeche buttons ready hain.",
+                        "Shukriya aapko bhi! Agar Data Analyst ya Python Automation role ke liye dekh rahe ho, toh direct Contact Now try karo!"
+                    ],
+                    jumps: ["projects", "contact"],
+                    followUps: ["Why Hire Ashwarya?", "AutoClipsAI_V2 Pipeline", "Contact & GitHub"]
+                },
+                compliment: {
+                    en: [
+                        "Haha, appreciate the love! Ashwarya put real hours into building all 13 interactive apps and wiring up AutoClipsAI_V2.",
+                        "Right? Clean dark-navy UI plus actual working data projects beats a static PDF any day. Want to see how he built one of them?",
+                        "Thank you! Wait till you click through the SQL runner and AutoClipsAI_V2 visualizer—they're genuinely fun to poke around."
+                    ],
+                    hi: [
+                        "Haha, thank you yaar! Ashwarya ne kaafi mehnat se 13 interactive apps aur AutoClipsAI_V2 build kiye hain.",
+                        "Sahi kaha na? Static resume se better hai live projects dekhna. Batao kaunsa project detail mein samjhaun?",
+                        "Shukriya bhai! Pipeline visualizer aur 13 live apps zaroor explore karna, kaafi solid kaam hai."
+                    ],
+                    jumps: ["projects", "pipeline"],
+                    followUps: ["AutoClipsAI_V2 Pipeline", "Retail 2,000 Orders RFM", "Why Hire Ashwarya?"]
+                },
+                joke: {
+                    en: [
+                        "Why did the Data Analyst break up with Excel's VLOOKUP? Because XLOOKUP never looked back—and honestly, Ashwarya wouldn't tolerate messy joins either!",
+                        "I'd tell you a UDP joke about data pipelines, but you might not get it. Luckily Ashwarya's AutoClipsAI_V2 logs every clip safely in SQLite!",
+                        "Data Analyst rule #1: 80% of the job is cleaning NULLs, 20% is explaining why the pie chart looks weird. Good thing Ashwarya loves Pandas & SQL!"
+                    ],
+                    hi: [
+                        "Data Analyst ka ek sach: aadhi zindagi NULL values clean karne mein jaati hai, aur baaki aadhi stakeholder ko chart samjhane mein! Isliye Ashwarya Pandas aur SQLite ke pakke fan hain.",
+                        "Ek SQL joke suno: Ek query bar mein gayi aur do tables ke paas jaake boli—'Can I JOIN you?' Ashwarya ke MySQL CTEs bhi aise hi smooth hain!",
+                        "Chai peete-peete ek fact: Excel mein VLOOKUP se XLOOKUP par shift hona hi asli character development hai—aur Ashwarya dono mein pro hain!"
+                    ],
+                    jumps: ["projects", "pipeline"],
+                    followUps: ["Python & SQL Stack", "AutoClipsAI_V2 Pipeline", "Why Hire Ashwarya?"]
+                },
+                identity: {
+                    en: [
+                        "I'm Ashwarya's AI Co-Pilot—zero-cost, 100% browser-side, and strictly grounded in his real portfolio. No hallucinated metrics, just honest facts about his work!",
+                        "Think of me as Ashwarya's portfolio buddy. I know his IGNOU B.Com (F) journey, ZillionSoftech training, and all 13+ projects inside out."
+                    ],
+                    hi: [
+                        "Main Ashwarya ka AI Co-Pilot hoon—ekdam local, zero-cost, aur sirf unke real portfolio facts par chalta hoon. Koi hawa-hawai numbers nahi!",
+                        "Main unka portfolio buddy samajh lo—IGNOU B.Com (F), ZillionSoftech training, aur 13+ projects ke saare verified details mere paas hain."
+                    ],
+                    jumps: ["projects", "contact"],
+                    followUps: INITIAL_CHIPS
+                }
+            };
+
+            const INTENTS = [
+                {
+                    id: "autoclips",
+                    patterns: ["autoclips", "autoclipsai", "pipeline", "yt-dlp", "ytdlp", "yunet", "9:16", "shorts", "podcast", "face tracking", "ffmpeg", "video automation", "clip"],
+                    en: [
+                        "AutoClipsAI_V2 is Ashwarya's Python automation project that turns long YouTube podcasts into 15s+ vertical Shorts. It takes a YouTube URL, pulls media with yt-dlp, locks onto the active speaker with YuNet 9:16 face-tracking, tracks clip state in SQLite, and renders captioned 15s+ Shorts via FFmpeg.",
+                        "Think of AutoClipsAI_V2 as an end-to-end Python video factory: YouTube URL -> yt-dlp ingestion -> YuNet 9:16 face-tracking -> SQLite DB tracking -> FFmpeg export with a strict 15s+ Shorts guardrail."
+                    ],
+                    hi: [
+                        "AutoClipsAI_V2 Ashwarya ka Python automation project hai jo lambe YouTube podcasts ko 15s+ vertical Shorts mein badalta hai. Flow simple aur solid hai: YouTube URL -> yt-dlp ingestion -> YuNet 9:16 face-tracking -> SQLite DB tracking -> FFmpeg captions aur 15s+ Shorts export.",
+                        "Bhai AutoClipsAI_V2 unka flagship automation pipeline hai! yt-dlp se video uthata hai, YuNet se 9:16 face tracking karta hai, SQLite mein record rakhta hai, aur 15s+ guardrail ke saath Shorts export karta hai."
+                    ],
+                    deepEn: "Deeper look into how he built AutoClipsAI_V2: Stage 1 parses the YouTube URL & metadata; Stage 2 uses yt-dlp + FFmpeg to normalize video/audio streams; Stage 3 runs OpenCV's YuNet face detector with NumPy-smoothed coordinates so the speaker stays centered in 9:16; Stage 4 commits episode & clip status to SQLite using parameterized queries to avoid duplicate runs; Stage 5 enforces the 15s+ duration guardrail before burning captions into the final MP4.",
+                    deepHi: "Thoda detail mein dekhein toh AutoClipsAI_V2 5 stages mein kaam karta hai: pehle YouTube URL validate hota hai, phir yt-dlp aur FFmpeg se clean stream download hoti hai. Uske baad YuNet + NumPy se active speaker ka 9:16 crop smooth lock hota hai, SQLite DB mein status save hota hai taaki duplicate na ho, aur last mein 15s+ guardrail check hoke captions ke saath Short export hota hai!",
+                    jumps: ["pipeline", "autoclipsRepo", "projects"],
+                    followUps: ["How did he build it?", "Python & SQL Stack", "Retail 2,000 Orders RFM"]
+                },
+                {
+                    id: "retail",
+                    patterns: ["retail", "shopping", "rfm", "2000", "2,000", "customer", "segmentation", "basket", "pandas eda", "netflix"],
+                    en: [
+                        "Retail-Customer-Shopping-Analysis is one of Ashwarya's favorite Pandas projects! He ran exploratory data analysis and RFM segmentation across 2,000 customer orders to spot high-value, loyal, and at-risk buyer segments—alongside age-group trends and payment preferences.",
+                        "In Retail-Customer-Shopping-Analysis, Ashwarya dug into 2,000 customer orders using Python and Pandas, building RFM tiers to separate loyal VIPs from at-risk customers and uncover seasonal basket patterns."
+                    ],
+                    hi: [
+                        "Retail-Customer-Shopping-Analysis Ashwarya ka ek zabardast Pandas project hai! Unhone 2,000 customer orders par EDA aur RFM segmentation kiya—jisse high-value, loyal aur at-risk customers clearly alag ho jaate hain.",
+                        "Is project mein Ashwarya ne Python aur Pandas use karke 2,000 shopping orders analyze kiye, RFM tiers banaye aur payment modes plus seasonal trends nikala."
+                    ],
+                    deepEn: "How it came together: Using Python and Pandas groupby aggregations, Ashwarya engineered features for basket size, repeat purchase frequency, and Recency-Frequency-Monetary (RFM) scoring across the 2,000 orders—turning raw transaction rows into clear customer retention segments.",
+                    deepHi: "Detail mein bataun toh unhone Python aur Pandas ke groupby aggregations use kiye—average basket size, repeat purchase frequency aur Recency-Frequency-Monetary (RFM) scores calculate kiye 2,000 orders par, taaki retention strategy data-backed ban sake.",
+                    jumps: ["projects", "contact"],
+                    followUps: ["How did he build it?", "HR Analytics System", "All 13 Interactive Apps"]
+                },
+                {
+                    id: "hr",
+                    patterns: ["hr", "employee", "payroll", "salary", "tkinter", "crud", "desktop", "inventory", "billing", "attendance"],
+                    en: [
+                        "Employee-Management-HR-Analytics-System is a full desktop app Ashwarya built using Python, Tkinter GUI, and MySQL. It handles full employee CRUD, attendance, department headcounts, and payroll summaries using parameterized SQL queries.",
+                        "For Employee-Management-HR-Analytics-System, he paired a clean Tkinter desktop UI with a persistent MySQL backend—giving HR teams instant search, CRUD operations, and payroll/headcount reporting (and he built an Inventory & Billing app with the same stack too)."
+                    ],
+                    hi: [
+                        "Employee-Management-HR-Analytics-System ek full desktop app hai jo Ashwarya ne Python, Tkinter GUI aur MySQL se banaya hai. Isme employee CRUD, attendance, department headcount aur payroll summaries sab milta hai.",
+                        "Is HR system mein unhone Tkinter UI ko MySQL database se connect kiya parameterized queries ke saath—aur isi Python + MySQL + Tkinter stack se unhone Inventory & Billing system bhi banaya hai!"
+                    ],
+                    deepEn: "Under the hood, the app separates the Tkinter presentation layer from relational MySQL operations—using parameterized queries for safe Add/Update/Search/Delete actions and aggregating live department headcount and payroll totals straight from the database.",
+                    deepHi: "Andar ki baat karein toh Tkinter interface directly MySQL tables se baat karta hai parameterized queries ke through—toh add, update, search, delete ke saath-saath department headcount aur payroll totals real-time calculate hote hain.",
+                    jumps: ["projects", "contact"],
+                    followUps: ["How did he build it?", "AutoClipsAI_V2 Pipeline", "Training & ZillionSoftech"]
+                },
+                {
+                    id: "skills",
+                    patterns: ["skill", "skills", "stack", "tool", "tools", "tech", "python", "pandas", "numpy", "sqlite", "mysql", "sql", "power bi", "excel", "dax", "power query", "aata", "kaunse", "programming", "database"],
+                    en: [
+                        "Ashwarya keeps his toolkit sharp and practical: Python, Pandas, NumPy, Tkinter, SQLite, MySQL, Power BI, and MS Excel—backed by FFmpeg, YouTube Data API, and Git/GitHub.",
+                        "His bread-and-butter stack is Python (Pandas, NumPy, Tkinter, SQLite), SQL (MySQL JOINs, CTEs, Window Functions), Power BI (DAX & Power Query), and MS Excel (XLOOKUP, SUMIFS, Pivot Tables, Dashboards)."
+                    ],
+                    hi: [
+                        "Ashwarya ka toolkit kaafi solid aur practical hai: Python, Pandas, NumPy, Tkinter, SQLite, MySQL, Power BI aur MS Excel—saath mein FFmpeg, YouTube Data API aur Git/GitHub!",
+                        "Agar seedha stack poochho toh: Python (Pandas, NumPy, Tkinter, SQLite), MySQL (JOINs, CTEs, Window Functions), Power BI (DAX & Power Query), aur advanced MS Excel (XLOOKUP, SUMIFS, Pivot Tables)."
+                    ],
+                    deepEn: "He uses Python + Pandas/NumPy for data wrangling and automation, SQLite & MySQL for relational querying and 3NF schemas, Power BI (DAX time-intelligence + Power Query) for executive visuals, MS Excel for fast business reporting, and Tkinter for desktop analytics apps.",
+                    deepHi: "Use-case wise dekhein toh data cleaning aur automation ke liye Python + Pandas/NumPy, relational queries ke liye SQLite/MySQL, dashboards ke liye Power BI (DAX & Power Query) aur MS Excel, aur desktop tools ke liye Tkinter use karte hain.",
+                    jumps: ["projects", "pipeline"],
+                    followUps: ["Tell me more", "AutoClipsAI_V2 Pipeline", "Why Hire Ashwarya?"]
+                },
+                {
+                    id: "projects_all",
+                    patterns: ["project", "projects", "apps", "portfolio", "13", "kitne", "banaya", "dashboard", "banking", "hospital", "supply chain", "ecommerce", "student"],
+                    en: [
+                        "Beyond AutoClipsAI_V2, Ashwarya built 13 interactive live apps across the portfolio—covering Excel retail & HR models, Power BI dashboards (Banking, Hospital, Supply Chain), MySQL analytics (E-Commerce, Banking Fraud), Pandas EDA (Netflix, Retail 2,000-order RFM), NumPy (Student Results), and Python + MySQL + Tkinter desktop apps.",
+                        "He's got 13 interactive apps live right here plus AutoClipsAI_V2! From running live in-browser SQL queries on E-Commerce & Banking Fraud datasets to Power BI dashboards and Pandas RFM segmentation, there's a lot to click through."
+                    ],
+                    hi: [
+                        "AutoClipsAI_V2 ke alawa portfolio mein 13 interactive live apps hain! Excel models, Power BI dashboards (Banking, Hospital, Supply Chain), MySQL analytics (E-Commerce, Banking Fraud), Pandas (Netflix, Retail 2,000 orders RFM), NumPy (Student Results), aur Python + Tkinter desktop apps.",
+                        "Bhai yahan total 13 interactive apps plus AutoClipsAI_V2 live hain—in-browser SQL queries chalane se lekar Power BI dashboards aur Pandas RFM segmentation tak sab explore kar sakte ho!"
+                    ],
+                    deepEn: "Every one of the 13 apps maps to a real business workflow: Excel (Retail Sales, HR Salary, E-Commerce), Power BI (Banking, Healthcare, Supply Chain), MySQL (3NF E-Commerce & Fraud Detection with live AlaSQL runner), Pandas (Netflix 8,807 titles & Retail 2,000-order RFM), NumPy (vectorized Student Result stats), and Tkinter + MySQL (Employee HR & Inventory Billing).",
+                    deepHi: "Har ek project real business workflow par based hai: Excel reporting, Power BI ke 3 industry dashboards, MySQL ke 2 interactive SQL labs, Pandas ke Netflix aur Retail 2,000-order RFM notebooks, NumPy stats pipeline, aur 2 Python + Tkinter + MySQL desktop apps.",
+                    jumps: ["projects", "pipeline"],
+                    followUps: ["Tell me more", "Retail 2,000 Orders RFM", "AutoClipsAI_V2 Pipeline"]
+                },
+                {
+                    id: "training",
+                    patterns: ["training", "zillion", "zillionsoftech", "institute", "learning", "practical", "experience", "course", "workshop", "seekha", "sikha", "coaching", "mentor"],
+                    en: [
+                        "Ashwarya is currently pursuing hands-on Data Analytics training at ZillionSoftech (zillionsoftech.com) alongside his B.Com (F) 3rd year at IGNOU—sharpening his Excel, SQL, Power BI, Python, Data Cleaning, and Automated Business Reporting skills on real datasets.",
+                        "Right now he's leveling up through practical Data Analytics training at ZillionSoftech (zillionsoftech.com) while completing his B.Com (F) 3rd year at IGNOU. That's where a lot of his real-world cleaning & reporting discipline comes from!"
+                    ],
+                    hi: [
+                        "Ashwarya abhi IGNOU se B.Com (F) 3rd year ke saath-saath ZillionSoftech (zillionsoftech.com) mein hands-on Data Analytics training le rahe hain—jahan Excel, SQL, Power BI, Python, Data Cleaning aur Automated Business Reporting par practical kaam hota hai.",
+                        "Filhaal woh ZillionSoftech (zillionsoftech.com) se practical Data Analytics training pursue kar rahe hain, apne B.Com (F) 3rd year (IGNOU) ke parallel. Isi wajah se unka hands-on data wrangling aur reporting itna strong hai!"
+                    ],
+                    deepEn: "At ZillionSoftech (https://www.zillionsoftech.com/), his focus areas are end-to-end Excel modeling, SQL querying, Power BI dashboards, Python data processing, data cleaning, and automated business reporting—directly reflected in his 13 portfolio projects.",
+                    deepHi: "ZillionSoftech (https://www.zillionsoftech.com/) ki training mein unka main focus Excel modeling, SQL queries, Power BI dashboards, Python, data cleaning aur automated business reporting par hai—jo unke 13 projects mein clearly dikhta hai.",
+                    jumps: ["projects", "contact"],
+                    followUps: ["Tell me more", "Why Hire Ashwarya?", "Python & SQL Stack"]
+                },
+                {
+                    id: "education",
+                    patterns: ["education", "ignou", "b.com", "bcom", "degree", "college", "school", "padhai", "qualification", "marks", "80%", "78%", "3rd year"],
+                    en: [
+                        "Ashwarya is in his 3rd year pursuing a B.Com (F) at IGNOU, while also doing hands-on Data Analytics training at ZillionSoftech (zillionsoftech.com). Before college, he scored 80% in Class 12 Commerce (2024) and 78% in Class 10 (2022) at Rao Phalad Singh Public School.",
+                        "On the academic side, he's pursuing B.Com (F) 3rd year from IGNOU—and pairing commerce fundamentals with practical Data Analytics training at ZillionSoftech (zillionsoftech.com)."
+                    ],
+                    hi: [
+                        "Ashwarya IGNOU se B.Com (F) 3rd year kar rahe hain aur saath hi ZillionSoftech (zillionsoftech.com) mein Data Analytics training le rahe hain. Schooling Rao Phalad Singh Public School se hui—Class 12 Commerce mein 80% (2024) aur Class 10 mein 78% (2022).",
+                        "Padhai ki baat karein toh B.Com (F) 3rd year chal raha hai IGNOU se, aur parallel mein ZillionSoftech (zillionsoftech.com) se Data Analytics ki practical training!"
+                    ],
+                    deepEn: "That B.Com (F) + ZillionSoftech combo gives him a nice edge: he understands business & financial metrics (like profit margins, NPAs, and RFM revenue tiers) AND knows how to analyze them in Python, SQL, Power BI, and Excel.",
+                    deepHi: "B.Com (F) aur ZillionSoftech ka yeh combo kaafi useful hai—business aur finance concepts samajh aate hain, aur unhe Python, SQL, Power BI aur Excel mein analyze karna bhi aata hai!",
+                    jumps: ["projects", "contact"],
+                    followUps: ["Training & ZillionSoftech", "Why Hire Ashwarya?", "Python & SQL Stack"]
+                },
+                {
+                    id: "role_hire",
+                    patterns: ["hire", "why", "role", "roles", "job", "internship", "data analyst", "python developer", "automation", "analytics", "analyst", "strength", "kyu", "kyun", "fit", "available", "fresher", "kaunsa role"],
+                    en: [
+                        "Ashwarya is looking for entry-level Data Analyst or Python Automation roles & internships. He brings a B.Com (F) 3rd-year foundation from IGNOU, hands-on Data Analytics training at ZillionSoftech, and 13+ live projects proving he doesn't just list tools—he builds with them.",
+                        "Why hire Ashwarya? Because for an entry-level Data Analyst or Python Automation role, he already ships real things: AutoClipsAI_V2, 2,000-order RFM analysis in Pandas, MySQL + Tkinter desktop tools, and Power BI dashboards—backed by ZillionSoftech training and quick-learning grit."
+                    ],
+                    hi: [
+                        "Ashwarya entry-level Data Analyst aur Python Automation roles ya internships target kar rahe hain. IGNOU B.Com (F) 3rd year, ZillionSoftech ki practical Data Analytics training, aur 13+ live projects dikhate hain ki woh sirf resume pe tools nahi likhte—kaam karke dikhate hain!",
+                        "Simple si baat hai bhai: fresher level par hi unhone AutoClipsAI_V2, 2,000 orders ka RFM analysis, Tkinter + MySQL HR app aur Power BI dashboards build kiye hain. Quick learning aur problem-solving unki biggest strengths hain."
+                    ],
+                    deepEn: "His core strengths listed right on the portfolio—Quick Learning, Problem Solving, Adaptability, and Willingness to Learn—show up across his stack from Excel XLOOKUPs to automated YuNet 9:16 video pipelines.",
+                    deepHi: "Unki core strengths—Quick Learning, Problem Solving, Adaptability aur Willingness to Learn—unke har project mein dikhti hain, Excel reporting se lekar YuNet 9:16 Python automation tak!",
+                    jumps: ["contact", "projects"],
+                    followUps: ["Training & ZillionSoftech", "AutoClipsAI_V2 Pipeline", "Contact & GitHub"]
+                },
+                {
+                    id: "contact",
+                    patterns: ["contact", "email", "mail", "github", "beniwalanshu", "reach", "location", "rewari", "haryana", "resume", "cv", "sampark", "baat", "message", "kahan"],
+                    en: [
+                        "You can email Ashwarya directly at ashwaryabeniwal@gmail.com or browse his repos on GitHub at github.com/Beniwalanshu. He's based in Rewari, Haryana, India, and fluent in Hindi and English!",
+                        "Best way to reach him? Drop an email at ashwaryabeniwal@gmail.com, use the contact form just below on this page, or check out his code at github.com/Beniwalanshu."
+                    ],
+                    hi: [
+                        "Ashwarya se seedha ashwaryabeniwal@gmail.com par email karke baat kar sakte ho, ya unke GitHub github.com/Beniwalanshu par code dekh sakte ho. Woh Rewari, Haryana, India se hain (Hindi & English dono mein fluent).",
+                        "Contact karna bahut easy hai: ashwaryabeniwal@gmail.com par mail bhejo, neeche Contact form fill karo, ya GitHub Beniwalanshu check karo!"
+                    ],
+                    deepEn: "You can also grab his single-page printable Resume PDF from the top navbar button, or send a direct inquiry right from the Contact section below.",
+                    deepHi: "Aap top navbar se unka Resume PDF bhi download kar sakte ho, ya neeche Contact section se direct message bhej sakte ho!",
+                    jumps: ["contact", "projects"],
+                    followUps: ["Why Hire Ashwarya?", "Training & ZillionSoftech", "All 13 Interactive Apps"]
+                }
+            ];
+
+            function isHinglishQuery(text) {
+                return /\b(bhai|yaar|dost|kya|hai|hain|kaun|kaunse|kaunsa|bata|batao|bataiye|kaisa|kaise|kyu|kyun|kitne|kahan|kar|ke|ki|ka|mein|aur|aap|woh|unke|unka|unhone|padhai|kaam|chahiye|dikhao|samjhao|sikha|seekha|shukriya|dhanyawad|mast|badiya|sahi|accha|acha|hasao|aage|iska|iske|usme|isme)\b/i.test(text);
+            }
+
+            function isFollowUpQuery(q) {
+                return /^(aur\s*batao|aur\s*bata|more|tell\s*me\s*more|details?\??|how\s*did\s*he\s*build\s*it\??|how\??|kaise\s*banaya\??|kaise\??|expand|deep\s*dive|elaborate|aage\??|next\??|uske\s*baare\s*mein|more\s*info)$/i.test(q)
+                    || /\b(aur batao|tell me more|how did he build it|kaise banaya|more details)\b/i.test(q);
+            }
+
+            function playSoftChime(enabled) {
+                if (!enabled) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                try {
+                    const ctx = new AudioCtx();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(660, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.035, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                    osc.onended = () => ctx.close();
+                } catch (e) {
+                    // Ignore audio context restrictions
+                }
+            }
+
+            function initRecruiterTerminal() {
+                const toggleBtn = document.getElementById("adv-ai-toggle");
+                const popup = document.getElementById("adv-ai-popup");
+                const closeBtn = document.getElementById("adv-ai-close");
+                const clearBtn = document.getElementById("adv-ai-clear");
+                const soundBtn = document.getElementById("adv-ai-sound");
+                const logEl = document.getElementById("adv-ai-log");
+                const chipsEl = document.getElementById("adv-ai-chips");
+                const form = document.getElementById("adv-ai-form");
+                const input = document.getElementById("adv-ai-input");
+                const micBtn = document.getElementById("adv-ai-mic");
+                if (!toggleBtn || !popup || !logEl || !chipsEl) return;
+
+                let soundEnabled = true;
+                let thinkTimer = null;
+                let streamTimer = null;
+                let recognition = null;
+                let isListening = false;
+                let lastTopic = null;
+
+                function matchesPattern(q, pat) {
+                    if (pat.length <= 4 && /^[a-z0-9]+$/i.test(pat)) {
+                        return new RegExp("\\b" + pat + "\\b", "i").test(q);
+                    }
+                    return q.includes(pat);
+                }
+
+                function resolveCoPilotIntent(raw) {
+                    const q = raw.trim().toLowerCase();
+                    if (!q) return null;
+                    const hinglish = isHinglishQuery(q);
+
+                    // 1. Follow-up memory expansion ("aur batao", "how did he build it?", "details?")
+                    if (lastTopic && isFollowUpQuery(q)) {
+                        const topicObj = INTENTS.find(item => item.id === lastTopic);
+                        if (topicObj) {
+                            return {
+                                text: hinglish ? topicObj.deepHi : topicObj.deepEn,
+                                jumps: topicObj.jumps,
+                                followUps: topicObj.followUps.filter(c => !/how did he build|tell me more/i.test(c))
+                            };
+                        }
+                    }
+
+                    // 2. Portfolio knowledge intent matching (checked before casual banter so "hi bhai, skills kya hai?" answers skills)
+                    let best = null;
+                    let bestScore = 0;
+                    for (const intent of INTENTS) {
+                        let score = 0;
+                        for (const pat of intent.patterns) {
+                            if (matchesPattern(q, pat)) {
+                                score += pat.length >= 6 ? 3 : 2;
+                            }
+                        }
+                        if (score > bestScore) {
+                            bestScore = score;
+                            best = intent;
+                        }
+                    }
+
+                    if (best) {
+                        lastTopic = best.id;
+                        return {
+                            text: pickRandom(hinglish ? best.hi : best.en),
+                            jumps: best.jumps,
+                            followUps: best.followUps
+                        };
+                    }
+
+                    // 3. Conversational peer banter (greetings, thanks, jokes, identity, compliments)
+                    if ((/^(hi|hello|hey|namaste|hii+|hola|yo|sup)\b/.test(q) && q.split(/\s+/).length <= 5) || /\b(kaise ho|kya haal|how are you)\b/.test(q)) {
+                        const g = CONVERSATIONAL_REPLIES.greeting;
+                        return { text: pickRandom(hinglish ? g.hi : g.en), jumps: g.jumps, followUps: g.followUps };
+                    }
+                    if (/\b(thanks|thank you|thx|ty|shukriya|dhanyawad|thankyou)\b/.test(q)) {
+                        const t = CONVERSATIONAL_REPLIES.thanks;
+                        return { text: pickRandom(hinglish ? t.hi : t.en), jumps: t.jumps, followUps: t.followUps };
+                    }
+                    if (/\b(joke|funny|hasao|laugh|humor)\b/.test(q)) {
+                        const j = CONVERSATIONAL_REPLIES.joke;
+                        return { text: pickRandom(hinglish ? j.hi : j.en), jumps: j.jumps, followUps: j.followUps };
+                    }
+                    if (/\b(who are you|tum kaun|kaun ho|what are you|bot|ai ho)\b/.test(q)) {
+                        const id = CONVERSATIONAL_REPLIES.identity;
+                        return { text: pickRandom(hinglish ? id.hi : id.en), jumps: id.jumps, followUps: id.followUps };
+                    }
+                    if (/^(awesome|nice|cool|great|amazing|impressive|mast|badiya|zabardast|kamaal|good|love it|sahi hai|wah)\b/.test(q) || /\b(badiya hai|mast hai|very nice|great work)\b/.test(q)) {
+                        const c = CONVERSATIONAL_REPLIES.compliment;
+                        return { text: pickRandom(hinglish ? c.hi : c.en), jumps: c.jumps, followUps: c.followUps };
+                    }
+
+                    // 4. Out-of-scope witty peer redirect (anti-hallucination)
+                    const outOfScopeEn = [
+                        "Haha, I'd love to chat about everything, but I'm strictly wired into Ashwarya's real portfolio—no guessing or made-up stats here! Want to check out his 13 interactive apps, AutoClipsAI_V2 pipeline, or drop him a line?",
+                        "Oof, that's outside my portfolio brain! I only stick to verified facts about Ashwarya's Python/SQL stack, ZillionSoftech training, IGNOU B.Com (F), and his 13+ projects. Where should we jump?"
+                    ];
+                    const outOfScopeHi = [
+                        "Haha yaar, yeh mere syllabus ke bahar hai! Main sirf Ashwarya ke real portfolio facts par chalta hoon—no fake stats. Chaho toh unke 13 interactive apps, AutoClipsAI_V2 pipeline ya contact section par jump karein?",
+                        "Arre dost, iska jawaab mere portfolio data mein nahi hai aur main tukke nahi maarta! Aap Python/SQL stack, ZillionSoftech training, ya unke projects pooch sakte ho."
+                    ];
+                    return {
+                        text: pickRandom(hinglish ? outOfScopeHi : outOfScopeEn),
+                        jumps: ["projects", "pipeline", "contact"],
+                        followUps: INITIAL_CHIPS
+                    };
+                }
+
+                function scrollToBottom() {
+                    logEl.scrollTop = logEl.scrollHeight;
+                }
+
+                function stopTimers() {
+                    if (thinkTimer) {
+                        clearTimeout(thinkTimer);
+                        thinkTimer = null;
+                    }
+                    if (streamTimer) {
+                        clearInterval(streamTimer);
+                        streamTimer = null;
+                    }
+                }
+
+                function renderChips(chips) {
+                    chipsEl.innerHTML = "";
+                    chips.forEach(label => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "adv-ai-chip";
+                        btn.textContent = label;
+                        btn.addEventListener("click", () => handleQuery(label));
+                        chipsEl.appendChild(btn);
+                    });
+                }
+
+                function appendWelcomeMessage() {
+                    lastTopic = null;
+                    logEl.innerHTML = "";
+                    const wrap = document.createElement("div");
+                    wrap.className = "adv-ai-msg adv-ai-msg--bot";
+                    const bubble = document.createElement("div");
+                    bubble.className = "adv-ai-bubble";
+                    bubble.textContent = "Hey! I'm Ashwarya's AI Co-Pilot. Ask me anything in English or Hinglish about his Python/SQL skills, AutoClipsAI_V2, 13 interactive apps, ZillionSoftech training, IGNOU B.Com (F), or Data Analyst & Python Automation roles!";
+                    wrap.appendChild(bubble);
+                    logEl.appendChild(wrap);
+                    renderChips(INITIAL_CHIPS);
+                }
+
+                function jumpToSectionSmooth(targetId) {
+                    const target = document.getElementById(targetId);
+                    if (!target) return;
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+
+                function appendUserMessage(text) {
+                    const wrap = document.createElement("div");
+                    wrap.className = "adv-ai-msg adv-ai-msg--user";
+                    const bubble = document.createElement("div");
+                    bubble.className = "adv-ai-bubble";
+                    bubble.textContent = text;
+                    wrap.appendChild(bubble);
+                    logEl.appendChild(wrap);
+                    scrollToBottom();
+                }
+
+                function appendJumpPills(bubble, jumpKeys) {
+                    if (!jumpKeys || !jumpKeys.length) return;
+                    const row = document.createElement("div");
+                    row.className = "adv-ai-jump-row";
+                    jumpKeys.forEach(key => {
+                        const cfg = JUMP_TARGETS[key];
+                        if (!cfg) return;
+                        if (cfg.href) {
+                            const link = document.createElement("a");
+                            link.href = cfg.href;
+                            link.target = "_blank";
+                            link.rel = "noopener noreferrer";
+                            link.className = "adv-ai-jump-pill";
+                            link.style.textDecoration = "none";
+                            link.textContent = cfg.label;
+                            row.appendChild(link);
+                        } else {
+                            const btn = document.createElement("button");
+                            btn.type = "button";
+                            btn.className = "adv-ai-jump-pill";
+                            btn.textContent = cfg.label;
+                            btn.addEventListener("click", () => jumpToSectionSmooth(cfg.targetId));
+                            row.appendChild(btn);
+                        }
+                    });
+                    bubble.appendChild(row);
+                    scrollToBottom();
+                }
+
+                function streamAssistantReply(response) {
+                    stopTimers();
+
+                    const wrap = document.createElement("div");
+                    wrap.className = "adv-ai-msg adv-ai-msg--bot";
+                    const bubble = document.createElement("div");
+                    bubble.className = "adv-ai-bubble";
+
+                    bubble.innerHTML = `<span class="adv-ai-thinking"><span>Thinking</span><span class="adv-ai-wave" aria-hidden="true"><span></span><span></span><span></span></span></span>`;
+                    wrap.appendChild(bubble);
+                    logEl.appendChild(wrap);
+                    scrollToBottom();
+
+                    thinkTimer = setTimeout(() => {
+                        thinkTimer = null;
+                        bubble.innerHTML = "";
+                        const textSpan = document.createElement("span");
+                        bubble.appendChild(textSpan);
+
+                        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                        if (reduced) {
+                            textSpan.textContent = response.text;
+                            appendJumpPills(bubble, response.jumps);
+                            renderChips(response.followUps || INITIAL_CHIPS);
+                            playSoftChime(soundEnabled);
+                            return;
+                        }
+
+                        const words = response.text.split(" ");
+                        let wIdx = 0;
+                        streamTimer = setInterval(() => {
+                            wIdx++;
+                            textSpan.textContent = words.slice(0, wIdx).join(" ");
+                            scrollToBottom();
+                            if (wIdx >= words.length) {
+                                clearInterval(streamTimer);
+                                streamTimer = null;
+                                appendJumpPills(bubble, response.jumps);
+                                renderChips(response.followUps || INITIAL_CHIPS);
+                                playSoftChime(soundEnabled);
+                            }
+                        }, 32);
+                    }, 350);
+                }
+
+                function handleQuery(rawText) {
+                    const trimmed = rawText.trim();
+                    if (!trimmed) return;
+                    appendUserMessage(trimmed);
+                    const reply = resolveCoPilotIntent(trimmed);
+                    streamAssistantReply(reply);
+                }
+
+                function setOpen(open) {
+                    popup.classList.toggle("adv-ai-popup--closed", !open);
+                    toggleBtn.setAttribute("aria-expanded", String(open));
+                    if (open && input) {
+                        setTimeout(() => input.focus(), 120);
+                    }
+                }
+
+                toggleBtn.addEventListener("click", () => {
+                    const isClosed = popup.classList.contains("adv-ai-popup--closed");
+                    setOpen(isClosed);
+                });
+                closeBtn.addEventListener("click", () => setOpen(false));
+                clearBtn.addEventListener("click", () => {
+                    stopTimers();
+                    appendWelcomeMessage();
+                });
+
+                if (soundBtn) {
+                    soundBtn.addEventListener("click", () => {
+                        soundEnabled = !soundEnabled;
+                        soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+                        soundBtn.innerHTML = soundEnabled
+                            ? `<i class="fa-solid fa-volume-high" aria-hidden="true"></i>`
+                            : `<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>`;
+                    });
+                }
+
+                form.addEventListener("submit", e => {
+                    e.preventDefault();
+                    const val = input.value;
+                    input.value = "";
+                    handleQuery(val);
+                });
+
+                // Built-in Web Speech API Voice Mic (hidden if unsupported)
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition && micBtn) {
+                    micBtn.classList.remove("hidden");
+                    recognition = new SpeechRecognition();
+                    recognition.lang = "en-IN";
+                    recognition.interimResults = false;
+                    recognition.maxAlternatives = 1;
+
+                    const setListeningState = active => {
+                        isListening = active;
+                        micBtn.classList.toggle("adv-ai-mic--listening", active);
+                        micBtn.title = active ? "Listening... click to stop" : "Voice input";
+                    };
+
+                    recognition.addEventListener("result", event => {
+                        const transcript = event.results && event.results[0] && event.results[0][0]
+                            ? event.results[0][0].transcript
+                            : "";
+                        if (transcript.trim()) {
+                            input.value = transcript;
+                            setTimeout(() => {
+                                const val = input.value;
+                                input.value = "";
+                                handleQuery(val);
+                            }, 120);
+                        }
+                    });
+                    recognition.addEventListener("end", () => setListeningState(false));
+                    recognition.addEventListener("error", () => setListeningState(false));
+
+                    micBtn.addEventListener("click", () => {
+                        try {
+                            if (isListening) {
+                                recognition.stop();
+                                setListeningState(false);
+                            } else {
+                                setListeningState(true);
+                                recognition.start();
+                            }
+                        } catch (err) {
+                            setListeningState(false);
+                        }
+                    });
+                }
+
+                appendWelcomeMessage();
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                initPipelineVisualizer();
+                initRecruiterTerminal();
+            });
+        })();
     </script>
 </body>
 </html>
