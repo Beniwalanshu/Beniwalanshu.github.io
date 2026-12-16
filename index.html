@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ashwarya Kumar | Aspiring Data Analyst &amp; Python Developer</title>
     <meta name="description" content="Portfolio of Ashwarya Kumar — B.Com (F) student at IGNOU and aspiring Data Analyst experienced in Python, Pandas, NumPy, SQL, Power BI, and Excel.">
-    <meta property="og:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
-    <meta property="og:description" content="Explore data analytics dashboards, SQL and Python projects, education timeline, and contact details for Ashwarya Kumar.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://beniwalanshu.github.io/">
+    <meta property="og:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
+    <meta property="og:description" content="Aspiring Data Analyst &amp; MIS Executive skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
+    <meta property="og:image" content="https://beniwalanshu.github.io/images/projects/retail-shopping.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ashwarya Kumar | Data Analyst &amp; Python Portfolio">
+    <meta name="twitter:description" content="Aspiring Data Analyst &amp; MIS Executive skilled in Python, SQL, Power BI, and Excel — featuring 13+ interactive analytics apps and business dashboards.">
+    <meta name="twitter:image" content="https://beniwalanshu.github.io/images/projects/retail-shopping.png">
 
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,6 +162,67 @@
                 animation: none !important;
             }
         }
+
+        /* Print Stylesheet: Single-Page Clean White Resume Export */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                overflow: visible !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body > *:not(#resume-modal) {
+                display: none !important;
+            }
+            #resume-modal {
+                position: static !important;
+                inset: auto !important;
+                display: block !important;
+                padding: 0 !important;
+                background: transparent !important;
+            }
+            #resume-modal-backdrop,
+            #resume-modal-header {
+                display: none !important;
+            }
+            #resume-modal-box {
+                position: static !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                width: 100% !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                opacity: 1 !important;
+                transform: none !important;
+                overflow: visible !important;
+            }
+            #resume-modal-scroll {
+                padding: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            #resume-paper {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            #resume-paper a {
+                color: #0e7490 !important;
+                text-decoration: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-300">
@@ -198,8 +265,12 @@
                     <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-1">Contact</a>
                 </nav>
 
-                <!-- Right Actions: Theme Toggle & Mobile Hamburger -->
+                <!-- Right Actions: Resume, Theme Toggle & Mobile Hamburger -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button id="open-resume-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500/15 dark:bg-navy-800/90 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
+                        <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
+                        <span>Resume</span>
+                    </button>
                     <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-cyan-400 hover:border-cyan-500 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500">
                         <i id="theme-icon" class="fa-solid fa-sun text-base" aria-hidden="true"></i>
                     </button>
@@ -219,6 +290,10 @@
             <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Projects (13)</a>
             <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Education</a>
             <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400">Contact</a>
+            <button id="mobile-resume-btn" type="button" class="w-full text-left flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all mt-1">
+                <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
+                <span>Resume</span>
+            </button>
         </nav>
     </header>
 
@@ -952,6 +1027,121 @@
                     <i id="modal-primary-action-icon" class="fa-solid fa-terminal"></i>
                     <span id="modal-primary-action-text">Launch SQL Runner</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RESUME MODAL (CLEAN SINGLE-COLUMN WHITE PAPER) ==================== -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+        <div id="resume-modal-backdrop" class="modal-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0"></div>
+
+        <div id="resume-modal-box" class="modal-content relative w-full max-w-4xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden opacity-0 scale-95 max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div id="resume-modal-header" class="px-6 py-4 sm:px-7 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 bg-white/95 dark:bg-navy-900/95">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines text-sm" aria-hidden="true"></i>
+                    </span>
+                    <h3 id="resume-modal-title" class="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">Resume</h3>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="download-resume-pdf-btn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                        <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                        <span>Download PDF</span>
+                    </button>
+                    <button id="close-resume-btn" type="button" aria-label="Close Resume Modal" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-500 hover:text-rose-500 flex items-center justify-center transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                        <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable White-Paper Resume Preview -->
+            <div id="resume-modal-scroll" class="p-4 sm:p-7 overflow-y-auto bg-slate-100 dark:bg-navy-950/90">
+                <article id="resume-paper" class="mx-auto max-w-[790px] bg-white text-slate-900 rounded-xl border border-slate-200 shadow-lg p-7 sm:p-10 space-y-5 leading-relaxed">
+                    <!-- Resume Header -->
+                    <header class="border-b-2 border-slate-900 pb-4">
+                        <h1 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-slate-900">Ashwarya Kumar</h1>
+                        <p class="text-xs sm:text-sm font-semibold text-cyan-800 mt-1">Aspiring Data Analyst &amp; MIS Executive</p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700 mt-2.5">
+                            <span>Rewari, Haryana, India</span>
+                            <span aria-hidden="true">&bull;</span>
+                            <a href="mailto:ashwaryabeniwal@gmail.com" class="hover:underline">ashwaryabeniwal@gmail.com</a>
+                            <span aria-hidden="true">&bull;</span>
+                            <a href="https://beniwalanshu.github.io/" target="_blank" rel="noopener noreferrer" class="hover:underline">https://beniwalanshu.github.io/</a>
+                            <span aria-hidden="true">&bull;</span>
+                            <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="hover:underline">https://github.com/Beniwalanshu</a>
+                        </div>
+                    </header>
+
+                    <!-- Professional Summary -->
+                    <section class="space-y-1.5">
+                        <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Professional Summary</h2>
+                        <p class="text-[13px] text-slate-800 leading-relaxed">
+                            Aspiring Data Analyst &amp; MIS Executive skilled in organizing, cleaning, and analyzing business data using Python, SQL, Power BI, and Excel to build automated dashboards and reporting workflows.
+                        </p>
+                    </section>
+
+                    <!-- Technical Skills -->
+                    <section class="space-y-1.5">
+                        <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Technical Skills</h2>
+                        <ul class="text-[13px] text-slate-800 space-y-1">
+                            <li><strong>Programming &amp; Libraries:</strong> Python (Pandas, NumPy, Tkinter, SQLite, REST APIs, File Handling, Data Processing)</li>
+                            <li><strong>Databases &amp; BI:</strong> SQL (MySQL), Power BI (DAX, Power Query, Data Modeling)</li>
+                            <li><strong>Spreadsheets &amp; Analysis:</strong> Advanced MS Excel (XLOOKUP, SUMIFS, Pivot Tables, Dashboards), Data Cleaning &amp; EDA</li>
+                            <li><strong>Developer Tools:</strong> Git &amp; GitHub, VS Code, Jupyter Notebook, Anaconda</li>
+                        </ul>
+                    </section>
+
+                    <!-- Key Projects -->
+                    <section class="space-y-2.5">
+                        <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Key Projects</h2>
+                        <div class="space-y-2 text-[13px] text-slate-800">
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="font-bold text-slate-900">Retail Customer Shopping Analysis</h3>
+                                    <span class="text-xs font-medium text-slate-600">Python, Pandas, SQL, Power BI</span>
+                                </div>
+                                <p class="text-slate-700">Performed RFM Segmentation across 2,000 customer orders to classify high-value, loyal, and at-risk segments and surface actionable customer retention insights.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="font-bold text-slate-900">Banking &amp; Financial Performance Dashboard</h3>
+                                    <span class="text-xs font-medium text-slate-600">Power BI, DAX, Power Query</span>
+                                </div>
+                                <p class="text-slate-700">Designed an executive Power BI dashboard tracking branch revenue vs. targets, loan-to-deposit ratios, net interest margins, and portfolio risk indicators.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="font-bold text-slate-900">Employee Management &amp; HR Analytics System</h3>
+                                    <span class="text-xs font-medium text-slate-600">Python, MySQL, Tkinter</span>
+                                </div>
+                                <p class="text-slate-700">Built an integrated HR and payroll MIS application automating employee records, salary breakdowns, department analytics, and relational MySQL queries.</p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="font-bold text-slate-900">AutoClipsAI Automated Video Pipeline</h3>
+                                    <span class="text-xs font-medium text-slate-600">Python, FFmpeg, YouTube Data API</span>
+                                </div>
+                                <p class="text-slate-700">Developed an automated Python content pipeline converting long-form podcast episodes into vertical short-form clips with transcription, active-speaker framing, and captions.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Training & Education -->
+                    <section class="space-y-2">
+                        <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Training &amp; Education</h2>
+                        <div class="space-y-1.5 text-[13px] text-slate-800">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <p><strong>Data Analytics &amp; MIS Practical Training</strong> &mdash; ZillionSoftech (<a href="https://www.zillionsoftech.com/" target="_blank" rel="noopener noreferrer" class="hover:underline">zillionsoftech.com</a>)</p>
+                                <span class="text-xs text-slate-600">Excel, SQL, Power BI, Python</span>
+                            </div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <p><strong>Bachelor of Commerce &mdash; B.Com (F)</strong> &mdash; Indira Gandhi National Open University (IGNOU)</p>
+                                <span class="text-xs text-slate-600">3rd Year (Pursuing)</span>
+                            </div>
+                        </div>
+                    </section>
+                </article>
             </div>
         </div>
     </div>
@@ -2094,9 +2284,61 @@
 
         closeModalBtn.addEventListener("click", closeProjectModal);
         modalBackdrop.addEventListener("click", closeProjectModal);
+
+        // =====================================================================
+        // 6B. RESUME PREVIEW MODAL & 1-CLICK PDF PRINT
+        // =====================================================================
+        const resumeModal = document.getElementById("resume-modal");
+        const resumeModalBackdrop = document.getElementById("resume-modal-backdrop");
+        const resumeModalBox = document.getElementById("resume-modal-box");
+        const openResumeBtn = document.getElementById("open-resume-btn");
+        const mobileResumeBtn = document.getElementById("mobile-resume-btn");
+        const closeResumeBtn = document.getElementById("close-resume-btn");
+        const downloadResumePdfBtn = document.getElementById("download-resume-pdf-btn");
+
+        function openResumeModal() {
+            setMobileMenuState(false);
+            resumeModal.classList.remove("hidden");
+            resumeModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            const scrollArea = document.getElementById("resume-modal-scroll");
+            if (scrollArea) scrollArea.scrollTop = 0;
+
+            requestAnimationFrame(() => {
+                resumeModalBackdrop.classList.remove("opacity-0");
+                resumeModalBox.classList.remove("opacity-0", "scale-95");
+            });
+        }
+
+        function closeResumeModal() {
+            resumeModalBackdrop.classList.add("opacity-0");
+            resumeModalBox.classList.add("opacity-0", "scale-95");
+            setTimeout(() => {
+                resumeModal.classList.add("hidden");
+                resumeModal.classList.remove("flex");
+                if (modal.classList.contains("hidden")) {
+                    document.body.style.overflow = "";
+                }
+            }, 220);
+        }
+
+        if (openResumeBtn) openResumeBtn.addEventListener("click", openResumeModal);
+        if (mobileResumeBtn) mobileResumeBtn.addEventListener("click", openResumeModal);
+        if (closeResumeBtn) closeResumeBtn.addEventListener("click", closeResumeModal);
+        if (resumeModalBackdrop) resumeModalBackdrop.addEventListener("click", closeResumeModal);
+        if (downloadResumePdfBtn) {
+            downloadResumePdfBtn.addEventListener("click", () => {
+                window.print();
+            });
+        }
+
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-                closeProjectModal();
+            if (e.key === "Escape") {
+                if (!resumeModal.classList.contains("hidden")) {
+                    closeResumeModal();
+                } else if (!modal.classList.contains("hidden")) {
+                    closeProjectModal();
+                }
             }
         });
 
